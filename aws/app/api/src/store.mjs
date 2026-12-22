@@ -49,10 +49,12 @@ export class DynamoDBQuizStore {
     const clientConfig = { region };
     if (endpoint) {
       clientConfig.endpoint = endpoint;
-      clientConfig.credentials = {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID || 'test',
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || 'test',
-      };
+      if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+        clientConfig.credentials = {
+          accessKeyId: 'test',
+          secretAccessKey: 'test',
+        };
+      }
     }
 
     const client = new DynamoDBClient(clientConfig);
@@ -117,7 +119,12 @@ export class DynamoDBQuizStore {
 
 export function createStoreFromEnv(env = process.env) {
   const tableName = env.QUIZ_TABLE_NAME;
-  const endpoint = env.DYNAMODB_ENDPOINT || env.AWS_ENDPOINT_URL;
+  const endpoint =
+    env.DYNAMODB_ENDPOINT ||
+    env.AWS_ENDPOINT_URL ||
+    (env.LOCALSTACK_HOSTNAME
+      ? `http://${env.LOCALSTACK_HOSTNAME}:${env.EDGE_PORT || 4566}`
+      : undefined);
   const region = env.AWS_REGION || 'ap-northeast-1';
 
   if (tableName) {

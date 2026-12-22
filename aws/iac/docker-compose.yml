@@ -1,14 +1,14 @@
 services:
   localstack:
-    image: localstack/localstack:4.0
+    image: localstack/localstack:4.4.0
     container_name: portfolio-quiz-localstack
     ports:
       - "4566:4566"
+      - "4510-4559:4510-4559"
     environment:
       - SERVICES=dynamodb,s3,lambda,apigateway,iam,logs,sts
       - AWS_DEFAULT_REGION=ap-northeast-1
       - DEBUG=0
-      - LAMBDA_EXECUTOR=local
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
     healthcheck:

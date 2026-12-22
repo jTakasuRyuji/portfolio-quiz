@@ -116,7 +116,7 @@ resource "aws_lambda_function" "api" {
   handler          = "api/src/handler.handler"
   filename         = var.lambda_zip_path
   source_code_hash = filebase64sha256(var.lambda_zip_path)
-  timeout          = 15
+  timeout          = 30
   memory_size      = 256
 
   environment {
