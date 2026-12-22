@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-quiz-aws",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 1 (AWS v0.1) Lambda API, validation engine, and Bookshelf Quiz Web UI for portfolio-quiz.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test api/test/*.test.mjs",
+    "build:lambda": "node scripts/package-lambda.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0",
+    "fast-xml-parser": "^4.5.0",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.24.1"
+  }
+}

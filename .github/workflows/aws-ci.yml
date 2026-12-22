@@ -1,0 +1,122 @@
+name: AWS Phase 1 CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'aws/**'
+      - 'concept/**'
+      - '.github/workflows/aws-ci.yml'
+  pull_request:
+    paths:
+      - 'aws/**'
+      - 'concept/**'
+      - '.github/workflows/aws-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  app-test:
+    name: Unit & Integration Tests + Lambda Package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aws/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: aws/app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:lambda
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lambda-zip
+          path: aws/iac/dist/lambda.zip
+
+  iac-validate:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    needs: app-test
+    defaults:
+      run:
+        working-directory: aws/iac
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lambda-zip
+          path: aws/iac/dist
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  localstack-e2e:
+    name: LocalStack IaC & Smoke Test
+    runs-on: ubuntu-latest
+    needs: iac-validate
+    services:
+      localstack:
+        image: localstack/localstack:4.0
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: dynamodb,s3,lambda,apigateway,iam,logs,sts
+          AWS_DEFAULT_REGION: ap-northeast-1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lambda-zip
+          path: aws/iac/dist
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+      - name: Apply Terraform to LocalStack
+        working-directory: aws/iac
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -var-file="localstack.tfvars"
+      - name: Run Smoke Tests against LocalStack API Gateway
+        working-directory: aws/iac
+        run: bash ./scripts/smoke-test.sh
+
+  deploy-aws:
+    name: Deploy to AWS (OIDC)
+    runs-on: ubuntu-latest
+    needs: localstack-e2e
+    if: github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ENABLED == 'true'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lambda-zip
+          path: aws/iac/dist
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: ap-northeast-1
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.9.8'
+      - name: Terraform Apply
+        working-directory: aws/iac
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -var="environment=prod" -var="use_localstack=false"
+      - name: Sync Web Assets to S3
+        working-directory: aws/iac
+        run: |
+          BUCKET="$(terraform output -raw web_bucket_name)"
+          aws s3 sync ../app/web "s3://${BUCKET}" --delete

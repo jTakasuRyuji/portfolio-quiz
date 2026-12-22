@@ -1,0 +1,52 @@
+id: demo-alphabet-meaning
+title: アルファベットとその意味（デモ問題集）
+description: データベースが空（0件）のときに自動ロードされるデモ用クイズセットです。アルファベット1文字が表す代表的な意味・語源・IT用語を確認しましょう。
+category: Demo / Alphabet
+author: portfolio-quiz
+version: "1.0"
+questions:
+  - id: q1
+    prompt: "アルファベットの「A」の起源（フェニキア文字アレフ）が表していたとされるものはどれ？"
+    choices:
+      - "雄牛の頭（Ox）"
+      - "太陽（Sun）"
+      - "波（Wave）"
+      - "矢じり（Arrow）"
+    answerIndex: 0
+    explanation: "「A」はフェニキア文字のアレフ（雄牛の頭）に由来し、逆さにすると角の生えた牛の顔の形に見えます。"
+  - id: q2
+    prompt: "NATOフォネティックコード（通話表）で「B」を表す単語はどれ？"
+    choices:
+      - "Baker"
+      - "Bravo"
+      - "Beta"
+      - "Bridge"
+    answerIndex: 1
+    explanation: "国際的な通話表であるNATOフォネティックコードでは、A=Alfa、B=Bravo、C=Charlie と定められています。"
+  - id: q3
+    prompt: "Web開発やクラウド設計でよく登場する頭文字「C」の『CRUD』において、Cは何を意味する？"
+    choices:
+      - "Compile"
+      - "Cache"
+      - "Create"
+      - "Connect"
+    answerIndex: 2
+    explanation: "CRUD は Create（作成）、Read（読取）、Update（更新）、Delete（削除）の4つの基本データ操作を指します。"
+  - id: q4
+    prompt: "「D」から始まる『DNS』がインターネットで担う主な役割はどれ？"
+    choices:
+      - "ドメイン名とIPアドレスを対応付ける"
+      - "通信経路のパケットを暗号化する"
+      - "Webページのスタイルを定義する"
+      - "データベースのテーブルを自動正規化する"
+    answerIndex: 0
+    explanation: "DNS（Domain Name System）は、人間が読みやすいドメイン名をIPアドレスへ名前解決する仕組みです。"
+  - id: q5
+    prompt: "「I」から始まる『IaC』は何の略称？"
+    choices:
+      - "Internet as Cloud"
+      - "Infrastructure as Code"
+      - "Interface and Compiler"
+      - "Identity Access Control"
+    answerIndex: 1
+    explanation: "IaC（Infrastructure as Code）は、Terraform などのコードによってインフラ構成を宣言的・再現可能に管理する手法です。"

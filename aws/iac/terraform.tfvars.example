@@ -1,0 +1,6 @@
+# Copy this file to terraform.tfvars for AWS deployments (do not commit secrets)
+project_name   = "portfolio-quiz"
+environment    = "prod"
+aws_region     = "ap-northeast-1"
+use_localstack = false
+allowed_origin = "https://your-cloudfront-or-s3-origin.example.com"

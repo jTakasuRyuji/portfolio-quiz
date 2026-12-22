@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>portfolio-quiz | 本棚型マルチクラウド・クイズアプリ (AWS v0.1)</title>
+    <meta
+      name="description"
+      content="GitHub上のYAML/XML問題集をQRコードから動的ロードして本棚管理・出題できる、マルチクラウド比較ポートフォリオ用クイズアプリ（AWS Phase 1 / v0.1）。"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1c18'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fffdf9' font-family='Georgia,serif' font-size='38' font-weight='700'%3EQ%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">Q</span>
+          <div>
+            <h1 class="brand-title">portfolio-quiz</h1>
+            <p class="brand-subtitle">AWS Phase 1 (v0.1) &middot; Bookshelf &amp; QR Quiz</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="storage-badge" class="meta-pill" title="現在のストレージ状態">接続中...</span>
+          <button id="open-qr-modal-btn" class="btn btn-primary" type="button">
+            QRコードから読み込む
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Status / Toast Banner -->
+      <section id="status-banner" class="status-banner hidden" aria-live="polite"></section>
+
+      <!-- Bookshelf View -->
+      <section id="bookshelf-view" class="view-section" aria-labelledby="bookshelf-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="bookshelf-heading" class="section-title">問題集の本棚</h2>
+            <p id="bookshelf-summary" class="section-caption">
+              保存済みの問題セットを選択してクイズを開始できます。
+            </p>
+          </div>
+          <div class="section-controls">
+            <button id="refresh-shelf-btn" class="btn btn-ghost" type="button">
+              再読み込み
+            </button>
+          </div>
+        </div>
+
+        <div id="bookshelf-grid" class="bookshelf-grid" role="list"></div>
+      </section>
+
+      <!-- Quiz Player View -->
+      <section id="quiz-view" class="view-section hidden" aria-labelledby="quiz-set-title">
+        <div class="quiz-topbar">
+          <button id="back-to-shelf-btn" class="btn btn-ghost" type="button">
+            &larr; 本棚に戻る
+          </button>
+          <div class="quiz-meta">
+            <span id="quiz-progress-text" class="mono-text">Q 1 / 5</span>
+            <span id="quiz-score-live" class="meta-pill">スコア: 0</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="quiz-progress-bar" class="progress-fill"></div>
+        </div>
+
+        <article class="quiz-card">
+          <header class="quiz-card-header">
+            <span id="quiz-set-category" class="book-category"></span>
+            <h2 id="quiz-set-title" class="quiz-set-title"></h2>
+          </header>
+
+          <p id="question-prompt" class="question-prompt"></p>
+          <div id="choices-container" class="choices-list" role="radiogroup" aria-label="選択肢"></div>
+
+          <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+            <p id="feedback-verdict" class="feedback-verdict"></p>
+            <p id="feedback-explanation" class="feedback-explanation"></p>
+          </div>
+
+          <footer class="quiz-card-footer">
+            <span class="hint-text">キーボード 1〜6 で回答、Enter で次へ</span>
+            <button id="next-question-btn" class="btn btn-primary hidden" type="button">
+              次の問題へ &rarr;
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Result View -->
+      <section id="result-view" class="view-section hidden" aria-labelledby="result-heading">
+        <article class="result-card">
+          <p class="result-eyebrow">QUIZ COMPLETED</p>
+          <h2 id="result-heading" class="result-title">結果レポート</h2>
+          <p id="result-book-title" class="result-subtitle"></p>
+
+          <div class="result-metrics">
+            <div class="metric-item">
+              <span class="metric-label">スコア</span>
+              <strong id="result-score" class="metric-value">0 / 0</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">正答率</span>
+              <strong id="result-accuracy" class="metric-value">0%</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">最大連続正解</span>
+              <strong id="result-streak" class="metric-value">0</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="retry-quiz-btn" class="btn btn-primary" type="button">もう一度挑戦する</button>
+            <button id="result-to-shelf-btn" class="btn btn-secondary" type="button">本棚に戻る</button>
+          </div>
+
+          <div class="review-section">
+            <h3 class="review-heading">全問振り返り</h3>
+            <ol id="review-list" class="review-list"></ol>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- QR Import Modal -->
+    <dialog id="qr-modal" class="modal" aria-labelledby="qr-modal-title">
+      <div class="modal-surface">
+        <header class="modal-header">
+          <div>
+            <h2 id="qr-modal-title" class="modal-title">QRコードから問題集を読み込む</h2>
+            <p class="modal-subtitle">
+              GitHub 上の YAML / XML 問題集（Raw URL・Blob URL・ディープリンク）に対応しています。
+            </p>
+          </div>
+          <button id="close-qr-modal-btn" class="icon-btn" type="button" aria-label="閉じる">
+            &times;
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <div class="qr-camera-block">
+            <div class="qr-camera-header">
+              <span class="field-label">1. カメラで QR コードをスキャン</span>
+              <button id="toggle-camera-btn" class="btn btn-secondary btn-sm" type="button">
+                カメラを起動
+              </button>
+            </div>
+            <div id="camera-stage" class="camera-stage hidden">
+              <video id="qr-video" class="qr-video" playsinline muted></video>
+              <p id="camera-status" class="camera-status">QRコードを枠内に映してください…</p>
+            </div>
+          </div>
+
+          <form id="qr-import-form" class="qr-form">
+            <label for="qr-payload-input" class="field-label">
+              2. QRペイロード（URL または <code>myapp://load?url=...</code>）
+            </label>
+            <input
+              id="qr-payload-input"
+              name="qrPayload"
+              type="text"
+              class="text-input mono-text"
+              placeholder="https://github.com/owner/repo/blob/main/quiz.yaml"
+              autocomplete="off"
+              required
+            />
+            <div id="qr-preview-box" class="qr-preview-box hidden"></div>
+            <p id="qr-error-text" class="error-text hidden" role="alert"></p>
+
+            <div class="modal-footer-actions">
+              <button id="qr-submit-btn" class="btn btn-primary" type="submit">
+                この問題集を読み込む
+              </button>
+              <button id="qr-cancel-btn" class="btn btn-ghost" type="button">キャンセル</button>
+            </div>
+          </form>
+
+          <div class="sample-import-block">
+            <p class="field-label">ローカル／オフライン検証用サンプル</p>
+            <p class="sample-caption">
+              外部ネットワークに接続せず、XML パース・スキーマ検証・本棚登録・削除確認の一連フローを試せます。
+            </p>
+            <button id="import-xml-sample-btn" class="btn btn-secondary btn-sm" type="button">
+              XMLサンプル（3大クラウド基礎比較）を本棚へ追加
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Delete Confirmation Modal (Explicit Yes / No per SPEC 2.3) -->
+    <dialog id="delete-modal" class="modal" aria-labelledby="delete-modal-title">
+      <div class="modal-surface modal-surface-sm">
+        <header class="modal-header">
+          <h2 id="delete-modal-title" class="modal-title">問題集の削除確認</h2>
+        </header>
+        <div class="modal-body">
+          <p id="delete-modal-message" class="delete-message"></p>
+          <p class="delete-warning">
+            「Yes」を選択すると、ストレージとローカルキャッシュから完全に削除（Destroy）されます。
+          </p>
+          <div class="delete-actions">
+            <button id="delete-no-btn" class="btn btn-secondary" type="button">
+              No（キャンセル）
+            </button>
+            <button id="delete-yes-btn" class="btn btn-danger" type="button">
+              Yes（完全に削除）
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>portfolio-quiz &middot; Multi-Cloud Monorepo (AWS Phase 1 / v0.1)</span>
+        <span class="mono-text">HTTPS + GitHub Raw + Zod + LocalStorage Cache</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

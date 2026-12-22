@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & dist
+dist/
+build/
+*.zip
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.tfvars
+!aws/iac/localstack.tfvars
+!aws/iac/terraform.tfvars.example
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+
+# LocalStack & local data
+.localstack/
+volume/
+data/
+*.sqlite
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

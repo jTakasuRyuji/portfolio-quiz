@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quizSet>
+  <id>sample-multicloud-basics</id>
+  <title>3大クラウド基礎比較（XMLサンプル）</title>
+  <description>AWS・Google Cloud・Azure の主要マネージドサービス対応を学ぶための XML 形式サンプル問題集です。</description>
+  <category>Multi-Cloud</category>
+  <author>portfolio-quiz</author>
+  <version>1.0</version>
+  <questions>
+    <question>
+      <id>mc1</id>
+      <prompt>AWS の「Amazon DynamoDB」に相当する Google Cloud のマネージド NoSQL サービスはどれ？</prompt>
+      <choices>
+        <choice>Cloud SQL</choice>
+        <choice>Cloud Firestore</choice>
+        <choice>Cloud Storage</choice>
+        <choice>Cloud Pub/Sub</choice>
+      </choices>
+      <answerIndex>1</answerIndex>
+      <explanation>Cloud Firestore は Google Cloud のサーバーレス NoSQL ドキュメントデータベースで、DynamoDB と同様の自動スケーリングを備えています。</explanation>
+    </question>
+    <question>
+      <id>mc2</id>
+      <prompt>AWS Lambda をローカル環境で再現・検証するために本プロジェクト（Phase 1）で採用しているエミュレータはどれ？</prompt>
+      <choices>
+        <choice>Azurite</choice>
+        <choice>Minikube</choice>
+        <choice>LocalStack</choice>
+        <choice>Vagrant</choice>
+      </choices>
+      <answerIndex>2</answerIndex>
+      <explanation>LocalStack は AWS の S3・DynamoDB・Lambda・API Gateway などをローカル Docker コンテナ上でエミュレートできるツールです。</explanation>
+    </question>
+    <question>
+      <id>mc3</id>
+      <prompt>GitHub Actions から AWS / GCP / Azure へ長期シークレットキーを持たずに安全にデプロイ認証する推奨方式はどれ？</prompt>
+      <choices>
+        <choice>アクセスキーをリポジトリに平文コミットする</choice>
+        <choice>OIDC（OpenID Connect）フェデレーション認証を使う</choice>
+        <choice>Basic認証ヘッダーを固定値で埋め込む</choice>
+        <choice>rootユーザーのパスワードを共有する</choice>
+      </choices>
+      <answerIndex>1</answerIndex>
+      <explanation>OIDC を利用することで短寿命トークンによる一時認証が可能となり、静的な認証情報の漏洩リスクを大幅に低減できます。</explanation>
+    </question>
+  </questions>
+</quizSet>
