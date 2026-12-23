@@ -209,7 +209,7 @@ questions:
 
 ## 公式シラバス準拠クイズ問題集（全5資格 &times; 50問 = 250問）
 
-[`concept/quiz-sets/`](./concept/quiz-sets/README.md) に、各試験の公式ガイド・シラバスに沿った 50 問セットを収録しています（全 250 問が CI の Zod スキーマ検証をパス）。
+[`concept/quiz-sets/`](./concept/quiz-sets/README.md) に、各試験の公式ガイド・シラバスに沿った 50 問セットを収録しています（全 250 問が CI の Zod スキーマ検証をパス）。今後追加予定の AI・セキュリティ・IaC 基礎資格は **[Feature List](./concept/quiz-sets/FEATURE_LIST.md)** で管理しています。
 
 | 資格・試験 | 問題数 | ファイル | 準拠シラバス・出題領域 |
 | :--- | :---: | :--- | :--- |
@@ -227,6 +227,7 @@ questions:
 - アーキテクチャ詳細・シーケンス図: [`concept/ARCHITECTURE.md`](./concept/ARCHITECTURE.md)
 - JSON Schema: [`concept/schema/quiz-set.schema.json`](./concept/schema/quiz-set.schema.json)
 - 公式シラバス準拠問題集カタログ（250問）: [`concept/quiz-sets/README.md`](./concept/quiz-sets/README.md)
+- 追加予定 IT / AI 資格テストセット Feature List: [`concept/quiz-sets/FEATURE_LIST.md`](./concept/quiz-sets/FEATURE_LIST.md)
 - HTML5 解説スライド: [`concept/slides/index.html`](./concept/slides/index.html)
 - AWS Phase 1 実行ガイド: [`aws/README.md`](./aws/README.md)
 
