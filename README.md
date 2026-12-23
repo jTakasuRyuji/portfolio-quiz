@@ -227,6 +227,7 @@ questions:
 - アーキテクチャ詳細・シーケンス図: [`concept/ARCHITECTURE.md`](./concept/ARCHITECTURE.md)
 - JSON Schema: [`concept/schema/quiz-set.schema.json`](./concept/schema/quiz-set.schema.json)
 - 公式シラバス準拠問題集カタログ（250問）: [`concept/quiz-sets/README.md`](./concept/quiz-sets/README.md)
+- 最新シラバス適用検証レポート: [`concept/quiz-sets/SYLLABUS_VERIFICATION.md`](./concept/quiz-sets/SYLLABUS_VERIFICATION.md)
 - 追加予定 IT / AI 資格テストセット Feature List: [`concept/quiz-sets/FEATURE_LIST.md`](./concept/quiz-sets/FEATURE_LIST.md)
 - HTML5 解説スライド: [`concept/slides/index.html`](./concept/slides/index.html)
 - AWS Phase 1 実行ガイド: [`aws/README.md`](./aws/README.md)

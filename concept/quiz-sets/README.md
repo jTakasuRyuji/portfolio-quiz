@@ -2,7 +2,8 @@
 
 `concept/schema/quiz-set.schema.json` および `aws/app/api/src/parser.mjs`（Zod 厳格スキーマ検証）に完全準拠した、主要クラウド資格・IPA 国家試験向けの問題集コレクションです。
 
-> 今後追加予定の同レベル IT・AI・セキュリティ・開発基盤系資格の一覧は **[Feature List（追加予定テストセット一覧）](./FEATURE_LIST.md)** を参照してください。
+> - 今後追加予定の同レベル IT・AI・人気プロダクト＆お遊び資格の一覧は **[Feature List（追加予定テストセット一覧）](./FEATURE_LIST.md)** を参照してください。
+> - 各問題集が最新の公式シラバスに適合しているかの監査状況は **[最新シラバス適用検証レポート（SYLLABUS_VERIFICATION.md）](./SYLLABUS_VERIFICATION.md)** で管理しています。
 
 ---
 
