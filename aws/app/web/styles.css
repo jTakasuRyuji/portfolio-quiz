@@ -393,11 +393,16 @@ body {
 .book-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
+.book-actions .btn {
+  white-space: nowrap;
+}
+
 .book-actions .btn-primary {
-  flex: 1;
+  flex: 1 1 auto;
 }
 
 .empty-shelf {
@@ -850,6 +855,199 @@ body {
   margin: 0 0 10px;
   font-size: 0.82rem;
   color: var(--ink-secondary);
+}
+
+.sample-select-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sample-select-row select {
+  flex: 1;
+  min-width: 220px;
+}
+
+.book-exam-bar {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.tag-memorization {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* 3-Minute Time Attack HUD */
+.time-attack-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.hud-timer-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.hud-timer {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.hud-timer.warn {
+  color: var(--warning-ink);
+}
+
+.hud-timer.urgent {
+  color: var(--danger);
+}
+
+.hud-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-value {
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+/* Real-Exam Judge Panel */
+.judge-panel {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.judge-panel.verdict-pass {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.judge-panel.verdict-borderline {
+  border-color: #d6a954;
+  background: var(--warning-bg);
+}
+
+.judge-panel.verdict-retry {
+  border-color: #df9c9c;
+  background: var(--danger-bg);
+}
+
+.judge-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.judge-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  background: var(--ink-primary);
+  color: #fff;
+}
+
+.verdict-pass .judge-badge {
+  background: var(--success);
+}
+
+.verdict-borderline .judge-badge {
+  background: var(--warning-ink);
+}
+
+.verdict-retry .judge-badge {
+  background: var(--danger);
+}
+
+.judge-headline {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+}
+
+.judge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.judge-check {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.judge-check-label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.judge-check-value {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.judge-note {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.judge-coaching {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 640px) {
+  .judge-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .delete-message {

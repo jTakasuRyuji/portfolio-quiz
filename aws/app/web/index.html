@@ -6,7 +6,7 @@
     <title>portfolio-quiz | 本棚型マルチクラウド・クイズアプリ (AWS v0.1)</title>
     <meta
       name="description"
-      content="GitHub上のYAML/XML問題集をQRコードから動的ロードして本棚管理・出題できる、マルチクラウド比較ポートフォリオ用クイズアプリ（AWS Phase 1 / v0.1）。"
+      content="GitHub上のYAML/XML問題集をQRコードから動的ロードして本棚管理・3分タイムアタック実試験判定・通常演習ができる、マルチクラウド比較ポートフォリオ用クイズアプリ（AWS Phase 1 / v0.1）。"
     />
     <link
       rel="icon"
@@ -28,13 +28,13 @@
           <span class="brand-mark" aria-hidden="true">Q</span>
           <div>
             <h1 class="brand-title">portfolio-quiz</h1>
-            <p class="brand-subtitle">AWS Phase 1 (v0.1) &middot; Bookshelf &amp; QR Quiz</p>
+            <p class="brand-subtitle">AWS Phase 1 (v0.1) &middot; Bookshelf &amp; 3-Min Exam Time Attack</p>
           </div>
         </div>
         <div class="header-actions">
           <span id="storage-badge" class="meta-pill" title="現在のストレージ状態">接続中...</span>
           <button id="open-qr-modal-btn" class="btn btn-primary" type="button">
-            QRコードから読み込む
+            問題集を追加 / QR読込
           </button>
         </div>
       </div>
@@ -50,7 +50,7 @@
           <div>
             <h2 id="bookshelf-heading" class="section-title">問題集の本棚</h2>
             <p id="bookshelf-summary" class="section-caption">
-              保存済みの問題セットを選択してクイズを開始できます。
+              問題セットを選び、「3分タイムアタック（実試験ペース判定）」または「通常練習」を開始できます。
             </p>
           </div>
           <div class="section-controls">
@@ -70,10 +70,32 @@
             &larr; 本棚に戻る
           </button>
           <div class="quiz-meta">
+            <span id="quiz-mode-badge" class="meta-pill">通常練習</span>
             <span id="quiz-progress-text" class="mono-text">Q 1 / 5</span>
             <span id="quiz-score-live" class="meta-pill">スコア: 0</span>
           </div>
         </div>
+
+        <!-- 3-Minute Time Attack Live HUD -->
+        <section id="time-attack-hud" class="time-attack-hud hidden" aria-label="3分タイムアタック計測状況">
+          <div class="hud-timer-wrap">
+            <span class="hud-label">残り時間</span>
+            <strong id="hud-timer" class="hud-timer mono-text">03:00</strong>
+          </div>
+          <div class="hud-stats">
+            <div class="hud-stat">
+              <span class="hud-label">3分ペース目安</span>
+              <strong id="hud-pace-target" class="hud-value mono-text">解答 0 / 目標 3問</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">実試験基準</span>
+              <strong id="hud-exam-rule" class="hud-value mono-text">60分60問 ・ 合格70%</strong>
+            </div>
+          </div>
+          <button id="finish-attack-btn" class="btn btn-secondary btn-sm" type="button" disabled>
+            終了して判定
+          </button>
+        </section>
 
         <div class="progress-track" aria-hidden="true">
           <div id="quiz-progress-bar" class="progress-fill"></div>
@@ -94,7 +116,7 @@
           </div>
 
           <footer class="quiz-card-footer">
-            <span class="hint-text">キーボード 1〜6 で回答、Enter で次へ</span>
+            <span class="hint-text">キーボード 1〜4 で回答、Enter で次へ</span>
             <button id="next-question-btn" class="btn btn-primary hidden" type="button">
               次の問題へ &rarr;
             </button>
@@ -105,13 +127,33 @@
       <!-- Result View -->
       <section id="result-view" class="view-section hidden" aria-labelledby="result-heading">
         <article class="result-card">
-          <p class="result-eyebrow">QUIZ COMPLETED</p>
+          <p id="result-eyebrow" class="result-eyebrow">QUIZ COMPLETED</p>
           <h2 id="result-heading" class="result-title">結果レポート</h2>
           <p id="result-book-title" class="result-subtitle"></p>
 
+          <!-- Real-Exam Time Attack Judge Panel -->
+          <section id="judge-panel" class="judge-panel hidden" aria-label="実試験ジャッジ結果">
+            <div id="judge-banner" class="judge-banner">
+              <span id="judge-badge" class="judge-badge mono-text">PASS</span>
+              <strong id="judge-headline" class="judge-headline"></strong>
+            </div>
+            <div class="judge-grid">
+              <div class="judge-check">
+                <span class="judge-check-label">正答率ジャッジ（実試験合格ライン比較）</span>
+                <strong id="judge-accuracy-detail" class="judge-check-value"></strong>
+              </div>
+              <div class="judge-check">
+                <span class="judge-check-label">実試験所要時間ジャッジ（ペース換算）</span>
+                <strong id="judge-pace-detail" class="judge-check-value"></strong>
+              </div>
+            </div>
+            <p id="judge-note" class="judge-note"></p>
+            <p id="judge-coaching" class="judge-coaching"></p>
+          </section>
+
           <div class="result-metrics">
             <div class="metric-item">
-              <span class="metric-label">スコア</span>
+              <span class="metric-label">スコア（正解 / 解答）</span>
               <strong id="result-score" class="metric-value">0 / 0</strong>
             </div>
             <div class="metric-item">
@@ -119,32 +161,33 @@
               <strong id="result-accuracy" class="metric-value">0%</strong>
             </div>
             <div class="metric-item">
-              <span class="metric-label">最大連続正解</span>
+              <span id="result-third-label" class="metric-label">最大連続正解</span>
               <strong id="result-streak" class="metric-value">0</strong>
             </div>
           </div>
 
           <div class="result-actions">
             <button id="retry-quiz-btn" class="btn btn-primary" type="button">もう一度挑戦する</button>
-            <button id="result-to-shelf-btn" class="btn btn-secondary" type="button">本棚に戻る</button>
+            <button id="switch-mode-btn" class="btn btn-secondary" type="button">3分タイムアタックで挑戦</button>
+            <button id="result-to-shelf-btn" class="btn btn-ghost" type="button">本棚に戻る</button>
           </div>
 
           <div class="review-section">
-            <h3 class="review-heading">全問振り返り</h3>
+            <h3 class="review-heading">解答した問題の振り返り</h3>
             <ol id="review-list" class="review-list"></ol>
           </div>
         </article>
       </section>
     </main>
 
-    <!-- QR Import Modal -->
+    <!-- QR & Built-in Exam Set Import Modal -->
     <dialog id="qr-modal" class="modal" aria-labelledby="qr-modal-title">
       <div class="modal-surface">
         <header class="modal-header">
           <div>
-            <h2 id="qr-modal-title" class="modal-title">QRコードから問題集を読み込む</h2>
+            <h2 id="qr-modal-title" class="modal-title">問題集を読み込む（QR / 公式シラバスセット）</h2>
             <p class="modal-subtitle">
-              GitHub 上の YAML / XML 問題集（Raw URL・Blob URL・ディープリンク）に対応しています。
+              GitHub 上の YAML / XML（Raw・Blob・ディープリンク）または同梱の公式シラバス50問セットを読み込めます。
             </p>
           </div>
           <button id="close-qr-modal-btn" class="icon-btn" type="button" aria-label="閉じる">
@@ -168,7 +211,7 @@
 
           <form id="qr-import-form" class="qr-form">
             <label for="qr-payload-input" class="field-label">
-              2. QRペイロード（URL または <code>myapp://load?url=...</code>）
+              2. QRペイロード（GitHub URL または <code>myapp://load?url=...</code>）
             </label>
             <input
               id="qr-payload-input"
@@ -191,13 +234,18 @@
           </form>
 
           <div class="sample-import-block">
-            <p class="field-label">ローカル／オフライン検証用サンプル</p>
+            <label for="sample-select" class="field-label">
+              3. 公式シラバス 50問セット / ローカル検証用サンプル
+            </label>
             <p class="sample-caption">
-              外部ネットワークに接続せず、XML パース・スキーマ検証・本棚登録・削除確認の一連フローを試せます。
+              AZ-900・AWS CLF・GCP エッセンシャル・基本情報・ITパスポート（各50問）や XML サンプルをオフラインで本棚へ追加できます。
             </p>
-            <button id="import-xml-sample-btn" class="btn btn-secondary btn-sm" type="button">
-              XMLサンプル（3大クラウド基礎比較）を本棚へ追加
-            </button>
+            <div class="sample-select-row">
+              <select id="sample-select" class="text-input"></select>
+              <button id="import-sample-btn" class="btn btn-secondary btn-sm" type="button">
+                本棚へ追加
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -229,7 +277,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>portfolio-quiz &middot; Multi-Cloud Monorepo (AWS Phase 1 / v0.1)</span>
-        <span class="mono-text">HTTPS + GitHub Raw + Zod + LocalStorage Cache</span>
+        <span class="mono-text">3-Min Exam Time Attack + HTTPS GitHub Raw + Zod</span>
       </div>
     </footer>
 

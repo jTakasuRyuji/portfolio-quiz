@@ -1,3 +1,10 @@
+import {
+  TIME_ATTACK_SECONDS,
+  computeExamBenchmarks,
+  evaluateTimeAttack,
+  resolveExamProfile,
+} from './time-attack.js';
+
 const CACHE_KEY = 'portfolio-quiz:v0.1:bookshelf-cache';
 const API_BASE = window.PORTFOLIO_QUIZ_API_BASE || '';
 
@@ -11,15 +18,21 @@ const SPINE_COLORS = [
 
 const state = {
   books: [],
+  samples: [],
   isDemoMode: false,
   storageKind: 'unknown',
   activeQuiz: null,
+  activeQuestions: [],
+  playMode: 'normal', // 'normal' | 'time-attack'
   currentIndex: 0,
   answered: false,
   score: 0,
   streak: 0,
   maxStreak: 0,
   history: [],
+  attackStartedAtMs: 0,
+  attackRemainingSeconds: TIME_ATTACK_SECONDS,
+  attackTimerId: null,
   pendingDeleteBook: null,
   cameraStream: null,
   scanFrameId: null,
@@ -36,9 +49,15 @@ const dom = {
 
   quizView: document.getElementById('quiz-view'),
   backToShelfBtn: document.getElementById('back-to-shelf-btn'),
+  quizModeBadge: document.getElementById('quiz-mode-badge'),
   quizProgressText: document.getElementById('quiz-progress-text'),
   quizProgressBar: document.getElementById('quiz-progress-bar'),
   quizScoreLive: document.getElementById('quiz-score-live'),
+  timeAttackHud: document.getElementById('time-attack-hud'),
+  hudTimer: document.getElementById('hud-timer'),
+  hudPaceTarget: document.getElementById('hud-pace-target'),
+  hudExamRule: document.getElementById('hud-exam-rule'),
+  finishAttackBtn: document.getElementById('finish-attack-btn'),
   quizSetCategory: document.getElementById('quiz-set-category'),
   quizSetTitle: document.getElementById('quiz-set-title'),
   questionPrompt: document.getElementById('question-prompt'),
@@ -49,11 +68,21 @@ const dom = {
   nextQuestionBtn: document.getElementById('next-question-btn'),
 
   resultView: document.getElementById('result-view'),
+  resultEyebrow: document.getElementById('result-eyebrow'),
   resultBookTitle: document.getElementById('result-book-title'),
+  judgePanel: document.getElementById('judge-panel'),
+  judgeBadge: document.getElementById('judge-badge'),
+  judgeHeadline: document.getElementById('judge-headline'),
+  judgeAccuracyDetail: document.getElementById('judge-accuracy-detail'),
+  judgePaceDetail: document.getElementById('judge-pace-detail'),
+  judgeNote: document.getElementById('judge-note'),
+  judgeCoaching: document.getElementById('judge-coaching'),
   resultScore: document.getElementById('result-score'),
   resultAccuracy: document.getElementById('result-accuracy'),
+  resultThirdLabel: document.getElementById('result-third-label'),
   resultStreak: document.getElementById('result-streak'),
   retryQuizBtn: document.getElementById('retry-quiz-btn'),
+  switchModeBtn: document.getElementById('switch-mode-btn'),
   resultToShelfBtn: document.getElementById('result-to-shelf-btn'),
   reviewList: document.getElementById('review-list'),
 
@@ -69,7 +98,8 @@ const dom = {
   cameraStage: document.getElementById('camera-stage'),
   qrVideo: document.getElementById('qr-video'),
   cameraStatus: document.getElementById('camera-status'),
-  importXmlSampleBtn: document.getElementById('import-xml-sample-btn'),
+  sampleSelect: document.getElementById('sample-select'),
+  importSampleBtn: document.getElementById('import-sample-btn'),
 
   deleteModal: document.getElementById('delete-modal'),
   deleteMessage: document.getElementById('delete-modal-message'),
@@ -82,6 +112,22 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function formatClock(totalSeconds) {
+  const clamped = Math.max(0, Math.ceil(totalSeconds));
+  const mins = Math.floor(clamped / 60);
+  const secs = clamped % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function shuffleQuestions(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 function showBanner(message, type = 'info') {
@@ -132,10 +178,44 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
+function stopAttackTimer() {
+  if (state.attackTimerId) {
+    clearInterval(state.attackTimerId);
+    state.attackTimerId = null;
+  }
+}
+
 function switchView(viewName) {
+  if (viewName !== 'quiz') {
+    stopAttackTimer();
+  }
   dom.bookshelfView.classList.toggle('hidden', viewName !== 'bookshelf');
   dom.quizView.classList.toggle('hidden', viewName !== 'quiz');
   dom.resultView.classList.toggle('hidden', viewName !== 'result');
+}
+
+async function loadSamplesCatalog() {
+  try {
+    const data = await apiFetch('/api/samples');
+    state.samples = Array.isArray(data.samples) ? data.samples : [];
+  } catch {
+    state.samples = [
+      { key: 'az-900', label: 'AZ-900: Azure Fundamentals（50問 / 45分・70%）' },
+      { key: 'aws-clf', label: 'AWS CLF-C02: Cloud Practitioner（50問 / 90分65問・70%）' },
+      { key: 'gcp-essentials', label: 'GCP エッセンシャル: Digital Leader（50問 / 90分60問・70%）' },
+      { key: 'fe-basic-info', label: '基本情報技術者試験（FE）（50問 / 90分60問・60%）' },
+      { key: 'it-passport', label: 'ITパスポート試験（IP）（50問 / 120分100問・60%）' },
+      { key: 'cloud-basics-xml', label: '3大クラウド基礎比較（XMLサンプル・3問）' },
+    ];
+  }
+
+  dom.sampleSelect.textContent = '';
+  state.samples.forEach((sample) => {
+    const opt = document.createElement('option');
+    opt.value = sample.key;
+    opt.textContent = sample.label;
+    dom.sampleSelect.appendChild(opt);
+  });
 }
 
 /**
@@ -155,7 +235,7 @@ async function loadBookshelf({ autoLoadDemoIfEmpty = true } = {}) {
         state.books = [demoData.item];
         state.isDemoMode = true;
         showBanner(
-          'データベースが0件（クリーン状態）のため、リポジトリ内のデモ用クイズセットを自動ロードしました。',
+          'データベースが0件（クリーン状態）のため、リポジトリ内のデモ用クイズセットを自動ロードしました。右上の「問題集を追加」から5資格50問セットも読み込めます。',
           'info',
         );
       } else {
@@ -168,7 +248,6 @@ async function loadBookshelf({ autoLoadDemoIfEmpty = true } = {}) {
       saveLocalCache(listData.items);
     }
   } catch (err) {
-    // Offline fallback to localStorage cache
     const cached = loadLocalCache();
     state.books = cached;
     state.isDemoMode = false;
@@ -195,11 +274,11 @@ function renderBookshelf() {
       el(
         'p',
         '',
-        'QRコードから GitHub 上の YAML / XML 問題集を読み込むか、デモ問題集を再ロードできます。',
+        'QRコードや公式シラバス50問セットから問題集を読み込むか、デモ問題集を再ロードできます。',
       ),
     );
     const actions = el('div', 'empty-shelf-actions');
-    const qrBtn = el('button', 'btn btn-primary', 'QRコードから読み込む');
+    const qrBtn = el('button', 'btn btn-primary', '問題集を追加 / QR読込');
     qrBtn.type = 'button';
     qrBtn.addEventListener('click', openQrModal);
 
@@ -214,10 +293,13 @@ function renderBookshelf() {
   }
 
   dom.bookshelfSummary.textContent = state.isDemoMode
-    ? 'デモモード表示中（DBは0件のままクリーンに保たれています）。QRコードで問題集を追加すると実データ運用へ切り替わります。'
+    ? 'デモモード表示中（DBは0件のままクリーン）。問題集を追加すると実データ運用へ切り替わります。'
     : `${state.books.length} 冊の問題集が本棚に登録されています。`;
 
   state.books.forEach((book, idx) => {
+    const profile = resolveExamProfile(book);
+    const bench = computeExamBenchmarks(profile);
+
     const card = el('article', 'book-card');
     card.setAttribute('role', 'listitem');
 
@@ -232,30 +314,58 @@ function renderBookshelf() {
     badges.appendChild(el('span', 'tag', String(book.format || 'yaml').toUpperCase()));
     if (book.sourceType === 'demo') {
       badges.appendChild(el('span', 'tag tag-demo', 'AUTO DEMO'));
+    } else if (book.sourceType === 'official-syllabus') {
+      badges.appendChild(el('span', 'tag', '公式シラバス'));
     } else if (book.sourceType === 'sample-qr') {
       badges.appendChild(el('span', 'tag', 'SAMPLE XML'));
     } else {
       badges.appendChild(el('span', 'tag', 'GITHUB QR'));
+    }
+    if (profile.style === 'memorization') {
+      badges.appendChild(el('span', 'tag tag-memorization', '覚え問題・慣れ重視'));
     }
     body.appendChild(badges);
 
     body.appendChild(el('h3', 'book-title', book.title));
     body.appendChild(el('p', 'book-description', book.description || '説明はありません。'));
 
+    const examBar = el('div', 'book-exam-bar');
+    examBar.appendChild(
+      el(
+        'span',
+        'mono-text',
+        `実試験: ${bench.examDurationMinutes}分/${bench.examQuestionCount}問 (${bench.examSecondsPerQuestion}秒/問)`,
+      ),
+    );
+    examBar.appendChild(
+      el(
+        'span',
+        'mono-text',
+        `合格${bench.passingAccuracyPercent}% ・ 3分基準 ${bench.minQuestionsForPace}問`,
+      ),
+    );
+    body.appendChild(examBar);
+
     const meta = el('div', 'book-meta');
-    meta.appendChild(el('span', '', `全 ${book.questions.length} 問`));
+    meta.appendChild(el('span', '', `収録 ${book.questions.length} 問`));
     meta.appendChild(el('span', 'mono-text', `v${book.version || '1.0'}`));
     body.appendChild(meta);
 
     const actions = el('div', 'book-actions');
-    const playBtn = el('button', 'btn btn-primary', 'クイズを始める');
+    const attackBtn = el('button', 'btn btn-primary btn-sm', '3分タイムアタック');
+    attackBtn.type = 'button';
+    attackBtn.id = `start-attack-${book.id}`;
+    attackBtn.addEventListener('click', () => startQuiz(book, 'time-attack'));
+    actions.appendChild(attackBtn);
+
+    const playBtn = el('button', 'btn btn-secondary btn-sm', '通常練習');
     playBtn.type = 'button';
     playBtn.id = `start-quiz-${book.id}`;
-    playBtn.addEventListener('click', () => startQuiz(book));
+    playBtn.addEventListener('click', () => startQuiz(book, 'normal'));
     actions.appendChild(playBtn);
 
     if (book.sourceType !== 'demo') {
-      const delBtn = el('button', 'btn btn-secondary', '削除');
+      const delBtn = el('button', 'btn btn-ghost btn-sm', '削除');
       delBtn.type = 'button';
       delBtn.id = `delete-quiz-${book.id}`;
       delBtn.addEventListener('click', () => openDeleteModal(book));
@@ -268,10 +378,15 @@ function renderBookshelf() {
   });
 }
 
-/* --- Quiz Gameplay & Scoring --- */
+/* --- Quiz Gameplay, 3-Minute Time Attack & Scoring --- */
 
-function startQuiz(book) {
+function startQuiz(book, mode = 'normal') {
+  stopAttackTimer();
+
   state.activeQuiz = book;
+  state.playMode = mode;
+  state.activeQuestions =
+    mode === 'time-attack' ? shuffleQuestions(book.questions) : [...book.questions];
   state.currentIndex = 0;
   state.answered = false;
   state.score = 0;
@@ -281,18 +396,72 @@ function startQuiz(book) {
 
   dom.quizSetCategory.textContent = book.category || 'General';
   dom.quizSetTitle.textContent = book.title;
+  dom.quizModeBadge.textContent = mode === 'time-attack' ? '3分タイムアタック' : '通常練習';
+
+  if (mode === 'time-attack') {
+    const profile = resolveExamProfile(book);
+    const bench = computeExamBenchmarks(profile);
+    state.attackStartedAtMs = Date.now();
+    state.attackRemainingSeconds = TIME_ATTACK_SECONDS;
+    dom.timeAttackHud.classList.remove('hidden');
+    dom.finishAttackBtn.disabled = true;
+    dom.hudExamRule.textContent = `${bench.examDurationMinutes}分${bench.examQuestionCount}問 ・ 合格${bench.passingAccuracyPercent}%`;
+    updateTimeAttackHud();
+
+    state.attackTimerId = setInterval(() => {
+      const elapsedSec = Math.floor((Date.now() - state.attackStartedAtMs) / 1000);
+      state.attackRemainingSeconds = Math.max(0, TIME_ATTACK_SECONDS - elapsedSec);
+      updateTimeAttackHud();
+      if (state.attackRemainingSeconds <= 0) {
+        finishTimeAttack();
+      }
+    }, 250);
+  } else {
+    dom.timeAttackHud.classList.add('hidden');
+  }
+
   switchView('quiz');
   renderCurrentQuestion();
 }
 
+function updateTimeAttackHud() {
+  if (state.playMode !== 'time-attack' || !state.activeQuiz) return;
+
+  const profile = resolveExamProfile(state.activeQuiz);
+  const bench = computeExamBenchmarks(profile);
+  const rem = state.attackRemainingSeconds;
+
+  dom.hudTimer.textContent = formatClock(rem);
+  dom.hudTimer.classList.toggle('warn', rem <= 60 && rem > 30);
+  dom.hudTimer.classList.toggle('urgent', rem <= 30);
+
+  const answeredCount = state.history.length;
+  dom.hudPaceTarget.textContent = `解答 ${answeredCount}問 / 3分基準 ${bench.minQuestionsForPace}問`;
+  dom.finishAttackBtn.disabled = answeredCount === 0;
+  dom.quizProgressBar.style.width = `${Math.round((rem / TIME_ATTACK_SECONDS) * 100)}%`;
+}
+
+function finishTimeAttack() {
+  stopAttackTimer();
+  renderResult();
+}
+
 function renderCurrentQuestion() {
-  const quiz = state.activeQuiz;
-  const q = quiz.questions[state.currentIndex];
-  const total = quiz.questions.length;
+  const q = state.activeQuestions[state.currentIndex];
+  const total = state.activeQuestions.length;
 
   state.answered = false;
-  dom.quizProgressText.textContent = `Q ${state.currentIndex + 1} / ${total}`;
-  dom.quizProgressBar.style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+  dom.quizProgressText.textContent =
+    state.playMode === 'time-attack'
+      ? `第 ${state.currentIndex + 1} 問（出題プール ${total}問）`
+      : `Q ${state.currentIndex + 1} / ${total}`;
+
+  if (state.playMode !== 'time-attack') {
+    dom.quizProgressBar.style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+  } else {
+    updateTimeAttackHud();
+  }
+
   dom.quizScoreLive.textContent = `スコア: ${state.score}`;
   dom.questionPrompt.textContent = q.prompt;
 
@@ -315,7 +484,7 @@ function selectAnswer(selectedIdx) {
   if (state.answered || !state.activeQuiz) return;
   state.answered = true;
 
-  const q = state.activeQuiz.questions[state.currentIndex];
+  const q = state.activeQuestions[state.currentIndex];
   const isCorrect = selectedIdx === q.answerIndex;
 
   if (isCorrect) {
@@ -333,6 +502,9 @@ function selectAnswer(selectedIdx) {
   });
 
   dom.quizScoreLive.textContent = `スコア: ${state.score}`;
+  if (state.playMode === 'time-attack') {
+    updateTimeAttackHud();
+  }
 
   const buttons = dom.choicesContainer.querySelectorAll('.choice-btn');
   buttons.forEach((btn, idx) => {
@@ -350,14 +522,14 @@ function selectAnswer(selectedIdx) {
     : `不正解 — 正解は「${q.choices[q.answerIndex]}」です。`;
   dom.feedbackExplanation.textContent = q.explanation || '';
 
-  const isLast = state.currentIndex === state.activeQuiz.questions.length - 1;
+  const isLast = state.currentIndex === state.activeQuestions.length - 1;
   dom.nextQuestionBtn.textContent = isLast ? '結果を見る →' : '次の問題へ →';
   dom.nextQuestionBtn.classList.remove('hidden');
 }
 
 function advanceQuiz() {
   if (!state.activeQuiz || !state.answered) return;
-  if (state.currentIndex + 1 < state.activeQuiz.questions.length) {
+  if (state.currentIndex + 1 < state.activeQuestions.length) {
     state.currentIndex += 1;
     renderCurrentQuestion();
   } else {
@@ -366,41 +538,97 @@ function advanceQuiz() {
 }
 
 function renderResult() {
-  const total = state.activeQuiz.questions.length;
-  const accuracy = total > 0 ? Math.round((state.score / total) * 100) : 0;
+  stopAttackTimer();
+
+  const answeredCount = state.history.length;
+  const accuracy = answeredCount > 0 ? Math.round((state.score / answeredCount) * 100) : 0;
 
   dom.resultBookTitle.textContent = state.activeQuiz.title;
-  dom.resultScore.textContent = `${state.score} / ${total}`;
+  dom.resultScore.textContent = `${state.score} / ${answeredCount}`;
   dom.resultAccuracy.textContent = `${accuracy}%`;
-  dom.resultStreak.textContent = `${state.maxStreak} 連続`;
 
-  dom.reviewList.textContent = '';
-  state.history.forEach((entry, idx) => {
-    const item = el('li', 'review-item');
-    const head = el('div', 'review-item-header');
-    head.appendChild(el('span', 'mono-text', `Q${idx + 1}`));
-    head.appendChild(
-      el(
-        'span',
-        entry.isCorrect ? 'review-badge-ok' : 'review-badge-ng',
-        entry.isCorrect ? '正解' : '不正解',
+  if (state.playMode === 'time-attack') {
+    const elapsedSeconds = Math.max(
+      1,
+      Math.min(
+        TIME_ATTACK_SECONDS,
+        Math.round((Date.now() - state.attackStartedAtMs) / 1000) || 1,
       ),
     );
-    item.appendChild(head);
-    item.appendChild(el('p', 'review-prompt', entry.question.prompt));
+    const profile = resolveExamProfile(state.activeQuiz);
+    const judge = evaluateTimeAttack({
+      examProfile: profile,
+      answeredCount,
+      correctCount: state.score,
+      elapsedSeconds,
+    });
 
-    const detailText = entry.isCorrect
-      ? `あなたの回答: ${entry.question.choices[entry.selectedIdx]}`
-      : `あなたの回答: ${entry.question.choices[entry.selectedIdx]} ／ 正解: ${
-          entry.question.choices[entry.question.answerIndex]
-        }`;
-    item.appendChild(el('p', 'review-detail', detailText));
+    dom.resultEyebrow.textContent = '3-MINUTE TIME ATTACK JUDGE';
+    dom.judgePanel.className = `judge-panel verdict-${judge.overallVerdict.toLowerCase()}`;
+    dom.judgeBadge.textContent = judge.overallVerdict;
+    dom.judgeHeadline.textContent = judge.overallLabel;
 
-    if (entry.question.explanation) {
-      item.appendChild(el('p', 'review-detail', `解説: ${entry.question.explanation}`));
+    dom.judgeAccuracyDetail.textContent = `${judge.accuracyPercent}%（合格ライン ${judge.benchmarks.passingAccuracyPercent}% → ${
+      judge.accuracyPassed ? 'クリア' : '未達'
+    }）`;
+
+    if (judge.projectedFullExamMinutes !== null) {
+      const deltaSign = judge.timeDeltaMinutes > 0 ? '+' : '';
+      dom.judgePaceDetail.textContent = `${judge.paceLabel}：実試験換算 ${judge.projectedFullExamMinutes}分 / 制限 ${judge.benchmarks.examDurationMinutes}分（${deltaSign}${judge.timeDeltaMinutes}分・${judge.userSecondsPerQuestion}秒/問）`;
+    } else {
+      dom.judgePaceDetail.textContent = `${judge.paceLabel}（3分基準: ${judge.benchmarks.minQuestionsForPace}問）`;
     }
-    dom.reviewList.appendChild(item);
-  });
+
+    dom.judgeNote.textContent = `${profile.note}（今回の経過時間: ${formatClock(elapsedSeconds)} / 解答数: ${answeredCount}問）`;
+    dom.judgeCoaching.textContent = judge.coachingMessage;
+
+    dom.resultThirdLabel.textContent = '平均解答ペース';
+    dom.resultStreak.textContent =
+      judge.userSecondsPerQuestion !== null ? `${judge.userSecondsPerQuestion}秒 / 問` : '-';
+    dom.retryQuizBtn.textContent = 'もう一度 3分タイムアタック';
+    dom.switchModeBtn.textContent = '通常練習でじっくり解く';
+  } else {
+    dom.resultEyebrow.textContent = 'PRACTICE COMPLETED';
+    dom.judgePanel.classList.add('hidden');
+    dom.resultThirdLabel.textContent = '最大連続正解';
+    dom.resultStreak.textContent = `${state.maxStreak} 連続`;
+    dom.retryQuizBtn.textContent = 'もう一度挑戦する';
+    dom.switchModeBtn.textContent = '3分タイムアタックで実試験判定';
+  }
+
+  dom.reviewList.textContent = '';
+  if (state.history.length === 0) {
+    const emptyItem = el('li', 'review-item');
+    emptyItem.appendChild(el('p', 'review-detail', '解答した問題がありませんでした。再挑戦してペースをつかみましょう。'));
+    dom.reviewList.appendChild(emptyItem);
+  } else {
+    state.history.forEach((entry, idx) => {
+      const item = el('li', 'review-item');
+      const head = el('div', 'review-item-header');
+      head.appendChild(el('span', 'mono-text', `Q${idx + 1}`));
+      head.appendChild(
+        el(
+          'span',
+          entry.isCorrect ? 'review-badge-ok' : 'review-badge-ng',
+          entry.isCorrect ? '正解' : '不正解',
+        ),
+      );
+      item.appendChild(head);
+      item.appendChild(el('p', 'review-prompt', entry.question.prompt));
+
+      const detailText = entry.isCorrect
+        ? `あなたの回答: ${entry.question.choices[entry.selectedIdx]}`
+        : `あなたの回答: ${entry.question.choices[entry.selectedIdx]} ／ 正解: ${
+            entry.question.choices[entry.question.answerIndex]
+          }`;
+      item.appendChild(el('p', 'review-detail', detailText));
+
+      if (entry.question.explanation) {
+        item.appendChild(el('p', 'review-detail', `解説: ${entry.question.explanation}`));
+      }
+      dom.reviewList.appendChild(item);
+    });
+  }
 
   switchView('result');
 }
@@ -421,7 +649,10 @@ function previewQrUrl(rawInput) {
       candidate = parsed.searchParams.get('url') || '';
     }
     const target = new URL(candidate);
-    if (target.protocol === 'https:' && (target.hostname === 'github.com' || target.hostname === 'raw.githubusercontent.com')) {
+    if (
+      target.protocol === 'https:' &&
+      (target.hostname === 'github.com' || target.hostname === 'raw.githubusercontent.com')
+    ) {
       let normalized = target.toString();
       if (target.hostname === 'github.com') {
         const segs = target.pathname.split('/').filter(Boolean);
@@ -484,7 +715,8 @@ async function startCamera() {
         if (barcodes.length > 0 && barcodes[0].rawValue) {
           dom.qrInput.value = barcodes[0].rawValue;
           previewQrUrl(barcodes[0].rawValue);
-          dom.cameraStatus.textContent = 'QRコードを検出しました！内容を確認して「読み込む」を押してください。';
+          dom.cameraStatus.textContent =
+            'QRコードを検出しました！内容を確認して「読み込む」を押してください。';
           stopCamera();
           return;
         }
@@ -595,22 +827,24 @@ dom.qrForm.addEventListener('submit', async (e) => {
   }
 });
 
-dom.importXmlSampleBtn.addEventListener('click', async () => {
-  dom.importXmlSampleBtn.disabled = true;
+dom.importSampleBtn.addEventListener('click', async () => {
+  const sampleKey = dom.sampleSelect.value;
+  if (!sampleKey) return;
+  dom.importSampleBtn.disabled = true;
   dom.qrErrorText.classList.add('hidden');
   try {
     const result = await apiFetch('/api/quiz-sets/import-sample', {
       method: 'POST',
-      body: JSON.stringify({ sampleKey: 'cloud-basics-xml' }),
+      body: JSON.stringify({ sampleKey }),
     });
     closeQrModal();
     await loadBookshelf({ autoLoadDemoIfEmpty: false });
-    showBanner(`XMLサンプル「${result.item.title}」をパース・検証して本棚へ追加しました。`, 'success');
+    showBanner(`「${result.item.title}」を検証して本棚へ追加しました。`, 'success');
   } catch (err) {
     dom.qrErrorText.textContent = err.message;
     dom.qrErrorText.classList.remove('hidden');
   } finally {
-    dom.importXmlSampleBtn.disabled = false;
+    dom.importSampleBtn.disabled = false;
   }
 });
 
@@ -618,15 +852,19 @@ dom.deleteNoBtn.addEventListener('click', closeDeleteModal);
 dom.deleteYesBtn.addEventListener('click', confirmDeleteBook);
 
 dom.backToShelfBtn.addEventListener('click', () => switchView('bookshelf'));
+dom.finishAttackBtn.addEventListener('click', finishTimeAttack);
 dom.nextQuestionBtn.addEventListener('click', advanceQuiz);
-dom.retryQuizBtn.addEventListener('click', () => startQuiz(state.activeQuiz));
+dom.retryQuizBtn.addEventListener('click', () => startQuiz(state.activeQuiz, state.playMode));
+dom.switchModeBtn.addEventListener('click', () =>
+  startQuiz(state.activeQuiz, state.playMode === 'time-attack' ? 'normal' : 'time-attack'),
+);
 dom.resultToShelfBtn.addEventListener('click', () => switchView('bookshelf'));
 
 document.addEventListener('keydown', (e) => {
   if (dom.quizView.classList.contains('hidden')) return;
   if (e.key >= '1' && e.key <= '6') {
     const idx = Number(e.key) - 1;
-    const totalChoices = state.activeQuiz?.questions[state.currentIndex]?.choices.length || 0;
+    const totalChoices = state.activeQuestions[state.currentIndex]?.choices.length || 0;
     if (!state.answered && idx < totalChoices) {
       selectAnswer(idx);
     }
@@ -637,4 +875,5 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Boot application
+loadSamplesCatalog();
 loadBookshelf({ autoLoadDemoIfEmpty: true });

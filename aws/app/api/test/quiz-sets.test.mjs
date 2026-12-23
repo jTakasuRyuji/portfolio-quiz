@@ -38,6 +38,13 @@ test('all 5 official-syllabus quiz sets pass strict Zod schema, count, balance, 
     assert.equal(parsed.id, spec.id, `${spec.filename} id mismatch`);
     assert.ok(!seenSetIds.has(parsed.id), `Duplicate quiz set id: ${parsed.id}`);
     seenSetIds.add(parsed.id);
+    assert.ok(parsed.examProfile, `${spec.filename} must define examProfile`);
+    assert.ok(parsed.examProfile.examDurationMinutes > 0);
+    assert.ok(parsed.examProfile.examQuestionCount > 0);
+    assert.ok(
+      parsed.examProfile.passingAccuracyPercent >= 60 &&
+        parsed.examProfile.passingAccuracyPercent <= 80,
+    );
 
     assert.equal(
       parsed.questions.length,

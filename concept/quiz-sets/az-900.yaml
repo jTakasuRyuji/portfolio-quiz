@@ -4,6 +4,12 @@ description: "Microsoft Learn 公式シラバス（AZ-900: Microsoft Azure Funda
 category: "Azure / AZ-900"
 author: "portfolio-quiz"
 version: "1.0"
+examProfile:
+  examDurationMinutes: 45
+  examQuestionCount: 45
+  passingAccuracyPercent: 70
+  style: "memorization"
+  note: "公式試験：45分・約40〜60問（基準45問換算：60秒/問）・合格700/1000点。覚え問題が中心のため、3分で3問以上のテンポに慣れることが目標です。"
 questions:
   - id: q1
     prompt: "クラウドの責任共有モデルにおいて、IaaS・PaaS・SaaS・オンプレミスのいずれのモデルを選択した場合でも、常に顧客側が責任を負う領域はどれですか。"

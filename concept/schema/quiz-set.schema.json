@@ -34,6 +34,36 @@
       "type": "string",
       "maxLength": 20
     },
+    "examProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["examDurationMinutes", "examQuestionCount", "passingAccuracyPercent"],
+      "properties": {
+        "examDurationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "examQuestionCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "passingAccuracyPercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "style": {
+          "type": "string",
+          "enum": ["memorization", "standard"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
     "questions": {
       "type": "array",
       "minItems": 1,

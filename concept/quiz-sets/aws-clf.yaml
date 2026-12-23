@@ -4,6 +4,12 @@ description: "AWS Certified Cloud Practitioner（CLF-C02）公式試験ガイド
 category: "AWS / CLF-C02"
 author: "portfolio-quiz"
 version: "1.0"
+examProfile:
+  examDurationMinutes: 90
+  examQuestionCount: 65
+  passingAccuracyPercent: 70
+  style: "memorization"
+  note: "公式試験：90分・65問（約83秒/問）・合格700/1000点。サービス名と役割の覚え問題が中心のため、3分で3問以上をテンポよく解答して慣れることが目標です。"
 questions:
   # ============================================================
   # Domain 1: Cloud Concepts (24% / 12 questions: q1-q12)

@@ -4,6 +4,12 @@ description: "Google Cloud Digital Leader 試験ガイド（全6ドメイン）�
 category: "GCP / Digital Leader"
 author: "portfolio-quiz"
 version: "1.0"
+examProfile:
+  examDurationMinutes: 90
+  examQuestionCount: 60
+  passingAccuracyPercent: 70
+  style: "memorization"
+  note: "公式試験：90分・50〜60問（基準60問換算：90秒/問）・合格目安70%。覚え問題が中心のエッセンシャル帯のため、迷わず即答して慣れることが目標です。"
 questions:
   - id: q1
     prompt: "オンプレミス環境と比較したとき、パブリッククラウド（Google Cloud）を採用することで得られる主なビジネス上の利点として最も適切なものはどれか？"

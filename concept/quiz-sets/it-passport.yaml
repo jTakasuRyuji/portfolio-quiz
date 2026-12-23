@@ -4,6 +4,12 @@ description: "IPA ITパスポート試験（IP）公式シラバス Ver.6.4 に�
 category: "IPA / ITパスポート"
 author: "portfolio-quiz"
 version: "1.0"
+examProfile:
+  examDurationMinutes: 120
+  examQuestionCount: 100
+  passingAccuracyPercent: 60
+  style: "standard"
+  note: "公式試験：120分・100問（72秒/問）・合格600/1000点。3分で2.5問（最低3問）が実試験ペースの基準ラインです。"
 questions:
   - id: q1
     prompt: "企業活動における「コーポレートガバナンス」の説明として、最も適切なものはどれか。"

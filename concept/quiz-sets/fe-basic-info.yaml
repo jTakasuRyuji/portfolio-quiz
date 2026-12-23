@@ -4,6 +4,12 @@ description: "IPA 基本情報技術者試験（FE）公式シラバス（Ver.9.
 category: "IPA / 基本情報 (FE)"
 author: "portfolio-quiz"
 version: "1.0"
+examProfile:
+  examDurationMinutes: 90
+  examQuestionCount: 60
+  passingAccuracyPercent: 60
+  style: "standard"
+  note: "公式試験（科目A）：90分・60問（90秒/問）・合格600/1000点。計算・アルゴリズム問題に時間を残すため、3分で2問（ギリギリ）〜3問以上を目指します。"
 questions:
   - id: q1
     prompt: "8ビットの2の補数表現で表された2進数「11101010」を10進数に変換した値として、正しいものはどれか。"

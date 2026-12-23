@@ -27,6 +27,16 @@ const questionSchema = z
     path: ['answerIndex'],
   });
 
+const examProfileSchema = z
+  .object({
+    examDurationMinutes: z.coerce.number().int().min(1).max(600),
+    examQuestionCount: z.coerce.number().int().min(1).max(500),
+    passingAccuracyPercent: z.coerce.number().int().min(1).max(100),
+    style: z.enum(['memorization', 'standard']).optional().default('standard'),
+    note: z.string().max(240).optional().default(''),
+  })
+  .strict();
+
 export const quizSetSchema = z
   .object({
     id: z
@@ -40,6 +50,7 @@ export const quizSetSchema = z
     category: z.string().max(40, 'カテゴリは40文字以内にしてください。').optional().default('General'),
     author: z.string().max(60, '作成者は60文字以内にしてください。').optional().default('unknown'),
     version: z.coerce.string().max(20, 'バージョンは20文字以内にしてください。').optional().default('1.0'),
+    examProfile: examProfileSchema.optional(),
     questions: z
       .array(questionSchema)
       .min(1, '問題は1問以上必要です。')
@@ -91,6 +102,7 @@ function normalizeXmlStructure(parsed) {
     ...(root.category !== undefined ? { category: root.category } : {}),
     ...(root.author !== undefined ? { author: root.author } : {}),
     ...(root.version !== undefined ? { version: root.version } : {}),
+    ...(root.examProfile !== undefined ? { examProfile: root.examProfile } : {}),
     questions,
   };
 }
