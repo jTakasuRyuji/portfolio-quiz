@@ -1,0 +1,457 @@
+id: gcp-cloud-essentials
+title: "GCP エッセンシャル: Google Cloud 基礎（50問）"
+description: "Google Cloud Digital Leader 試験ガイド（全6ドメイン）および Google Cloud Fundamentals: Core Infrastructure に準拠した基礎問題集です。デジタルトランスフォーメーション、データ・AI活用、インフラ・アプリのモダナイズ、セキュリティ、クラウド運用まで50問で体系的に確認できます。"
+category: "GCP / Digital Leader"
+author: "portfolio-quiz"
+version: "1.0"
+questions:
+  - id: q1
+    prompt: "オンプレミス環境と比較したとき、パブリッククラウド（Google Cloud）を採用することで得られる主なビジネス上の利点として最も適切なものはどれか？"
+    choices:
+      - "物理サーバーのハードウェア保守やデータセンターの電力管理を自社で細かく制御できる"
+      - "需要の急増に応じてリソースを迅速に拡張でき、市場投入までの時間（アジリティ）を短縮できる"
+      - "すべてのソフトウェアライセンスとアプリケーション設定の運用責任をクラウド事業者に完全移管できる"
+      - "インターネット接続を完全に遮断したクローズド環境を初期設定のまま無料で構築できる"
+    answerIndex: 1
+    explanation: "パブリッククラウドでは物理インフラの調達・保守をクラウド事業者に委ね、必要に応じてリソースを迅速に拡張・縮小（弾力性・スケーラビリティ）できるため、新サービスの市場投入を大幅に高速化できます。"
+  - id: q2
+    prompt: "企業がオンプレミスのデータセンターから Google Cloud へ移行することで実現する財務モデルの変化（CapEx から OpEx への移行）と TCO（総所有コスト）の説明として正しいものはどれか？"
+    choices:
+      - "多額の初期設備投資（CapEx）を抑え、使った分だけ支払う運用費（OpEx）モデルへ移行し、電力・冷却・保守人件費を含めた TCO を最適化できる"
+      - "すべてのクラウド利用料を固定の設備投資（CapEx）として一括計上することで、キャッシュフローを固定化できる"
+      - "サーバー本体の購入費のみが削減対象であり、運用管理やダウンタイムのコストは TCO に含まれない"
+      - "クラウドへ移行すればリソースの使用量にかかわらず必ず月額固定料金になり、予算超過が発生しなくなる"
+    answerIndex: 0
+    explanation: "クラウド移行により、ハードウェア先行購入の CapEx（資本的支出）から従量課金の OpEx（運用費）へ転換できます。TCO にはハードウェア費用だけでなく電力・空調・保守運用・アップグレードコストも含まれ、総合的な最適化が可能です。"
+  - id: q3
+    prompt: "クラウドサービスモデル（IaaS・PaaS・SaaS）のうち、OS やミドルウェア、ランタイムの管理をクラウド事業者に任せ、開発者がアプリケーションコードとデータの開発に集中できるモデルはどれか？"
+    choices:
+      - "IaaS（Infrastructure as a Service）"
+      - "オンプレミス仮想化基盤"
+      - "PaaS（Platform as a Service）"
+      - "SaaS（Software as a Service）"
+    answerIndex: 2
+    explanation: "PaaS（App Engine など）ではハードウェア、OS、ランタイムの管理をクラウド事業者が担い、利用者はアプリとデータに専念できます。IaaS（Compute Engine）は OS 以降の管理が必要で、SaaS（Google Workspace）は完成済みアプリを利用します。"
+  - id: q4
+    prompt: "規制要件のため機密データをオンプレミスに残しつつ、需要変動の大きい Web フロントエンドを Google Cloud で稼働させる構成と、複数のパブリッククラウド事業者を併用する構成の正しい組み合わせはどれか？"
+    choices:
+      - "前者がマルチクラウド、後者がハイブリッドクラウド"
+      - "前者がプライベートクラウド、後者がシングルクラウド"
+      - "前者がパブリッククラウド、後者がコミュニティクラウド"
+      - "前者がハイブリッドクラウド、後者がマルチクラウド"
+    answerIndex: 3
+    explanation: "オンプレミス（またはプライベートクラウド）とパブリッククラウドを組み合わせる構成が「ハイブリッドクラウド」、Google Cloud と他社クラウドなど複数のパブリッククラウドを併用する構成が「マルチクラウド」です。"
+  - id: q5
+    prompt: "企業が特定のクラウド事業者に依存しすぎる「ベンダーロックイン」を回避し、ワークロードの可搬性を高めるための Google Cloud のアプローチとして最も適切なものはどれか？"
+    choices:
+      - "独自仕様のプロプライエタリ OS のみに最適化された仮想マシンイメージを利用する"
+      - "Kubernetes や Apache Beam、TensorFlow などのオープンソース技術とコンテナ、オープン API を活用する"
+      - "すべてのアプリケーションを単一リージョンの専用物理サーバーに固定配備する"
+      - "データ転送コストを削減するため、標準 SQL を廃止して独自の非公開クエリ言語を採用する"
+    answerIndex: 1
+    explanation: "Google Cloud は Kubernetes（GKE）、Apache Beam（Dataflow）、PostgreSQL/MySQL（Cloud SQL）などオープンソースやオープン標準を積極的に採用しており、他クラウドやオンプレミスとの可搬性を高めベンダーロックインを軽減できます。"
+  - id: q6
+    prompt: "Google Cloud のサステナビリティ（持続可能性）への取り組みや支援機能の説明として正しいものはどれか？"
+    choices:
+      - "24時間365日カーボンフリーエネルギー（CFE）での運用を目指しており、Carbon Footprint ツールでクラウド利用に伴う排出量を可視化できる"
+      - "カーボンフリーエネルギー率は全リージョンで一律であり、リージョン選択は環境負荷に影響しない"
+      - "サステナビリティ支援機能は Enterprise 契約の専用ハードウェア利用者のみに提供される"
+      - "データセンターの省電力化のため、夜間は自動的に顧客の仮想マシンを停止する仕様になっている"
+    answerIndex: 0
+    explanation: "Google Cloud は 24時間365日カーボンフリーエネルギー（CFE）での稼働を目標とし、各リージョンの CFE 比率の公開や、排出量を計測・報告できる「Carbon Footprint」、不要リソースを検出する Active Assist などを提供しています。"
+  - id: q7
+    prompt: "顧客の氏名・購入金額・注文日などの厳密なスキーマを持つ表形式データと、動画・音声・画像・PDF などの固定スキーマを持たないデータの分類として正しいものはどれか？"
+    choices:
+      - "前者が非構造化データ、後者が構造化データ"
+      - "前者が半構造化データ、後者が構造化データ"
+      - "前者が構造化データ、後者が非構造化データ"
+      - "前者がストリーミングデータ、後者がバッチデータ"
+    answerIndex: 2
+    explanation: "リレーショナルデータベースの行と列に収まる厳密なスキーマを持つデータは「構造化データ」、画像・動画・音声・自由記述テキストなどは「非構造化データ」です。JSON や XML は「半構造化データ」に分類されます。"
+  - id: q8
+    prompt: "データレイク（Data Lake）とデータウェアハウス（Data Warehouse）の違いに関する説明として最も適切なものはどれか？"
+    choices:
+      - "データレイクは構造化データ専用であり、データウェアハウスは画像や動画などの生データ保存に適している"
+      - "データウェアハウスは変換前の生データをそのまま保管し、データレイクは BI レポート専用の集計済みデータのみを保管する"
+      - "データレイクとデータウェアハウスは同一の概念であり、Google Cloud では両方とも Cloud SQL で実装する"
+      - "データレイクは多様な形式の生データをそのまま大規模に保管でき、データウェアハウスは分析向けに整理・構造化されたデータの高速クエリに最適化されている"
+    answerIndex: 3
+    explanation: "Google Cloud では、構造化・非構造化を問わず生データを低コストに蓄積するデータレイクとして Cloud Storage が、整理された大規模データを SQL で高速分析するデータウェアハウスとして BigQuery が広く利用されます。"
+  - id: q9
+    prompt: "Cloud Storage のストレージクラス（Standard・Nearline・Coldline・Archive）と Autoclass 機能の説明として正しいものはどれか？"
+    choices:
+      - "アクセス頻度が低いほど保存単価が下がり、Nearline は月1回未満、Coldline は四半期に1回未満、Archive は年1回未満のアクセス向けであり、Autoclass はアクセス頻度に応じてクラスを自動移行する"
+      - "Archive クラスは可用性や耐久性が Standard クラスより大幅に低く、復元には数日の手動作業が必要である"
+      - "Nearline と Coldline は最低保存期間の制約がないため、1日だけ保存して削除する一時ファイルに最適である"
+      - "Autoclass を有効にすると、すべてのオブジェクトが自動的に削除されてコストがゼロになる"
+    answerIndex: 0
+    explanation: "Cloud Storage の全クラスは同じ高耐久性・低レイテンシ API を持ちつつ、最低保存期間（Nearline 30日、Coldline 90日、Archive 365日）と取得料金で最適化されています。Autoclass を使えばオブジェクト単位で自動的に最適クラスへ移行できます。"
+  - id: q10
+    prompt: "フルマネージドなリレーショナルデータベースである Cloud SQL と Cloud Spanner を比較したとき、Cloud Spanner を選択すべき典型的なユースケースはどれか？"
+    choices:
+      - "単一リージョン内で動作する中小規模の社内システム向けに MySQL や PostgreSQL を手軽に運用したい場合"
+      - "グローバルに分散した大規模トランザクション処理において、水平スケーリングと強い整合性、最大 99.999% の高可用性が必要な場合"
+      - "画像ファイルや動画アセットなどの非構造化オブジェクトをペタバイト規模で安価にアーカイブしたい場合"
+      - "クライアントアプリのオフライン同期機能を持つモバイル向けドキュメントデータベースを構築したい場合"
+    answerIndex: 1
+    explanation: "Cloud SQL は MySQL・PostgreSQL・SQL Server のマネージドサービスで主にリージョン内の垂直スケールに適します。Cloud Spanner は世界規模での水平スケール、強い外部整合性、マルチリージョン最大 99.999% の可用性を備えたリレーショナル DB です。"
+  - id: q11
+    prompt: "Google Cloud の NoSQL データベースのうち、IoT センサーデータや金融取引履歴、広告配信ログなど、ペタバイト規模の時系列・分析データに対して数ミリ秒の低レイテンシ読み書きを提供するワイドカラム型 DB はどれか？"
+    choices:
+      - "Firestore"
+      - "Cloud SQL"
+      - "Cloud Bigtable"
+      - "Memorystore"
+    answerIndex: 2
+    explanation: "Cloud Bigtable は HBase 互換 API を持つ大規模・低レイテンシのワイドカラム NoSQL DB で、IoT・金融・AdTech・機械学習の特徴量ストアに最適です。一方 Firestore はモバイル・Web アプリ向けのサーバーレスなドキュメント型 NoSQL DB です。"
+  - id: q12
+    prompt: "Google Cloud のサーバーレス・エンタープライズデータウェアハウスである BigQuery のアーキテクチャ上の大きな特長はどれか？"
+    choices:
+      - "分析クエリを実行する前に、利用者が毎回クラスターのノード数とディスク容量を手動でプロビジョニングする必要がある"
+      - "ストレージとコンピュートが同一の物理サーバーに強く結合されているため、両方同時にスケールする必要がある"
+      - "非構造化データのみを対象としており、標準 SQL によるクエリには対応していない"
+      - "ストレージとコンピュートが分離されており、インフラ管理不要のサーバーレスでペタバイト規模のデータを標準 SQL で高速分析できる"
+    answerIndex: 3
+    explanation: "BigQuery はストレージとコンピュート（Dremel クエリエンジン）を分離したフルマネージド・サーバーレス構造により、独立したスケーリングとペタバイト規模の超高速 SQL 分析をインフラ管理なしで実現します。"
+  - id: q13
+    prompt: "マイクロサービス間やデータパイプラインにおいて、イベントの発行側（Publisher）と購読側（Subscriber）を疎結合にし、グローバル規模で非同期メッセージを確実に送受信するフルマネージドサービスはどれか？"
+    choices:
+      - "Cloud DNS"
+      - "Pub/Sub"
+      - "Cloud Scheduler"
+      - "Cloud NAT"
+    answerIndex: 1
+    explanation: "Pub/Sub はフルマネージドな非同期メッセージング・イベント取り込みサービスです。送信側と受信側を切り離してトラフィックの急増を吸収し、リアルタイム分析やイベント駆動アーキテクチャの基盤として機能します。"
+  - id: q14
+    prompt: "Apache Beam をベースにストリーミング処理とバッチ処理の両方を統合パイプラインとしてサーバーレス実行できるサービスと、既存の Apache Hadoop や Apache Spark ワークロードをマネージドクラスターで移行・実行できるサービスの正しい組み合わせはどれか？"
+    choices:
+      - "前者が Dataflow、後者が Dataproc"
+      - "前者が Dataproc、後者が Dataflow"
+      - "前者が BigQuery、後者が Cloud Composer"
+      - "前者が Pub/Sub、後者が Cloud Bigtable"
+    answerIndex: 0
+    explanation: "Dataflow は Apache Beam によるフルマネージド・サーバーレスなストリームおよびバッチデータ処理サービスです。Dataproc は既存の Hadoop・Spark・Hive などのオープンソース資産を高速にクラウドへ移行・実行できるマネージドサービスです。"
+  - id: q15
+    prompt: "企業のデータ分析において、セマンティックモデリング層（LookML）を通じて全社で統一された指標定義を管理し、インタラクティブなダッシュボードや組み込み分析を提供する Google Cloud の BI プラットフォームはどれか？"
+    choices:
+      - "Cloud Composer"
+      - "Dataplex"
+      - "Looker"
+      - "Cloud Monitoring"
+    answerIndex: 2
+    explanation: "Looker は Google Cloud のエンタープライズ BI プラットフォームです。LookML によるセマンティック層で KPI やビジネスロジックを一元定義できるため、部門間での指標の食い違いを防ぎ、信頼性の高いセルフサービス分析を実現します。"
+  - id: q16
+    prompt: "AI（人工知能）、機械学習（ML）、生成 AI（Generative AI）の関係と特徴の説明として最も適切なものはどれか？"
+    choices:
+      - "機械学習は人間がすべての条件分岐を明示的にプログラムする手法であり、AI とは無関係な技術である"
+      - "生成 AI は既存の数値データの分類や回帰予測のみを行い、テキストや画像の生成はできない"
+      - "AI は生成 AI の一部であり、生成 AI の中にディープラーニングとルールベース処理が含まれる"
+      - "AI は人間の知能を模倣する広範な分野であり、その一部である機械学習はデータからパターンを学習し、さらにそのサブセットである生成 AI は大規模モデルを用いてテキスト・画像・コードなどの新しいコンテンツを生成できる"
+    answerIndex: 3
+    explanation: "AI の中にデータから自律的にパターンを学ぶ機械学習（ML）があり、ML の中にディープラーニング、さらにその応用として大規模な基盤モデルから新しいテキスト・画像・音声・コード等を創出する生成 AI が位置づけられます。"
+  - id: q17
+    prompt: "社内に専門の機械学習エンジニアがいないチームが、アップロードされた画像からの物体検出、音声のテキスト文字起こし、多言語翻訳、テキストの感情分析を迅速にアプリへ組み込みたい場合、最も適切なアプローチはどれか？"
+    choices:
+      - "Cloud Vision API、Speech-to-Text、Cloud Translation、Cloud Natural Language API などの事前トレーニング済み AI API を利用する"
+      - "Compute Engine 上に GPU クラスターを構築し、すべての深層学習モデルをゼロから独自に学習させる"
+      - "Cloud Spanner に画像や音声を保存し、標準 SQL の集計関数だけで翻訳や画像認識を実行する"
+      - "VPC ファイアウォールルールを設定して、ネットワークパケットから直接テキストの感情を判定する"
+    answerIndex: 0
+    explanation: "Google Cloud の事前トレーニング済み AI API（Vision、Speech-to-Text、Translation、Natural Language など）を使えば、独自の学習データやモデル構築なしで、REST/RPC 呼び出しだけで高精度な AI 機能を即座に導入できます。"
+  - id: q18
+    prompt: "請求書、領収書、契約書、各種申請フォームなどの非構造化ドキュメントからテキストや表形式の構造化データを自動抽出し、業務ワークフローを効率化するために特化した Google Cloud の AI サービスはどれか？"
+    choices:
+      - "Cloud Storage Transfer Service"
+      - "Document AI"
+      - "Cloud Armor"
+      - "Artifact Registry"
+    answerIndex: 1
+    explanation: "Document AI は請求書・領収書・身分証明書・契約書などの文書理解に特化したマネージド AI プラットフォームです。OCR に加え、事前学習済みパーサーやカスタム抽出器により業務システムで扱える構造化データへ変換します。"
+  - id: q19
+    prompt: "すでに BigQuery 上に蓄積されている膨大な顧客購買データを使い、データアナリストがデータを外部へ移動することなく、使い慣れた標準 SQL クエリだけで売上予測や顧客離脱予測の機械学習モデルを作成・実行できる機能はどれか？"
+    choices:
+      - "Cloud Build"
+      - "Dataproc"
+      - "BigQuery ML"
+      - "Cloud Spanner"
+    answerIndex: 2
+    explanation: "BigQuery ML を使うと、Python や専門的な ML フレームワークの知識がなくても、BigQuery 内で標準 SQL により機械学習モデルの作成・学習・推論を実行できます。データ移動のオーバーヘッドやセキュリティリスクも削減できます。"
+  - id: q20
+    prompt: "カスタムモデルの学習・デプロイ・監視（MLOps）から、AutoML、さらに Gemini やオープンモデルを検索・評価・微調整できる「Model Garden」までを一元的に提供する Google Cloud の統合 AI プラットフォームはどれか？"
+    choices:
+      - "Vertex AI"
+      - "Cloud Deployment Manager"
+      - "Cloud Run"
+      - "Apigee"
+    answerIndex: 0
+    explanation: "Vertex AI はデータの準備、AutoML、カスタム学習、モデル評価、エンドポイントへのデプロイ、MLOps パイプラインを統合したプラットフォームです。Model Garden では Google 製モデルやパートナー・オープンモデルを一元探索・活用できます。"
+  - id: q21
+    prompt: "テキストだけでなく画像・音声・動画・コードをネイティブに横断理解できる Google のマルチモーダル基盤モデルと、企業独自のデータに基づくエンタープライズ検索や対話型 AI エージェントを迅速に構築できるサービスの組み合わせはどれか？"
+    choices:
+      - "Cloud SQL と Cloud DNS"
+      - "Kubernetes と Cloud Load Balancing"
+      - "Apache Spark と Cloud VPN"
+      - "Gemini と Vertex AI Agent Builder"
+    answerIndex: 3
+    explanation: "Gemini はテキスト・画像・音声・動画・コードを統合的に扱えるマルチモーダルモデルです。Vertex AI Agent Builder を利用することで、社内ドキュメントと連携したエンタープライズ検索や生成 AI エージェントをローコードまたはコードで素早く構築できます。"
+  - id: q22
+    prompt: "基盤モデル（Foundation Models）を企業業務に導入する際、事実と異なる回答（ハルシネーション）を抑える「グラウンディング（Grounding）」と、Google の「責任ある AI（Responsible AI）」の原則の説明として正しいものはどれか？"
+    choices:
+      - "グラウンディングはモデルを完全にオフライン化して学習データを削除する手法であり、責任ある AI では人間の監督を排除する"
+      - "グラウンディングは信頼できる企業データや検索結果にモデルの出力を根拠づける手法であり、責任ある AI では公平性・説明可能性・プライバシー・安全性と人間による説明責任を重視する"
+      - "グラウンディングは GPU の冷却効率を高める物理設計を指し、責任ある AI はモデル推論料金の上限管理のみを意味する"
+      - "基盤モデルは事前学習済みであるためバイアスやハルシネーションは発生せず、グラウンディングや評価は不要である"
+    answerIndex: 1
+    explanation: "グラウンディング（RAG 等を含む）はモデルの回答を検証済みの自社データや最新情報源に紐づけることでハルシネーションを低減します。また Google の責任ある AI 原則では、社会的有益性、不当なバイアスの回避、安全性、プライバシー、人間による説明責任が重視されます。"
+  - id: q23
+    prompt: "Google Cloud のグローバルインフラストラクチャにおける「リージョン（Region）」「ゾーン（Zone）」「マルチリージョン（Multi-region）」の関係として正しいものはどれか？"
+    choices:
+      - "1つのゾーンの中に複数のリージョンが含まれ、リージョン間で自動的にすべての仮想マシンが同期複製される"
+      - "マルチリージョンは単一のデータセンター内に構築されるため、災害対策（DR）には利用できない"
+      - "リージョンは特定の地理的地域であり独立した障害ドメインである複数のゾーンから構成され、マルチリージョンは複数リージョンにまたがる高可用性・広域冗長構成を提供する"
+      - "ゾーンは課金アカウント単位で顧客ごとに専用割り当てされる論理フォルダである"
+    answerIndex: 2
+    explanation: "Google Cloud のリージョンは独立した電源・冷却・ネットワークを持つ複数のゾーン（通常3つ以上）で構成されます。複数ゾーンに分散配置することで単一障害点を排除し、マルチリージョン構成により広域災害にも耐えうる高可用性を実現します。"
+  - id: q24
+    prompt: "Google Cloud のリソース階層（Resource Hierarchy）の正しい順序とポリシー継承の仕組みはどれか？"
+    choices:
+      - "組織（Organization）→ フォルダ（Folders）→ プロジェクト（Projects）→ リソース（Resources）の順に構成され、IAM や組織ポリシーは上位から下位へ継承される"
+      - "プロジェクト → リソース → フォルダ → 組織の順に構成され、ポリシーは下位から上位へ継承される"
+      - "フォルダはプロジェクトの内部に複数作成でき、課金アカウントはリソースごとに個別設定する必要がある"
+      - "組織レベルで設定した IAM 権限はプロジェクトへ継承されず、すべてのリソースで個別再設定が必須である"
+    answerIndex: 0
+    explanation: "Google Cloud のリソース階層は「組織 → フォルダ → プロジェクト → リソース」の4層構造です。プロジェクトが課金や API 有効化・分離の基本単位となり、上位階層で付与した IAM ポリシーや制約は下位へ自動的に継承されます。"
+  - id: q25
+    prompt: "Compute Engine を利用してコスト効率と可用性を高める際、「Spot VM（旧 Preemptible VM）」と「マネージドインスタンスグループ（MIG）」の特徴の組み合わせとして正しいものはどれか？"
+    choices:
+      - "Spot VM は 99.999% の稼働保証がありミッションクリティカル DB に最適で、MIG は手動で1台ずつサーバーを起動する管理画面である"
+      - "Spot VM は一度作成すると停止できず、MIG はオンプレミスサーバーの物理ラックを管理するサービスである"
+      - "Spot VM と MIG は併用できず、MIG はコンテナ専用で仮想マシンには対応していない"
+      - "Spot VM は中断の可能性がある代わりに大幅な割引価格で利用できバッチ処理など耐障害性のあるワークロードに適し、MIG は同一構成の VM 群の自動スケーリングと自動修復（オートヒーリング）を提供する"
+    answerIndex: 3
+    explanation: "Spot VM は余剰キャパシティを活用することで通常のオンデマンド VM より大幅に安価（最大 60〜91% 割引）ですが、Google Cloud 側によりプリエンプト（中断）され得ます。MIG はインスタンステンプレートに基づき VM の自動拡張・負荷分散連携・異常時の自動再作成を行います。"
+  - id: q26
+    prompt: "Google Kubernetes Engine（GKE）の運用モードである「Autopilot」と「Standard」の主な違いとして正しいものはどれか？"
+    choices:
+      - "Autopilot は仮想マシン専用であり、Standard のみがコンテナのオーケストレーションに対応する"
+      - "Autopilot では Google がノードやクラスターインフラの構成・スケーリング・セキュリティを全面管理し Pod のリクエストリソース単位で課金される一方、Standard では利用者がノード構成を細かく制御できる"
+      - "Standard モードでは Kubernetes コントロールプレーンを利用者が手動で構築・パッチ適用する必要がある"
+      - "Autopilot モードは開発・テスト環境専用であり、本番ワークロードでは利用が禁止されている"
+    answerIndex: 1
+    explanation: "GKE はどちらのモードでもコントロールプレーンを Google が管理しますが、Autopilot はワーカーノードのプロビジョニングや最適化まで自動化され Pod 単位課金となる推奨モードです。Standard は特殊なカーネル設定やノード単位の細かな制御が必要な場合に選択します。"
+  - id: q27
+    prompt: "コンテナ化されたステートレスな Web アプリや API を、インフラ管理不要のサーバーレスで実行でき、リクエスト数に応じて自動スケーリングし、トラフィックがないときは「ゼロへスケール（Scale to zero）」してコストを抑えられるサービスはどれか？"
+    choices:
+      - "Cloud Run"
+      - "Compute Engine"
+      - "Cloud Bigtable"
+      - "Bare Metal Solution"
+    answerIndex: 0
+    explanation: "Cloud Run は Knative をベースとしたフルマネージドなサーバーレスコンテナ実行基盤です。任意の言語・ライブラリをコンテナにパッケージ化して即座にデプロイでき、リクエストに応じて高速スケールし、アイドル時はゼロインスタンスまで縮小して課金を抑えられます。"
+  - id: q28
+    prompt: "サーバー管理やインフラ設定を意識せず、サポートされている言語ランタイムにアプリケーションコードをデプロイするだけで、自動スケーリングやバージョン管理・トラフィック分割を利用できるフルマネージド PaaS はどれか？"
+    choices:
+      - "Compute Engine"
+      - "Cloud Interconnect"
+      - "App Engine"
+      - "Cloud NAT"
+    answerIndex: 2
+    explanation: "App Engine は Web アプリケーションやモバイルバックエンド向けのフルマネージド PaaS です。迅速なスケールとゼロスケールに対応するスタンダード環境と、カスタムランタイムや VM ベースの柔軟性を持つフレキシブル環境を提供しています。"
+  - id: q29
+    prompt: "Cloud Storage へのファイルアップロードや Pub/Sub へのメッセージ到着、HTTP リクエストといったイベントをトリガーにして、単一目的の関数コードをサーバーレスで自動実行するのに最も適したサービスはどれか？"
+    choices:
+      - "Dataproc"
+      - "Cloud Spanner"
+      - "Cloud VPN"
+      - "Cloud Run functions（旧 Cloud Functions）"
+    answerIndex: 3
+    explanation: "Cloud Run functions（旧 Cloud Functions）はイベント駆動型のサーバーレス関数実行環境（FaaS）です。サーバーのプロビジョニングや管理を行うことなく、ストレージ変更・メッセージ受信・HTTP 呼び出し等に応じた軽量処理を従量課金で実行できます。"
+  - id: q30
+    prompt: "Google Cloud の Virtual Private Cloud（VPC）のネットワーク設計上の大きな特徴として正しいものはどれか？"
+    choices:
+      - "VPC は単一のゾーンに限定されるため、リージョンをまたぐ通信には必ずパブリックインターネット経由の VPN が必要である"
+      - "VPC 自体はグローバルリソースであり、その中にリージョン単位のサブネットを作成することで、複数リージョン間を Google のプライベートバックボーン網で直接通信できる"
+      - "VPC 内ではファイアウォールルールを設定できないため、すべてのインスタンスに外部 IP アドレスの付与が必須である"
+      - "1つの Google Cloud プロジェクトには最大1つのサブネットしか作成できない"
+    answerIndex: 1
+    explanation: "Google Cloud の VPC は他社クラウドのリージョン単位 VPC と異なり「グローバルリソース」です。サブネットはリージョン単位で作成され、同じ VPC 内の異なるリージョンのリソース同士が Google の高速なプライベートネットワーク経由で安全に通信できます。"
+  - id: q31
+    prompt: "世界中のユーザーからのトラフィックを単一のグローバル Anycast IP で受け、最も近い正常なバックエンドへ分散するサービスと、Google のエッジ拠点で静的コンテンツをキャッシュして応答遅延とオリジン負荷を下げるサービスの組み合わせはどれか？"
+    choices:
+      - "Cloud Load Balancing と Cloud CDN"
+      - "Cloud VPN と Cloud Router"
+      - "Cloud DNS と Cloud Armor"
+      - "Cloud Build と Artifact Registry"
+    answerIndex: 0
+    explanation: "Cloud Load Balancing は単一のグローバル IP でマルチリージョン規模のトラフィック分散と自動フェイルオーバーを実現します。Cloud CDN と組み合わせることで、Google のグローバルエッジキャッシュからコンテンツを高速配信できます。"
+  - id: q32
+    prompt: "オンプレミスのデータセンターと Google Cloud の VPC を接続するハイブリッドネットワーク構成において、パブリックインターネットを経由せず高帯域・低レイテンシの専用プライベート接続を提供するサービスと、インターネット経由で IPsec 暗号化トンネルを素早く張るサービスの組み合わせはどれか？"
+    choices:
+      - "前者が Cloud VPN、後者が Cloud Interconnect"
+      - "前者が Cloud CDN、後者が Cloud NAT"
+      - "前者が Cloud Interconnect（Dedicated / Partner）、後者が Cloud VPN"
+      - "前者が Cloud Armor、後者が VPC Service Controls"
+    answerIndex: 2
+    explanation: "Cloud Interconnect（Dedicated Interconnect および Partner Interconnect）はパブリックインターネットを回避した高スループット・低遅延のプライベート接続を提供します。Cloud VPN は既存のインターネット回線上に IPsec 暗号化トンネルを迅速・低コストに構築できます。"
+  - id: q33
+    prompt: "ハイブリッド環境やマルチクラウド環境にまたがる企業内外の API を一元的に設計・保護・トラフィック制御（レート制限）・分析・収益化するための Google Cloud のフルライフサイクル API 管理プラットフォームはどれか？"
+    choices:
+      - "Cloud Trace"
+      - "Looker"
+      - "Cloud Composer"
+      - "Apigee"
+    answerIndex: 3
+    explanation: "Apigee は Google Cloud の API 管理プラットフォームです。API プロキシによる認証・認可・レート制限・脅威保護に加え、開発者ポータルの提供、利用状況の可視化、API の収益化までライフサイクル全体を統合管理します。"
+  - id: q34
+    prompt: "コンテナイメージや各種言語パッケージを安全に保管するマネージドレジストリ、ソースコードから自動でビルド・テスト・デプロイを行うサーバーレス CI/CD、さらにオンプレミスや他社クラウドを含む環境で Kubernetes を一貫管理するプラットフォームの正しい組み合わせはどれか？"
+    choices:
+      - "Cloud Storage、Cloud Scheduler、Compute Engine"
+      - "Artifact Registry、Cloud Build、GKE Enterprise（旧 Anthos）"
+      - "BigQuery、Dataflow、Dataproc"
+      - "Secret Manager、Cloud KMS、Cloud Armor"
+    answerIndex: 1
+    explanation: "Artifact Registry はコンテナイメージや npm/Maven/Python 等のパッケージを一元管理し、Cloud Build はサーバーレスで CI/CD パイプラインを実行します。GKE Enterprise（旧 Anthos）は Google Cloud・オンプレミス・マルチクラウド間で一貫した Kubernetes 運用基盤を提供します。"
+  - id: q35
+    prompt: "Google Cloud のセキュリティにおける「責任共有モデル（Shared Responsibility）」と、それを発展させた「運命共同体モデル（Shared Fate）」の考え方として正しいものはどれか？"
+    choices:
+      - "利用モデル（IaaS・PaaS・SaaS）によって顧客と Google の責任範囲が変わり、Shared Fate では Google が安全なデフォルト設計や青写真・リスク低減支援を通じて顧客のセキュリティ運用に能動的に伴走する"
+      - "クラウドを利用すれば顧客側のデータ保護やアクセス権限管理の責任はすべて Google へ完全移管される"
+      - "Shared Fate とは、セキュリティインシデントが発生した際に物理データセンターの保守を顧客が分担する契約モデルである"
+      - "IaaS と SaaS のいずれを選んでも、OS パッチ適用とファイアウォール設定は常に顧客の責任である"
+    answerIndex: 0
+    explanation: "責任共有モデルでは、物理インフラは Google、顧客データとアクセス制御は常に顧客の責任となり、OS やアプリの責任は IaaS/PaaS/SaaS で変化します。さらに Google は Shared Fate（運命共同体）として、セキュアなデフォルト構成やブループリント、Assured Workloads 等で顧客を積極的に支援します。"
+  - id: q36
+    prompt: "情報セキュリティの3大要素である「CIA トライアド」の正しい組み合わせはどれか？"
+    choices:
+      - "Cost（コスト）、Innovation（革新性）、Agility（俊敏性）"
+      - "Compute（計算）、Identity（ID）、Analytics（分析）"
+      - "Confidentiality（機密性）、Integrity（完全性）、Availability（可用性）"
+      - "Compliance（法令遵守）、Infrastructure（基盤）、Automation（自動化）"
+    answerIndex: 2
+    explanation: "CIA トライアドは情報セキュリティの基本原則であり、認可された者のみがアクセスできる「機密性（Confidentiality）」、データの改ざんを防ぐ「完全性（Integrity）」、必要なときに利用できる「可用性（Availability）」の3要素を指します。"
+  - id: q37
+    prompt: "Cloud IAM におけるロール（役割）の種類と「最小権限の原則（Principle of Least Privilege）」に関するベストプラクティスとして最も適切なものはどれか？"
+    choices:
+      - "運用を簡略化するため、すべての開発者にプロジェクト全体の基本ロール（オーナーまたは編集者）を付与する"
+      - "広範な権限を持つ基本ロール（Basic Roles）の本番利用は避け、職務に必要な最小限の権限のみを持つ事前定義ロール（Predefined Roles）またはカスタムロールをプリンシパル（ユーザーやサービスアカウント）に付与する"
+      - "サービスアカウントは人間が日常的にブラウザからログインするための個人アカウントとして作成する"
+      - "最小権限の原則を適用すると、IAM ポリシーはリソース単位でしか設定できなくなる"
+    answerIndex: 1
+    explanation: "Cloud IAM では「誰に（プリンシパル）」「どのロールを」「どのリソースに対して」付与するかを定義します。基本ロール（閲覧者・編集者・オーナー）は権限が広すぎるため、本番環境では事前定義ロールやカスタムロールで最小権限を徹底し、ワークロード間の認証にはサービスアカウントを使用します。"
+  - id: q38
+    prompt: "Google Cloud におけるデータの暗号化（保存時暗号化と転送時暗号化）および Cloud KMS・CMEK の説明として正しいものはどれか？"
+    choices:
+      - "保存時暗号化はデフォルトでは無効になっており、利用者が手動で暗号化オプションを購入しないと暗号化されない"
+      - "CMEK（顧客管理の暗号鍵）を使う場合、暗号鍵は必ずオンプレミスの紙媒体で保管し、クラウドサービスからは利用できない"
+      - "転送時暗号化は外部インターネット通信のみに適用され、Google データセンター内部の通信は暗号化されない"
+      - "Google Cloud では保存データも転送データもデフォルトで自動暗号化されており、規制要件などで鍵のライフサイクルやローテーションを自社管理したい場合は Cloud KMS を用いて CMEK を利用できる"
+    answerIndex: 3
+    explanation: "Google Cloud はデフォルトで保存データ（AES-256 等）および転送データ（TLS/ALTS 等）を自動暗号化します。さらに暗号鍵の作成・ローテーション・失効を顧客側で制御したい場合は、Cloud KMS を通じて CMEK（顧客管理の暗号鍵）を利用できます。"
+  - id: q39
+    prompt: "API キー、データベースパスワード、TLS 証明書などの機密情報をソースコードや設定ファイルにハードコードせず、暗号化・バージョン管理・IAM アクセス制御・監査ログ付きで安全に一元管理するためのサービスはどれか？"
+    choices:
+      - "Secret Manager"
+      - "Cloud Storage"
+      - "Cloud Monitoring"
+      - "Cloud Build"
+    answerIndex: 0
+    explanation: "Secret Manager はパスワード、API キー、証明書などのシークレットを安全に保管・バージョン管理・ローテーションするためのフルマネージドサービスです。IAM によるきめ細かなアクセス制御と監査ログ記録により、コードへの機密情報混入を防ぎます。"
+  - id: q40
+    prompt: "Google のグローバルエッジネットワーク上で動作し、Web アプリケーションやサービスを大規模な DDoS 攻撃や、SQL インジェクション・クロスサイトスクリプティング（XSS）などのアプリケーション層攻撃（WAF）から保護するサービスはどれか？"
+    choices:
+      - "Cloud NAT"
+      - "Cloud KMS"
+      - "Google Cloud Armor"
+      - "Cloud Trace"
+    answerIndex: 2
+    explanation: "Google Cloud Armor は Cloud Load Balancing と連携し、グローバルエッジでネットワーク層・アプリケーション層の DDoS 攻撃を防御するとともに、OWASP Top 10 に対応した事前構成済み WAF ルールや地域・IP ベースのアクセス制御を提供します。"
+  - id: q41
+    prompt: "Google Cloud 環境全体の資産インベントリを把握し、セキュリティ構成ミス、OS やアプリの脆弱性、不正アクセスや暗号資産マイニングなどの脅威を継続的に検出・可視化する一元的なセキュリティ・リスク管理プラットフォームはどれか？"
+    choices:
+      - "Cloud Billing"
+      - "Security Command Center"
+      - "Cloud Scheduler"
+      - "Looker"
+    answerIndex: 1
+    explanation: "Security Command Center（SCC）は Google Cloud 組み込みの統合セキュリティ・リスク管理プラットフォームです。組織全体のクラウドリソースの資産検出、設定不備やコンプライアンス違反の検知、リアルタイムな脅威検出を一元管理できます。"
+  - id: q42
+    prompt: "従来の境界型 VPN に依存せずユーザーとデバイスのコンテキストに基づきゼロトラストアクセスを実現するソリューションと、Cloud Storage や BigQuery などの Google マネージドサービス周囲にセキュリティ境界を設けてデータ持ち出し（Data Exfiltration）を防止する機能の正しい組み合わせはどれか？"
+    choices:
+      - "Cloud VPN と Cloud Router"
+      - "Cloud IAM と Cloud DNS"
+      - "Cloud Armor と Secret Manager"
+      - "Chrome Enterprise Premium（旧 BeyondCorp Enterprise）と VPC Service Controls"
+    answerIndex: 3
+    explanation: "Chrome Enterprise Premium（旧 BeyondCorp Enterprise）はデバイス状態や ID に基づくゼロトラストのコンテキストアウェアアクセスを提供します。VPC Service Controls はマネージド API 群の周囲にサービス境界を構築し、認証情報の漏えい等によるデータ流出を防ぎます。"
+  - id: q43
+    prompt: "Google Cloud プロジェクトや組織において、「誰が・いつ・どこから・どのリソースに対して何の操作を行ったか」という監査証跡（管理アクティビティ、データアクセス、システムイベント、ポリシー拒否など）を記録し、コンプライアンスやインシデント調査を支える機能はどれか？"
+    choices:
+      - "Cloud Audit Logs"
+      - "Cloud CDN"
+      - "Cloud Profiler"
+      - "Memorystore"
+    answerIndex: 0
+    explanation: "Cloud Audit Logs は Google Cloud 上の操作履歴を自動的に記録します。管理アクティビティログ（リソース構成変更など）とシステムイベントログは常に有効で、データアクセスログやポリシー拒否ログも要件に応じて活用でき、監査やフォレンジック調査に不可欠です。"
+  - id: q44
+    prompt: "Google Cloud のコスト管理における「予算とアラート（Budgets and Alerts）」および「ラベル（Labels）」の仕組みとして正しいものはどれか？"
+    choices:
+      - "予算の上限額に到達すると、Google Cloud が自動的にすべての本番仮想マシンとデータベースを強制停止して課金を止める"
+      - "ラベルはリソースのネットワーク通信を暗号化するためのセキュリティ機能であり、請求データの分類には使えない"
+      - "予算とアラートは設定したしきい値に達した際にメールや Pub/Sub で通知し、ラベルはプロジェクトやリソースに部門・環境などのメタデータを付与してコスト配賦・可視化に活用できる"
+      - "課金アカウントは 1 つのプロジェクトにしか紐づけられず、複数のプロジェクトの請求をまとめることはできない"
+    answerIndex: 2
+    explanation: "予算アラートはしきい値超過時に通知（および Pub/Sub 連携による任意自動化）を行いますが、デフォルトで課金やサービスを自動停止するものではありません。またラベル（キーと値のペア）をリソースに付与すると、請求レポートで部門別・環境別のコスト分析が可能になります。"
+  - id: q45
+    prompt: "Google Cloud のコスト最適化手法のうち、1年または3年の継続利用を確約することで大幅な割引を受けられる仕組みと、アイドル状態の VM や過剰なスペックのリソースを自動分析して適正化を提案してくれるサービスの組み合わせはどれか？"
+    choices:
+      - "継続利用割引（SUD）と Cloud Trace"
+      - "確約利用割引（CUD）と Active Assist（Recommender）"
+      - "オンデマンド料金と Cloud Audit Logs"
+      - "エグレス課金と Cloud Armor"
+    answerIndex: 1
+    explanation: "確約利用割引（CUD：Committed Use Discounts）は1年または3年の利用確約で大きな割引を提供します（なお継続利用割引 SUD は事前の確約なしで Compute Engine の一定時間以上の利用に自動適用されます）。Active Assist（Recommender）は未使用リソースやサイジング適正化を自動提案します。"
+  - id: q46
+    prompt: "クラウドの変動費モデルにおいて、エンジニアリング部門・財務部門・ビジネス部門が連携し、コストの可視化・最適化とビジネス価値の最大化を継続的に推進する運用文化および実践フレームワークはどれか？"
+    choices:
+      - "Waterfall"
+      - "Shadow IT"
+      - "Lift and Shift"
+      - "Cloud FinOps"
+    answerIndex: 3
+    explanation: "Cloud FinOps（Finance + DevOps）は、財務・開発・運用の各チームが協力してクラウド支出の透明性と説明責任を高め、単なるコスト削減ではなくビジネス価値に対して最適なクラウド投資判断を行うための実践手法です。"
+  - id: q47
+    prompt: "Google Cloud のオブザーバビリティ（Cloud Observability）を構成する主要サービスの役割として正しいものはどれか？"
+    choices:
+      - "Cloud Monitoring はメトリクス監視とアラート、Cloud Logging はログの一元収集・検索、Cloud Trace は分散リクエストのレイテンシ分析、Error Reporting はアプリ例外の集約・通知を担う"
+      - "Cloud Monitoring はソースコードのビルド、Cloud Logging はデータウェアハウス分析、Cloud Trace はファイアウォール制御を担う"
+      - "Cloud Logging は仮想マシンのみに対応しており、GKE や Cloud Run のログは収集できない"
+      - "Cloud Trace はネットワークパケットをブロックして DDoS 攻撃を遮断するセキュリティサービスである"
+    answerIndex: 0
+    explanation: "Google Cloud のオブザーバビリティ基盤は、メトリクス・ダッシュボード・アラートの Cloud Monitoring、ログ管理の Cloud Logging、分散トレーシングの Cloud Trace、クラッシュやエラー集約の Error Reporting などによりシステムの健全性を多角的に可視化します。"
+  - id: q48
+    prompt: "Google が提唱する SRE（サイト信頼性エンジニアリング）の基本概念である SLI・SLO・SLA・エラーバジェット・トイル（Toil）に関する説明として正しいものはどれか？"
+    choices:
+      - "SLA は開発チーム内部の非公式な目標値であり、SLO は違反時に顧客へ返金などのペナルティが生じる法的契約である"
+      - "エラーバジェットは運用コストの上限予算額を指し、トイルはシステム価値を長期的に高める新機能開発作業を指す"
+      - "SLI はレイテンシなどの定量指標、SLO はその内部目標値、SLA は顧客との契約上の合意であり、エラーバジェット（100% から SLO を引いた許容障害枠）で開発速度と信頼性のバランスを取り、手作業で反復的なトイルの自動化を推進する"
+      - "SRE では 100% の稼働率（障害ゼロ）を常に最優先目標とし、新機能のリリースよりも完全無停止を強制する"
+    answerIndex: 2
+    explanation: "SRE では SLI（指標）、SLO（内部目標）、SLA（顧客との契約・SLO より緩やかに設定）を明確に区別します。エラーバジェットにより信頼性とリリース速度の均衡を保ち、手作業・反復的で永続的価値を生まない「トイル」を削減・自動化します。"
+  - id: q49
+    prompt: "クラウドインフラの構成を手動操作ではなくコードとして宣言的に定義し、バージョン管理・レビュー・再現可能な自動プロビジョニングを実現する手法（IaC）において、Google Cloud がマネージド実行環境として統合サポートしているツールとサービスの組み合わせはどれか？"
+    choices:
+      - "LookML と Looker"
+      - "Terraform と Infrastructure Manager"
+      - "Apache Beam と Dataflow"
+      - "SQL と BigQuery"
+    answerIndex: 1
+    explanation: "IaC（Infrastructure as Code）により、人的ミスを防ぎながら複数環境へ一貫したインフラ構成を再現できます。Google Cloud ではデファクト標準の Terraform をフルマネージドに実行・状態管理できる Infrastructure Manager を提供しています。"
+  - id: q50
+    prompt: "Google Cloud のサポートプラン（Basic・Standard・Enhanced・Premium）の特徴として正しいものはどれか？"
+    choices:
+      - "Basic サポートには 24時間365日の 15分以内応答と専任のテクニカルアカウントマネージャー（TAM）が含まれる"
+      - "すべてのサポートプランは請求金額に関係なく完全無料であり、応答時間（SLO）に違いはない"
+      - "Standard サポートを選択すると、すべての開発プロジェクトで Compute Engine の利用料金が半額になる"
+      - "上位プランになるほど重大インシデント時の応答目標時間が短く手厚くなり、最上位の Premium サポートでは 15分以内の優先応答や専任のテクニカルアカウントマネージャー（TAM）、運用レビューなどが提供される"
+    answerIndex: 3
+    explanation: "Google Cloud のサポートは請求・ドキュメント支援中心の Basic（無料）から、開発向け Standard、本番ワークロード向け Enhanced（24時間365日・1時間以内応答）、エンタープライズ向け Premium（15分以内応答・専任 TAM・イベント管理等）まで段階的に選択できます。"

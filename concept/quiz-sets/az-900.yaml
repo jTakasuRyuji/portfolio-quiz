@@ -1,0 +1,506 @@
+id: az-900-fundamentals
+title: "AZ-900: Microsoft Azure Fundamentals（50問）"
+description: "Microsoft Learn 公式シラバス（AZ-900: Microsoft Azure Fundamentals）に準拠した全50問の模擬問題集です。クラウドの概念（14問）、Azureのアーキテクチャとサービス（19問）、Azureの管理とガバナンス（17問）の3ドメインを網羅しています。"
+category: "Azure / AZ-900"
+author: "portfolio-quiz"
+version: "1.0"
+questions:
+  - id: q1
+    prompt: "クラウドの責任共有モデルにおいて、IaaS・PaaS・SaaS・オンプレミスのいずれのモデルを選択した場合でも、常に顧客側が責任を負う領域はどれですか。"
+    choices:
+      - "物理データセンターおよび物理ネットワークのセキュリティ"
+      - "オペレーティングシステムのパッチ適用およびネットワーク制御"
+      - "情報とデータ、デバイス、アカウントおよびIDの管理"
+      - "アプリケーションおよびID・ディレクトリインフラストラクチャの運用"
+    answerIndex: 2
+    explanation: "責任共有モデルでは、利用形態にかかわらず「情報とデータ」「デバイス（モバイルおよびPC）」「アカウントとID」は常に顧客の責任範囲です。一方、物理データセンター・物理ネットワーク・物理ホストはクラウド環境では常にクラウドプロバイダーの責任となります。"
+
+  - id: q2
+    prompt: "パブリッククラウドモデルの特徴として最も適切な説明はどれですか。"
+    choices:
+      - "サードパーティのプロバイダーがインフラを所有・運用し、一般公開のインターネット経由で複数組織にリソースを提供する"
+      - "単一の組織専用にデータセンターを構築し、すべてのハードウェアの保守を自社で実施する"
+      - "オンプレミスの専用環境とクラウド環境を併用し、ワークロードを双方に配置して運用する"
+      - "すべてのリソースを物理的に隔離された政府機関専用のリージョンでのみ稼働させる"
+    answerIndex: 0
+    explanation: "パブリッククラウドはクラウドプロバイダーが所有・管理する共有インフラストラクチャを利用し、必要なときに迅速にリソースをプロビジョニングできるモデルです。初期の設備投資が不要で高いスケーラビリティを得られます。"
+
+  - id: q3
+    prompt: "規制要件により機密データベースは自社データセンターで維持しつつ、季節的なアクセス急増に対応するためにWebフロントエンドをAzureに拡張したい場合、最も適したクラウドモデルはどれですか。"
+    choices:
+      - "パブリッククラウド"
+      - "プライベートクラウド"
+      - "コミュニティクラウド"
+      - "ハイブリッドクラウド"
+    answerIndex: 3
+    explanation: "ハイブリッドクラウドは、オンプレミス（またはプライベートクラウド）とパブリッククラウドを連携させて運用するモデルです。規制要件やレガシー資産をオンプレミスに残しながら、クラウドの柔軟なスケーリングを活用できます。"
+
+  - id: q4
+    prompt: "クラウドの「従量課金制モデル（Consumption-based model）」に関する説明として正しいものはどれですか。"
+    choices:
+      - "利用量にかかわらず、毎年一定額のハードウェア購入費を前払いする必要がある"
+      - "初期投資が不要で、実際に使用したコンピューティングリソースの分だけ支払い、不要時に停止すれば課金を止められる"
+      - "ピーク時の最大トラフィックを見積もり、あらかじめ固定の物理サーバー台数を契約する必要がある"
+      - "リソースを使用していない時間帯でも、データセンターの電力費と冷却費を直接負担する"
+    answerIndex: 1
+    explanation: "従量課金制モデルでは、高価なインフラを先行購入する必要がなく、実際に消費したリソース量に応じて課金されます。需要が下がったときにリソースを停止・削除することでコストを即座に抑えられます。"
+
+  - id: q5
+    prompt: "ITインフラのコストモデルにおける「資本的支出（CapEx）」と「運用支出（OpEx）」の比較として正しいものはどれですか。"
+    choices:
+      - "CapExは物理インフラへの先行投資であり、OpExはクラウドサービスのように利用に応じて継続的に発生する支出である"
+      - "CapExは毎月のクラウド利用料の支払いであり、OpExは自社サーバーの一括購入費用である"
+      - "CapExは需要の増減に合わせて即座に支出を削減でき、OpExは減価償却による長期計画が必須である"
+      - "パブリッククラウドを採用すると、すべてのITコストがOpExからCapExへ完全に移行する"
+    answerIndex: 0
+    explanation: "CapEx（資本的支出）は自社サーバーやデータセンター設備などへの先行的な一括投資を指します。OpEx（運用支出）はサービスや製品を利用した分だけ継続的に発生する費用であり、クラウドの従量課金はOpExに該当します。"
+
+  - id: q6
+    prompt: "サーバーレスコンピューティングの主な特徴として最も適切なものはどれですか。"
+    choices:
+      - "仮想マシンのOSカーネルを自社で細かくチューニングしながら常時稼働させる"
+      - "物理サーバーを専用でリースし、他社とハードウェアを共有しない"
+      - "インフラのプロビジョニングや管理を意識せず、イベント駆動でコードを実行し自動スケーリングと実行分のみの課金を行う"
+      - "すべてのアプリケーションをオンプレミスのサーバー上でコンテナ化して実行する"
+    answerIndex: 2
+    explanation: "サーバーレスでは、クラウドプロバイダーがサーバーのプロビジョニング・パッチ適用・スケーリングを自動的に管理します。開発者はイベントに応じて実行されるビジネスロジック（コード）の作成に集中でき、アイドル時のコストを削減できます。"
+
+  - id: q7
+    prompt: "クラウドの利点である「高可用性（High Availability）」の説明として最も適切なものはどれですか。"
+    choices:
+      - "CPUやメモリを必要に応じて手動で増強できる能力"
+      - "サービスレベルアグリーメント（SLA）に基づき、最小限のダウンタイムで継続的に稼働し続ける能力"
+      - "将来のクラウド利用料金を事前に正確に算出できる能力"
+      - "セキュリティポリシーをすべてのサブスクリプションへ一括適用できる能力"
+    answerIndex: 1
+    explanation: "高可用性とは、ハードウェア障害やメンテナンスが発生してもサービスを停止させず、SLAで定められた高い稼働率を維持してユーザーが継続的にアクセスできる状態を保つ特性を指します。"
+
+  - id: q8
+    prompt: "既存の仮想マシンに割り当てるCPUコア数とメモリ容量を増やして処理能力を高める手法は、スケーリングのどの分類に該当しますか。"
+    choices:
+      - "水平スケーリング（スケールアウト）"
+      - "自動フェイルオーバー"
+      - "地理冗長レプリケーション"
+      - "垂直スケーリング（スケールアップ）"
+    answerIndex: 3
+    explanation: "単一のリソースに対してCPUやメモリを増強する手法を「垂直スケーリング（スケールアップ）」と呼びます。一方、仮想マシンやインスタンスの台数を増やす手法は「水平スケーリング（スケールアウト）」と呼ばれます。"
+
+  - id: q9
+    prompt: "クラウドの利点のうち、障害発生時に迅速に復旧し、システムが期待通りに機能し続ける能力を指す用語はどれですか。"
+    choices:
+      - "信頼性（Reliability）"
+      - "予測可能性（Predictability）"
+      - "ガバナンス（Governance）"
+      - "管理性（Manageability）"
+    answerIndex: 0
+    explanation: "信頼性（Reliability）とは、システムが障害から回復し、期待される動作を継続できる能力です。クラウドの分散設計により、複数リージョンやゾーンにリソースを配置して高い回復力を実現できます。"
+
+  - id: q10
+    prompt: "クラウドの「予測可能性（Predictability）」を構成する2つの側面として正しい組み合わせはどれですか。"
+    choices:
+      - "可用性と回復性"
+      - "垂直スケーリングと水平スケーリング"
+      - "パフォーマンスの予測可能性とコストの予測可能性"
+      - "パブリッククラウドとプライベートクラウド"
+    answerIndex: 2
+    explanation: "クラウドの予測可能性は「パフォーマンスの予測可能性（自動スケーリングや負荷分散、高可用性による安定した応答）」と「コストの予測可能性（料金計算ツールやTCOツール、使用量分析による支出の見通し）」の2軸で評価されます。"
+
+  - id: q11
+    prompt: "クラウドにおけるセキュリティとガバナンスの利点に関する説明として最も適切なものはどれですか。"
+    choices:
+      - "クラウドに移行すれば、顧客はデータ暗号化やアクセス管理を一切行う必要がなくなる"
+      - "標準テンプレートやポリシー適用により、すべてのデプロイ済みリソースが企業標準や規制要件に準拠している状態を維持しやすくなる"
+      - "オンプレミス環境とは異なり、クラウド上ではDDoS攻撃などの外部脅威は原理的に発生しない"
+      - "ガバナンス機能を有効にすると、すべてのクラウド利用料が自動的に定額制へ変更される"
+    answerIndex: 1
+    explanation: "クラウドではポリシー管理やテンプレートを活用して、セキュリティ基準・コンプライアンス要件・監査証跡を一貫して適用できます。また、プラットフォームレベルのDDoS保護などのセキュリティ対策も利用可能です。"
+
+  - id: q12
+    prompt: "クラウドの管理性（Manageability）における「クラウドの管理（Management of the cloud）」と「クラウド内の管理（Management in the cloud）」の違いとして正しいものはどれですか。"
+    choices:
+      - "前者は従業員のアカウント管理を指し、後者はクラウドプロバイダーの物理保守を指す"
+      - "前者はコスト分析のみを指し、後者は仮想マシンのバックアップのみを指す"
+      - "両者は同一の概念であり、どちらもAzure Portalからのみ実行できる"
+      - "前者はクラウド上のリソース自体の自動スケーリングや構成管理を指し、後者はポータル・CLI・APIなどを用いてクラウド環境を操作する方法を指す"
+    answerIndex: 3
+    explanation: "「クラウドの管理（Management of the cloud）」は、需要に応じた自動スケーリング、テンプレートによるデプロイ、正常性監視などクラウドリソースの管理機能そのものを指します。「クラウド内の管理（Management in the cloud）」は、Webポータル・CLI・PowerShell・APIなどで環境を管理できる柔軟性を指します。"
+
+  - id: q13
+    prompt: "IaaS・PaaS・SaaSの責任範囲を比較したとき、オペレーティングシステムのパッチ適用やセキュリティ更新を顧客自身が管理する必要があるクラウドサービスモデルはどれですか。"
+    choices:
+      - "IaaS（Infrastructure as a Service）"
+      - "PaaS（Platform as a Service）"
+      - "SaaS（Software as a Service）"
+      - "IaaS・PaaS・SaaSのすべて"
+    answerIndex: 0
+    explanation: "IaaSでは物理インフラはプロバイダーが管理しますが、仮想マシンのOS、ミドルウェア、ランタイム、アプリケーション、データの管理は顧客の責任です。PaaSとSaaSではOSの管理はプロバイダー側が担います。"
+
+  - id: q14
+    prompt: "オンプレミスの既存アプリケーションを大きく改修せずにそのままクラウドへ移行する「リフト＆シフト」に適したサービスモデルと、Microsoft 365のような完成済みソフトウェアを提供するサービスモデルの組み合わせとして正しいものはどれですか。"
+    choices:
+      - "リフト＆シフト：PaaS ／ Microsoft 365：IaaS"
+      - "リフト＆シフト：IaaS ／ Microsoft 365：SaaS"
+      - "リフト＆シフト：SaaS ／ Microsoft 365：PaaS"
+      - "リフト＆シフト：PaaS ／ Microsoft 365：SaaS"
+    answerIndex: 1
+    explanation: "既存のサーバー構成やOS環境をそのまま移行するリフト＆シフトでは、OSレベルまで柔軟に制御できるIaaS（Azure Virtual Machinesなど）が適しています。Microsoft 365やDynamics 365のようにインターネット経由で完成品アプリを提供する形態はSaaSです。"
+
+  - id: q15
+    prompt: "Azureの「可用性ゾーン（Availability Zones）」に関する説明として正しいものはどれですか。"
+    choices:
+      - "世界中のすべてのAzureリージョンを1つの仮想ネットワークに束ねる論理グループである"
+      - "災害対策のために300マイル以上離れた別リージョン同士を接続する仕組みである"
+      - "1つのAzureリージョン内で物理的に分離されたデータセンター群であり、それぞれ独立した電源・冷却・ネットワークを備えている"
+      - "単一の物理サーバーラック内で仮想マシンを分散配置する機能である"
+    answerIndex: 2
+    explanation: "可用性ゾーンは、1つのリージョン内にある物理的に独立した1つ以上のデータセンターで構成され、独立した電源・冷却・ネットワークを持ちます。通常、対応リージョンには最低3つの可用性ゾーンが用意され、データセンター規模の障害から保護します。"
+
+  - id: q16
+    prompt: "Azureの「リージョンペア（Region Pairs）」および「ソブリンリージョン（Sovereign Regions）」に関する説明として正しいものはどれですか。"
+    choices:
+      - "リージョンペアは通常300マイル以上離れた同一ジオグラフィ内の別リージョンと組になり、計画メンテナンスは一度に片方ずつ適用される。またソブリンリージョンは政府機関や特定国向けに分離されたAzureインスタンスである"
+      - "リージョンペアは必ず異なる大陸に配置され、ソブリンリージョンは一般企業でも申請不要で無料利用できる"
+      - "リージョンペアでは両方のリージョンに同時にプラットフォーム更新が適用され、ソブリンリージョンは可用性ゾーンを持たない"
+      - "リージョンペアは顧客が任意の2リージョンを自由に選択して作成でき、ソブリンリージョンは開発テスト専用である"
+    answerIndex: 0
+    explanation: "Azureリージョンペアは同一ジオグラフィ内で可能な限り300マイル以上離して構成され、順次メンテナンスや広域障害時の復旧優先制御などの利点があります。Azure GovernmentやAzure China 21Vianetなどのソブリンリージョンは法的・コンプライアンス要件のため一般商用Azureから分離されています。"
+
+  - id: q17
+    prompt: "Azureのリソース階層（管理グループ・サブスクリプション・リソースグループ・リソース）における正しいルールはどれですか。"
+    choices:
+      - "1つのリソースは、用途に応じて最大3つのリソースグループに同時に所属できる"
+      - "リソースグループは入れ子構造にして、リソースグループの中に別のリソースグループを作成できる"
+      - "管理グループに適用したAzure PolicyやRBACの権限は、配下のサブスクリプションには継承されない"
+      - "階層は上から「管理グループ → サブスクリプション → リソースグループ → リソース」の順であり、1つのリソースは常に1つのリソースグループのみに属する"
+    answerIndex: 3
+    explanation: "Azureのスコープ階層は管理グループ、サブスクリプション、リソースグループ、リソースの4層です。親スコープで設定したポリシーやアクセス権は子へ継承されます。リソースグループは入れ子にできず、各リソースは必ず1つのリソースグループにのみ存在します。"
+
+  - id: q18
+    prompt: "単一データセンター内でAzure Virtual Machinesの可用性を高める「可用性セット（Availability Sets）」において、ハードウェア障害や電源喪失の影響範囲を分離する論理単位と、計画メンテナンス時の同時再起動を防ぐ論理単位の組み合わせとして正しいものはどれですか。"
+    choices:
+      - "障害の影響分離：可用性ゾーン ／ 計画メンテナンスの分離：リージョンペア"
+      - "障害の影響分離：障害ドメイン（Fault Domain） ／ 計画メンテナンスの分離：更新ドメイン（Update Domain）"
+      - "障害の影響分離：更新ドメイン（Update Domain） ／ 計画メンテナンスの分離：障害ドメイン（Fault Domain）"
+      - "障害の影響分離：リソースグループ ／ 計画メンテナンスの分離：サブスクリプション"
+    answerIndex: 1
+    explanation: "可用性セットでは、電源と物理ネットワークスイッチを共有するサーバー群を「障害ドメイン」、同時に再起動される可能性のあるサーバー群を「更新ドメイン」としてVMを分散配置し、ハードウェア障害や計画メンテナンスによる同時停止を防ぎます。"
+
+  - id: q19
+    prompt: "同一構成の多数のAzure仮想マシンを一元作成・管理し、CPU負荷やスケジュールに応じて自動的にVM台数を増減（スケールアウト／スケールイン）させたい場合に最適なサービスはどれですか。"
+    choices:
+      - "Azure Availability Sets"
+      - "Azure Dedicated Host"
+      - "Azure Virtual Machine Scale Sets"
+      - "Azure Migrate"
+    answerIndex: 2
+    explanation: "Azure Virtual Machine Scale Sets（VMスケールセット）は、負荷分散された同一構成のVMグループを作成・管理でき、需要の増減やスケジュールに応じてインスタンス数を自動的にスケールアウト／スケールインできます。"
+
+  - id: q20
+    prompt: "クラウド上でマルチセッション対応のWindows 11デスクトップ環境や業務アプリケーションをリモートユーザーへ安全に配信するためのAzureサービスはどれですか。"
+    choices:
+      - "Azure Virtual Desktop"
+      - "Azure Container Instances"
+      - "Azure App Service"
+      - "Azure Bastion"
+    answerIndex: 0
+    explanation: "Azure Virtual Desktop（AVD）は、クラウド上で動作するデスクトップおよびアプリケーションの仮想化サービスです。Windows 11/10のマルチセッション機能により、単一VMを複数ユーザーで効率的に共有しつつ安全なリモート環境を提供できます。"
+
+  - id: q21
+    prompt: "Azureでコンテナを実行するサービスである「Azure Container Instances（ACI）」と「Azure Kubernetes Service（AKS）」の使い分けとして最も適切なものはどれですか。"
+    choices:
+      - "ACIは複雑なマイクロサービスのオーケストレーション専用であり、AKSは単一コンテナの簡易実行専用である"
+      - "ACIは仮想マシンのOS管理を顧客が行うIaaSであり、AKSはサーバーレスの関数実行サービスである"
+      - "ACIはWindowsコンテナのみ対応し、AKSはLinuxコンテナのみ対応する"
+      - "ACIはインフラ管理不要で単発・小規模なコンテナを迅速に実行するのに適し、AKSは大規模なコンテナのデプロイ・自動スケーリング・オーケストレーションに適している"
+    answerIndex: 3
+    explanation: "Azure Container Instances（ACI）はPaaSとしてVM管理なしで手軽にコンテナを起動できるため、バッチ処理や小規模ワークロードに向きます。大規模なコンテナ群のライフサイクル管理やオーケストレーションにはマネージドKubernetesのAKSを使用します。"
+
+  - id: q22
+    prompt: "HTTPリクエストやストレージへのファイル追加などのイベントをトリガーに短時間のコードを実行し、実行時間と回数に応じて課金されるサービスと、WebアプリやREST APIをフルマネージド環境で継続ホストするPaaSサービスの組み合わせはどれですか。"
+    choices:
+      - "イベント駆動コード実行：Azure App Service ／ Webアプリ継続ホスト：Azure Functions"
+      - "イベント駆動コード実行：Azure Functions ／ Webアプリ継続ホスト：Azure App Service"
+      - "イベント駆動コード実行：Azure Logic Apps ／ Webアプリ継続ホスト：Azure Virtual Machines"
+      - "イベント駆動コード実行：Azure Batch ／ Webアプリ継続ホスト：Azure Container Registry"
+    answerIndex: 1
+    explanation: "Azure Functionsはイベント駆動のサーバーレスコンピューティングサービスで、コードの実行分のみ課金されます。Azure App ServiceはWebアプリ、REST API、モバイルバックエンドの構築・ホスティングに特化したフルマネージドPaaSです。"
+
+  - id: q23
+    prompt: "異なる2つのAzure Virtual Network（VNet）間を、パブリックインターネットを経由せずMicrosoftのグローバルバックボーンネットワーク経由で低遅延かつプライベートに接続する機能はどれですか。"
+    choices:
+      - "仮想ネットワークピアリング（VNet Peering）"
+      - "Azure DNS"
+      - "パブリックIPアドレス"
+      - "Azure Content Delivery Network"
+    answerIndex: 0
+    explanation: "仮想ネットワークピアリング（VNet Peering）を使用すると、同一リージョン内だけでなく異なるリージョン間（グローバルVNetピアリング）でも、2つのVNet間のトラフィックをMicrosoftのプライベートバックボーン経由で直接ルーティングできます。"
+
+  - id: q24
+    prompt: "オンプレミスネットワークとAzureを接続する際、「Azure VPN Gateway」と「Azure ExpressRoute」の決定的な違いはどれですか。"
+    choices:
+      - "VPN Gatewayは専用回線を使用し、ExpressRouteは公衆Wi-Fiを使用する"
+      - "VPN GatewayはLinux環境専用であり、ExpressRouteはWindows環境専用である"
+      - "VPN Gatewayはパブリックインターネット経由の暗号化トンネルで接続するのに対し、ExpressRouteはパブリックインターネットを経由しないプライベート専用接続を提供する"
+      - "VPN GatewayはExpressRouteよりも常に高い帯域幅と低い遅延を保証する"
+    answerIndex: 2
+    explanation: "Azure VPN Gatewayはパブリックインターネット上に暗号化されたIPsec/IKEトンネルを構築します。一方、Azure ExpressRouteは接続プロバイダーを介してパブリックインターネットを通らずにMicrosoftクラウドへ直接プライベート接続するため、高い信頼性・高速性・低遅延を実現できます。"
+
+  - id: q25
+    prompt: "Azure StorageやAzure SQL DatabaseなどのAzure PaaSサービスに対し、パブリックインターネットへ公開せずに自社の仮想ネットワーク（VNet）内のプライベートIPアドレス経由で安全にアクセスできるようにする機能はどれですか。"
+    choices:
+      - "Azure DNS パブリックゾーン"
+      - "Azure Private Endpoint（Azure Private Link）"
+      - "Azure Public IP プレフィックス"
+      - "Azure Traffic Manager"
+    answerIndex: 1
+    explanation: "Azure Private Endpointは、Azure Private Linkを利用して仮想ネットワーク内のプライベートIPアドレスをAzureサービスへ割り当てるネットワークインターフェイスです。これによりトラフィックがMicrosoftバックボーン内に閉じられ、パブリック露出を防げます。なおAzure DNSはドメインの名前解決をホストするサービスです。"
+
+  - id: q26
+    prompt: "オンプレミスとクラウドの両方から標準のSMBプロトコルまたはNFSプロトコルでマウントして利用できる、フルマネージドのクラウドファイル共有サービスはどれですか。"
+    choices:
+      - "Azure Blob Storage"
+      - "Azure Queue Storage"
+      - "Azure Table Storage"
+      - "Azure Files"
+    answerIndex: 3
+    explanation: "Azure FilesはSMBおよびNFSプロトコルでアクセス可能なマネージドファイル共有サービスです。Blobは非構造化オブジェクト、Queueはアプリ間の非同期メッセージング、TableはNoSQLキー値構造化データ、Managed DisksはAzure VM用ブロックストレージに適しています。"
+
+  - id: q27
+    prompt: "Azure Blob Storageの4つのアクセス層（Hot・Cool・Cold・Archive）のうち、アクセス頻度が極めて低く、保管コストが最も安い代わりにオフライン層であり、データ読み取り前にリハイドレート（数時間かかる場合がある）が必要な層はどれですか。"
+    choices:
+      - "Hot（ホット）層"
+      - "Cool（クール）層"
+      - "Archive（アーカイブ）層"
+      - "Cold（コールド）層"
+    answerIndex: 2
+    explanation: "Azure Blob Storageのアクセス層は、Hot（頻繁なアクセス）、Cool（30日以上・低頻度・オンライン）、Cold（90日以上・極めて低頻度・オンライン）、Archive（180日以上・オフライン・最安の保管コスト）の4種類です。Archive層のみオフラインであり、読み取るにはオンライン層へのリハイドレートが必要です。"
+
+  - id: q28
+    prompt: "Azure Storageの冗長化オプションのうち、プライマリリージョン内の3つの可用性ゾーンにデータを同期レプリケートし、さらにペアとなるセカンダリリージョンへ非同期レプリケートして最高レベルの耐久性を提供するものはどれですか。"
+    choices:
+      - "geoゾーン冗長ストレージ（GZRS）"
+      - "ローカル冗長ストレージ（LRS）"
+      - "ゾーン冗長ストレージ（ZRS）"
+      - "geo冗長ストレージ（GRS）"
+    answerIndex: 0
+    explanation: "LRSは単一データセンター内3コピー、ZRSは単一リージョン内3可用性ゾーンへ同期コピー、GRSはプライマリ内LRS＋ペアリージョンへ非同期レプリケートです。GZRSはプライマリでのZRSとセカンダリリージョンへのgeoレプリケーションを組み合わせ、最高レベルの可用性と耐久性を実現します。"
+
+  - id: q29
+    prompt: "オンプレミスのWindows Server上のファイル共有をAzure Filesと同期し、頻繁にアクセスされるファイルだけをオンプレミスにキャッシュしてストレージ容量を最適化できるサービスはどれですか。"
+    choices:
+      - "AzCopy"
+      - "Azure File Sync"
+      - "Azure Data Box"
+      - "Azure Storage Explorer"
+    answerIndex: 1
+    explanation: "Azure File Syncは組織のファイル共有をAzure Filesに集約しつつ、オンプレミスのWindows Serverを高速キャッシュとして利用できます。なお、AzCopyはコマンドライン転送ツール、Storage ExplorerはGUI管理ツール、Azure Data Boxはネットワーク帯域が限られる大容量データの物理オフライン転送、Azure MigrateはサーバーやDB移行の評価・実行ハブです。"
+
+  - id: q30
+    prompt: "既存のオンプレミスアプリケーションをAzure VMへ移行するにあたり、ドメインコントローラーを自社で構築・運用せずに、ドメイン参加・グループポリシー・LDAP・Kerberos認証といったマネージドなドメイン機能を提供するサービスはどれですか。"
+    choices:
+      - "Azure Key Vault"
+      - "Microsoft Defender for Cloud"
+      - "Azure Bastion"
+      - "Microsoft Entra Domain Services"
+    answerIndex: 3
+    explanation: "Microsoft Entra ID（旧Azure Active Directory）はクラウドベースのID・アクセス管理サービスですが、レガシーアプリが必要とするドメイン参加・グループポリシー・LDAP・Kerberos/NTLM認証をマネージドで提供するサービスがMicrosoft Entra Domain Servicesです。"
+
+  - id: q31
+    prompt: "Microsoft Entra IDにおいて、ユーザーのサインイン時の場所・デバイスの準拠状態・アプリの種類・リスクレベルなどのシグナルを評価し、アクセス許可・MFAの要求・ブロックを自動的に決定する機能はどれですか。"
+    choices:
+      - "シングルサインオン（SSO）"
+      - "Azure Resource Locks"
+      - "条件付きアクセス（Conditional Access）"
+      - "パスワードライトバック"
+    answerIndex: 2
+    explanation: "条件付きアクセスは「if-then」のステートメントのように、ユーザー・場所・デバイス・アプリケーション・リアルタイムリスクなどのシグナルを収集し、MFAの強制やアクセス拒否といった意思決定を自動化する機能です。SSOは1回のサインインで複数アプリを利用する仕組みです。"
+
+  - id: q32
+    prompt: "Microsoftが推奨する「ゼロトラスト（Zero Trust）」セキュリティモデルの3つの基本原則として正しい組み合わせはどれですか。"
+    choices:
+      - "明示的に検証する、最小特権アクセスを使用する、侵害を前提とする"
+      - "社内ネットワークを常に信頼する、全ユーザーに管理者権限を与える、境界ファイアウォールのみで防御する"
+      - "すべての通信を平文化する、パスワード変更を禁止する、オフラインのみで運用する"
+      - "物理セキュリティのみを強化する、MFAを無効化する、単一アカウントを全員で共有する"
+    answerIndex: 0
+    explanation: "ゼロトラストモデルは「決して信頼せず、常に検証する」という考え方に基づき、「明示的に検証する（Verify explicitly）」「最小特権アクセスを使用する（Use least privilege access）」「侵害を前提とする（Assume breach）」の3原則で構成されます。"
+
+  - id: q33
+    prompt: "セキュリティ対策を複数の独立した層（物理・IDとアクセス・境界・ネットワーク・コンピューティング・アプリケーション・データ）で重ねる「多層防御（Defense in Depth）」の実践を支援し、Azure・オンプレミス・マルチクラウドのセキュリティ体制評価（セキュアスコア）と脅威検出を提供するサービスはどれですか。"
+    choices:
+      - "Azure Advisor"
+      - "Microsoft Defender for Cloud"
+      - "Azure Monitor"
+      - "Azure Service Health"
+    answerIndex: 1
+    explanation: "Microsoft Defender for Cloudは、クラウドセキュリティ体制管理（CSPM）としてセキュアスコアや改善推奨事項を提示するとともに、ワークロード保護（CWP）として脅威検出とアラートを提供します。多層防御の各層における可視化と強化に中核的な役割を果たします。"
+
+  - id: q34
+    prompt: "Azureの利用コストに影響を与える主な要因に関する説明として正しいものはどれですか。"
+    choices:
+      - "すべてのAzureリージョンで同一リソースの単価は完全に統一されている"
+      - "Azureデータセンターへの受信データ転送（インバウンド）は常に高額課金され、送信（アウトバウンド）は無料である"
+      - "リソースを削除せずに停止したままでも、ストレージや予約IPなどの費用は一切発生しない"
+      - "リソースの種類、使用量（従量課金）、デプロイするリージョン、送信帯域幅（アウトバウンドデータ転送）、および予約インスタンスなどの購入形態がコストに影響する"
+    answerIndex: 3
+    explanation: "Azureのコストはリソース種別・SKU・稼働時間などの使用量・リージョンごとの単価差・データ転送（通常、受信は無料で送信に課金）によって変動します。また、Azure Reservationsや節約プランを活用すると長期利用で大幅な割引を受けられます。"
+
+  - id: q35
+    prompt: "既存のオンプレミス環境（サーバー・ストレージ・ネットワーク・電力・人件費等）をAzureへ移行した場合に、今後数年間でどの程度コストを削減できるかを比較試算するためのツールはどれですか。"
+    choices:
+      - "Azure料金計算ツール（Pricing Calculator）"
+      - "総保有コスト（TCO）計算ツール（TCO Calculator）"
+      - "Azure Advisor"
+      - "Azure Migrate アプライアンス"
+    answerIndex: 1
+    explanation: "TCO（総保有コスト）計算ツールは、現在のオンプレミス環境のコストとAzureへ移行した場合のコストを比較し、節約見込みを算出するためのツールです。一方、Azure料金計算ツールはAzure上で構成するサービスの見積もり額を算出するために使用します。"
+
+  - id: q36
+    prompt: "Azure上で実際に発生した利用料金の傾向を可視化し、月間の支出上限を設定して閾値に近づいた際にメール通知や自動アクションを実行できるサービスはどれですか。"
+    choices:
+      - "Microsoft Cost Management"
+      - "Azure料金計算ツール"
+      - "Microsoft Purview"
+      - "Azure Service Trust Portal"
+    answerIndex: 0
+    explanation: "Microsoft Cost Managementは、クラウド支出の分析、予算（Budgets）の作成、および予算アラート・クレジットアラート・部門支出クォータアラートの設定を通じて継続的なコスト最適化と監視を行うツールです。"
+
+  - id: q37
+    prompt: "Azureのリソースタグ（Tags）に関する説明として正しいものはどれですか。"
+    choices:
+      - "リソースグループにタグを付与すると、その中にあるすべての既存および新規リソースへ自動的に継承される"
+      - "タグはリソースのネットワーク通信を制御するファイアウォールルールとして機能する"
+      - "タグは「名前と値」のペアで構成され、部署別のコスト配賦や運用分類に役立つが、自動継承されないため一貫した付与にはAzure Policyを活用する"
+      - "タグはサブスクリプションごとに1つしか定義できず、後から変更できない"
+    answerIndex: 2
+    explanation: "リソースタグはメタデータとして「名前（キー）と値」のペアをリソースやリソースグループに付与し、請求分析や環境分類（例：Env: Production）に活用します。タグは親から子へ自動継承されないため、Azure Policyの継承・強制ルールと組み合わせるのがベストプラクティスです。"
+
+  - id: q38
+    prompt: "オンプレミス、マルチクラウド、SaaSにまたがる企業全体のデータ資産を自動的に検出・分類し、データマップやデータリネージ（系統）を可視化して統一的なデータガバナンスを実現するMicrosoftサービスはどれですか。"
+    choices:
+      - "Azure Policy"
+      - "Azure Monitor"
+      - "Azure Resource Graph"
+      - "Microsoft Purview"
+    answerIndex: 3
+    explanation: "Microsoft Purview（旧Azure Purview）は統合データガバナンスソリューションです。オンプレミス・Azure・他社クラウド・SaaSのデータソースをスキャンし、機密データの分類、データカタログ管理、データリネージの追跡、コンプライアンス管理を支援します。"
+
+  - id: q39
+    prompt: "特定のサブスクリプション内で「東日本リージョンと西日本リージョン以外へのリソース作成を禁止する」といった組織のコンプライアンスルールを強制し、違反リソースを評価・ブロックするためのサービスはどれですか。"
+    choices:
+      - "Azure Policy"
+      - "Azure RBAC（ロールベースのアクセス制御）"
+      - "Azure Resource Locks"
+      - "Microsoft Entra Conditional Access"
+    answerIndex: 0
+    explanation: "Azure Policyは、リソースのプロパティ（許可されたリージョン、許可されたVM SKU、必須タグなど）に対してビジネスルールを定義・評価し、非準拠リソースの作成を拒否（Deny）したり自動修復したりできます。複数ポリシーをまとめたものをイニシアチブと呼びます。"
+
+  - id: q40
+    prompt: "本番環境のリソースグループに対して「CanNotDelete」と「ReadOnly」のリソースロックを設定した場合の動作の違いとして正しいものはどれですか。"
+    choices:
+      - "CanNotDeleteは読み取りのみ許可し、ReadOnlyは変更と削除の両方を許可する"
+      - "CanNotDeleteは権限あるユーザーによる読み取りと変更を許可するが削除を禁止し、ReadOnlyは読み取りのみ許可して変更も削除も禁止する"
+      - "どちらのロックも、サブスクリプションの「所有者（Owner）」ロールを持つユーザーには適用されない"
+      - "リソースロックはリソースグループ単位でのみ設定でき、個別のリソースには設定できない"
+    answerIndex: 1
+    explanation: "リソースロックは誤削除や意図しない変更を防ぐ保護機能で、サブスクリプション・リソースグループ・個別リソースに設定できます。ロックはRBACの「所有者」権限より優先されるため、削除や変更を行うには先にロックを解除する必要があります。"
+
+  - id: q41
+    prompt: "監査部門から、MicrosoftのクラウドサービスがISO 27001やSOC 2などの第三者コンプライアンス認証を取得していることを証明する監査レポートの提出を求められました。これらを入手できるポータルはどれですか。"
+    choices:
+      - "Azure Advisor"
+      - "Azure Service Health"
+      - "Microsoft Service Trust Portal"
+      - "Azure Resource Manager"
+    answerIndex: 2
+    explanation: "Microsoft Service Trust Portalは、Microsoftのクラウドサービスに関する独立監査レポート（ISO、SOC、FedRAMP等）、セキュリティおよびプライバシーの評価資料、コンプライアンスホワイトペーパーへアクセスできる公式ポータルです。"
+
+  - id: q42
+    prompt: "Azure RBAC（ロールベースのアクセス制御）とAzure Policyの役割の違いとして最も適切なものはどれですか。"
+    choices:
+      - "RBACはネットワーク帯域幅を制限し、Azure Policyは仮想マシンのCPUを制限する"
+      - "RBACは料金の見積もりを行い、Azure Policyは請求書を発行する"
+      - "RBACはリソースのリージョンを制限し、Azure Policyはユーザーのパスワード長を制限する"
+      - "RBACは「誰がどのスコープで何の操作を実行できるか」というユーザー権限を制御し、Azure Policyは「リソース自体がどのようなプロパティや状態であるべきか」という準拠ルールを制御する"
+    answerIndex: 3
+    explanation: "Azure RBACはセキュリティプリンシパル（ユーザー・グループ・マネージドID等）に対して最小特権のロールを割り当て、操作権限を制御します。一方、Azure Policyはユーザーの権限にかかわらずリソースのプロパティや構成のコンプライアンスを統制します。"
+
+  - id: q43
+    prompt: "ローカルPCへ管理ツールをインストールすることなく、Webブラウザ上から認証済みの状態でBashまたはPowerShellの対話型シェルを起動し、Azure CLIやAzure PowerShellをすぐに実行できる環境はどれですか。"
+    choices:
+      - "Azure Cloud Shell"
+      - "Azure Bastion"
+      - "Azure DevTest Labs"
+      - "Azure Portal ダッシュボード"
+    answerIndex: 0
+    explanation: "Azure Cloud Shellはブラウザから直接利用できる認証済みコマンドライン環境で、BashとPowerShellの両方をサポートし、Azure CLIやAzure PowerShellモジュールなどの一般的な管理ツールが事前インストールされています。GUIで操作するAzure Portalの画面上からも起動できます。"
+
+  - id: q44
+    prompt: "Azureリソースの作成や管理をコマンドラインから自動化するためのツールである「Azure CLI」と「Azure PowerShell」に関する説明として正しいものはどれですか。"
+    choices:
+      - "Azure CLIはLinux専用であり、Windowsでは実行できない"
+      - "Azure PowerShellはWindows専用であり、macOSやLinuxでは実行できない"
+      - "どちらもWindows・macOS・Linuxで動作するクロスプラットフォームツールであり、Azure CLIはBash等のシェル親和性が高く、Azure PowerShellはPowerShellコマンドレットとオブジェクトパイプラインを活用できる"
+      - "どちらもAzure Portalの代替にはならず、リソースの参照のみ可能で作成や削除はできない"
+    answerIndex: 2
+    explanation: "Azure CLI（`az`コマンド）とAzure PowerShell（`Az`モジュール）は、いずれもWindows・macOS・LinuxおよびAzure Cloud Shellで利用できるクロスプラットフォームツールです。どちらもAzure Resource Manager APIを通じてリソースの作成・構成・自動化を実行できます。"
+
+  - id: q45
+    prompt: "オンプレミスのデータセンターやAWS・Google Cloudなど他社クラウド上で稼働しているサーバーやKubernetesクラスターをAzure Resource Managerへ統合し、Azure PolicyやAzure Monitorで一元管理できるようにするサービスはどれですか。"
+    choices:
+      - "Azure Migrate"
+      - "Azure Arc"
+      - "Azure ExpressRoute"
+      - "Azure Lighthouse"
+    answerIndex: 1
+    explanation: "Azure Arcは、Azureの外部（オンプレミス、エッジ、マルチクラウド）にある物理・仮想サーバー、Kubernetesクラスター、SQL ServerなどのデータサービスをAzure上のリソースとして投影し、Azureのガバナンスと管理機能を一貫して適用できるサービスです。"
+
+  - id: q46
+    prompt: "AzureにおけるInfrastructure as Code（IaC）ツールである「ARMテンプレート」と「Bicep」の関係として正しいものはどれですか。"
+    choices:
+      - "ARMテンプレートは命令型スクリプトであり、Bicepは仮想マシン専用のバックアップ形式である"
+      - "Bicepはオンプレミス専用であり、Azure上のリソースデプロイには使用できない"
+      - "ARMテンプレートとBicepは完全に無関係であり、BicepはAzure Resource Managerを経由しない"
+      - "ARMテンプレートはJSON形式で記述する宣言型テンプレートであり、Bicepはより簡潔で読みやすい構文を提供するドメイン固有言語で、デプロイ時にARMテンプレートJSONへ変換される"
+    answerIndex: 3
+    explanation: "ARM（Azure Resource Manager）テンプレートはJSON形式の宣言型IaCです。BicepはJSONの冗長さを解消するために設計された宣言型言語で、モジュール性や型安全性に優れ、デプロイ時に標準のARMテンプレートJSONへとトランスパイルされて実行されます。"
+
+  - id: q47
+    prompt: "デプロイ済みのAzureリソースの構成と利用テレメトリを継続的に分析し、「コスト」「セキュリティ」「信頼性」「オペレーショナルエクセレンス」「パフォーマンス」の5つのカテゴリでパーソナライズされた改善推奨事項を無料で提示するサービスはどれですか。"
+    choices:
+      - "Azure Advisor"
+      - "Azure Monitor"
+      - "Azure Service Health"
+      - "Microsoft Purview"
+    answerIndex: 0
+    explanation: "Azure Advisorは、Azure Well-Architected Frameworkの5つの柱（コスト、セキュリティ、信頼性、オペレーショナルエクセレンス、パフォーマンス）に沿って現在のリソース構成を評価し、アイドルVMの削減や冗長化などの具体的な改善策を提示します。"
+
+  - id: q48
+    prompt: "自社が利用している特定のAzureリージョンやサービスに影響する障害情報、計画メンテナンスの予定、および個別のAzureリソースの正常性診断を確認できるサービスはどれですか。"
+    choices:
+      - "Azure Advisor"
+      - "Azure Service Health"
+      - "Azure Cost Management"
+      - "Azure Pricing Calculator"
+    answerIndex: 1
+    explanation: "Azure Service Healthは、「Azureステータス（世界中の全サービスの稼働状況）」「サービス正常性（自社が利用中のサービス・リージョンに影響する障害や計画メンテナンス）」「リソース正常性（個別のVM等の正常性状態）」の3つのビューを組み合わせて提供します。"
+
+  - id: q49
+    prompt: "Azureリソースやオンプレミス環境からメトリックおよびログを一元収集し、Kustoクエリ言語（KQL）を用いてログデータの高度な検索・分析を行うために使用するAzure Monitorのコンポーネントはどれですか。"
+    choices:
+      - "Azure Policy"
+      - "Azure Key Vault"
+      - "Log Analytics（Log Analyticsワークスペース）"
+      - "Azure Resource Locks"
+    answerIndex: 2
+    explanation: "Azure Monitorはテレメトリの収集・分析・可視化を行う包括的な監視プラットフォームです。収集されたログデータはLog Analyticsワークスペースに格納され、Kustoクエリ言語（KQL）を使用して柔軟な検索・集計・分析を実行できます。"
+
+  - id: q50
+    prompt: "稼働中のWebアプリケーションにおける応答時間の遅延、未処理の例外、外部依存関係（データベース呼び出し等）のボトルネック、およびユーザーの操作状況を詳細に監視・診断できるAzure Monitorの機能はどれですか。"
+    choices:
+      - "Azure Activity Log"
+      - "Azure Network Watcher"
+      - "Azure Resource Graph"
+      - "Application Insights"
+    answerIndex: 3
+    explanation: "Application InsightsはAzure Monitorに含まれるアプリケーションパフォーマンス管理（APM）機能です。Webアプリの応答時間、障害率、例外、依存関係、ページビュー等を自動収集し異常を検出します。また、Azure Monitorアラートと組み合わせることで閾値超過時にメール通知や自動修復を実行できます。"

@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseAndValidateQuizSet } from '../src/parser.mjs';
+import { DEFAULT_MAX_BYTES } from '../src/fetcher.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const quizSetsDir = path.resolve(__dirname, '../../../../concept/quiz-sets');
+
+const EXPECTED_SETS = [
+  { filename: 'az-900.yaml', id: 'az-900-fundamentals', count: 50 },
+  { filename: 'aws-clf.yaml', id: 'aws-clf-c02', count: 50 },
+  { filename: 'gcp-essentials.yaml', id: 'gcp-cloud-essentials', count: 50 },
+  { filename: 'fe-basic-info.yaml', id: 'ipa-fe-kihon-joho', count: 50 },
+  { filename: 'it-passport.yaml', id: 'ipa-it-passport', count: 50 },
+];
+
+test('all 5 official-syllabus quiz sets pass strict Zod schema, count, balance, and size checks', async () => {
+  const seenSetIds = new Set();
+
+  for (const spec of EXPECTED_SETS) {
+    const filePath = path.join(quizSetsDir, spec.filename);
+    const raw = await fs.readFile(filePath, 'utf8');
+    const byteLength = Buffer.byteLength(raw, 'utf8');
+
+    assert.ok(
+      byteLength < DEFAULT_MAX_BYTES,
+      `${spec.filename} exceeds 1MB limit (${byteLength} bytes)`,
+    );
+    assert.ok(
+      !raw.includes('<') && !raw.includes('>'),
+      `${spec.filename} must not contain raw angle brackets (< or >)`,
+    );
+
+    const parsed = parseAndValidateQuizSet(raw, 'yaml');
+    assert.equal(parsed.id, spec.id, `${spec.filename} id mismatch`);
+    assert.ok(!seenSetIds.has(parsed.id), `Duplicate quiz set id: ${parsed.id}`);
+    seenSetIds.add(parsed.id);
+
+    assert.equal(
+      parsed.questions.length,
+      spec.count,
+      `${spec.filename} must contain exactly ${spec.count} questions`,
+    );
+
+    const prompts = new Set();
+    const indexCounts = [0, 0, 0, 0];
+
+    for (const q of parsed.questions) {
+      assert.equal(q.choices.length, 4, `${spec.filename} ${q.id} must have 4 choices`);
+      assert.ok(q.explanation.length > 0, `${spec.filename} ${q.id} must include an explanation`);
+      assert.ok(!prompts.has(q.prompt), `${spec.filename} duplicate prompt at ${q.id}`);
+      prompts.add(q.prompt);
+      indexCounts[q.answerIndex] += 1;
+    }
+
+    for (let i = 0; i < 4; i += 1) {
+      assert.ok(
+        indexCounts[i] >= 10,
+        `${spec.filename} answerIndex ${i} is under-represented (${indexCounts[i]})`,
+      );
+    }
+  }
+});

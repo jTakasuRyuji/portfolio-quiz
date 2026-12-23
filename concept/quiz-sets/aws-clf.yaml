@@ -1,0 +1,518 @@
+id: aws-clf-c02
+title: "AWS CLF-C02: Cloud Practitioner（50問）"
+description: "AWS Certified Cloud Practitioner（CLF-C02）公式試験ガイドの4ドメイン配分（クラウドのコンセプト24%、セキュリティとコンプライアンス30%、クラウドテクノロジーとサービス34%、請求・料金およびサポート12%）に準拠した実践問題集（全50問）です。"
+category: "AWS / CLF-C02"
+author: "portfolio-quiz"
+version: "1.0"
+questions:
+  # ============================================================
+  # Domain 1: Cloud Concepts (24% / 12 questions: q1-q12)
+  # ============================================================
+  - id: q1
+    prompt: "クラウドコンピューティングの6つの利点のうち、データセンターや物理サーバーへの大規模な初期投資を避け、実際に使用したコンピューティングリソースの分だけ支払うことを指すものはどれですか？"
+    choices:
+      - "規模の経済の活用"
+      - "固定費から変動費への移行"
+      - "数分で世界中にデプロイ"
+      - "キャパシティの推測を不要にする"
+    answerIndex: 1
+    explanation: "AWSクラウドでは物理インフラを事前購入する固定費（設備投資：CapEx）の代わりに、利用量に応じて支払う変動費（運用費：OpEx）へ移行できます。これにより初期投資リスクを抑えつつビジネスニーズに合わせて支出を調整できます。"
+
+  - id: q2
+    prompt: "多数の顧客の利用量を集約することでAWSがインフラの調達コストを削減し、その結果として個々の顧客がオンプレミスで独自に構築するよりも低い従量課金単価の恩恵を受けられる利点はどれですか？"
+    choices:
+      - "俊敏性（アジリティ）の向上"
+      - "データセンター運用・保守からの解放"
+      - "規模の経済（Economies of scale）のメリット"
+      - "高可用性の自動保証"
+    answerIndex: 2
+    explanation: "AWSには数十万社以上の顧客の利用が集約されるため、大規模な「規模の経済」が働きます。この結果、ハードウェアや運用コストが低減され、顧客は低い従量課金料金でサービスを利用できます。"
+
+  - id: q3
+    prompt: "あるスタートアップ企業が、新しいWebサービスを北米・欧州・アジアの複数リージョンへ数分で展開し、世界中のユーザーに低レイテンシな体験を提供したいと考えています。これはクラウドコンピューティングのどの利点に該当しますか？"
+    choices:
+      - "数分で世界中にデプロイ（グローバルリーチ）"
+      - "固定費から変動費への移行"
+      - "ソフトウェアライセンスの自動無償化"
+      - "オンプレミス機器の物理的冗長化"
+    answerIndex: 0
+    explanation: "AWSのグローバルインフラストラクチャを活用すると、数回のクリックやコード実行だけで世界中の複数リージョンにアプリケーションをデプロイでき、最小限のコストで世界中のエンドユーザーへ低レイテンシなサービスを提供できます。"
+
+  - id: q4
+    prompt: "あるECサイトでは、大型セール時のみアクセスが通常の10倍に急増し、セール終了後は元の水準に戻ります。クラウドの「キャパシティの推測不要」という利点を活かした対応として最も適切なものはどれですか？"
+    choices:
+      - "年間の最大ピークを想定して事前に物理サーバーを10倍の台数購入する"
+      - "セール期間中は一部地域のユーザーからのアクセスを恒久的に遮断する"
+      - "常に最小限のサーバー構成に固定し、ピーク時は手動でリクエストを破棄する"
+      - "需要の増減に応じてリソースを自動的にスケールアウト・スケールインさせる"
+    answerIndex: 3
+    explanation: "オンプレミスではピーク需要を予測して過剰投資やリソース不足に陥りがちですが、AWSクラウドでは必要なときに必要な分だけリソースを自動拡張・縮小（弾力性：Elasticity）できるため、キャパシティの推測が不要になります。"
+
+  - id: q5
+    prompt: "AWS Cloud Adoption Framework（AWS CAF）の6つのパースペクティブのうち、クラウド投資によるビジネス価値を最大化し、財務管理・リスク管理・コンプライアンス統制の仕組みを整備することに焦点を当てるのはどれですか？"
+    choices:
+      - "オペレーションパースペクティブ"
+      - "ガバナンスパースペクティブ"
+      - "プラットフォームパースペクティブ"
+      - "セキュリティパースペクティブ"
+    answerIndex: 1
+    explanation: "AWS CAFはビジネス機能（ビジネス、ピープル、ガバナンス）と技術機能（プラットフォーム、セキュリティ、オペレーション）の6つのパースペクティブで構成されます。ガバナンスパースペクティブはクラウド財務管理、ポートフォリオ管理、リスクおよびコンプライアンス統制を担います。"
+
+  - id: q6
+    prompt: "AWS Cloud Adoption Framework（AWS CAF）において、組織文化の変革、従業員のクラウドスキル習得、トレーニング計画および組織変更管理（OCM）を担当するパースペクティブはどれですか？"
+    choices:
+      - "ピープルパースペクティブ"
+      - "ビジネスパースペクティブ"
+      - "プラットフォームパースペクティブ"
+      - "オペレーションパースペクティブ"
+    answerIndex: 0
+    explanation: "ピープルパースペクティブは、テクノロジーとビジネスの橋渡し役として、クラウド導入に向けた人材育成、継続的な学習文化の醸成、組織構造の最適化や変革管理に焦点を当てています。"
+
+  - id: q7
+    prompt: "AWSクラウド移行の「7つのR（7 Rs）」戦略のうち、アプリケーションのコアアーキテクチャは変更せず、OSやデータベースをマネージドサービス（例：オンプレミスMySQLからAmazon RDS）へ置き換えるなど最小限の最適化を行う戦略はどれですか？"
+    choices:
+      - "Rehost（リホスト）"
+      - "Repurchase（リパーチェス）"
+      - "Replatform（リプラットフォーム）"
+      - "Retire（リタイア）"
+    answerIndex: 2
+    explanation: "Replatform（リフト＆ティンク／リシェイプ）は、アプリの中核構造は維持しつつ、マネージドDB（RDS等）への移行などクラウド最適化を一部取り入れる戦略です。一方、変更を一切加えずそのまま移行する手法はRehost（リフト＆シフト）と呼ばれます。"
+
+  - id: q8
+    prompt: "AWSクラウド移行の「7つのR」戦略において、モノリシックな既存アプリケーションをマイクロサービスやサーバーレスなどのクラウドネイティブ構成へ根本から再設計・書き換えを行う戦略はどれですか？"
+    choices:
+      - "Rehost（リホスト）"
+      - "Relocate（リロケート）"
+      - "Retain（リテイン）"
+      - "Refactor（リファクタ／再設計）"
+    answerIndex: 3
+    explanation: "Refactor（またはRe-architect）は、クラウドネイティブ機能を最大限に活用して俊敏性・スケーラビリティ・パフォーマンスを高めるために、アプリケーションの設計とコードを再構築する戦略です。なおSaaS製品への切り替えはRepurchaseに該当します。"
+
+  - id: q9
+    prompt: "AWSクラウド移行の「7つのR」戦略において、既存アプリケーションを書き換えることなくハイパーバイザーレベルでAWS環境（例：VMware Cloud on AWS）へ移行する戦略はどれですか？"
+    choices:
+      - "Relocate（リロケート）"
+      - "Repurchase（リパーチェス）"
+      - "Retire（リタイア）"
+      - "Retain（リテイン）"
+    answerIndex: 0
+    explanation: "Relocateは、新規ハードウェア購入やアプリ書き換えを行わずにハイパーバイザーレベルでインフラをそのままAWSへ移設する戦略です。なお、現行環境に残す戦略はRetain、不要なシステムを廃止する戦略はRetireです。"
+
+  - id: q10
+    prompt: "AWS Well-Architected Frameworkの6つの柱のうち、「運用をコードとして実行する」「小規模かつ可逆的な変更を頻繁に行う」「障害を予測してゲームデーを実施する」といった設計原則を含む柱はどれですか？"
+    choices:
+      - "信頼性（Reliability）"
+      - "運用上の優秀性（Operational Excellence）"
+      - "パフォーマンス効率（Performance Efficiency）"
+      - "持続可能性（Sustainability）"
+    answerIndex: 1
+    explanation: "「運用上の優秀性」の柱は、ビジネス価値を提供するためにシステムを効果的に運用・監視し、運用プロセスや手順を継続的に改善する能力に焦点を当てています。コードとしての運用や小規模で可逆的な変更がその代表原則です。"
+
+  - id: q11
+    prompt: "AWS Well-Architected Frameworkの「信頼性（Reliability）」の柱の設計原則として、最も適切なものはどれですか？"
+    choices:
+      - "すべてのワークロードで常に最大サイズの単一インスタンスを使用する"
+      - "手動でサーバーを管理し、自動化ツールの導入を避ける"
+      - "障害からの自動復旧を実装し、単一の大規模リソースではなく水平スケーリングで可用性を高める"
+      - "運用手順書を作成せず、障害発生時に都度エンジニアが判断して対処する"
+    answerIndex: 2
+    explanation: "信頼性の柱では、障害からの自動復旧、復旧手順のテスト、水平スケーリングによる全体的なワークロード可用性の向上、キャパシティの推測の排除などが重要な設計原則です。一方、最新技術の活用やサーバーレス採用はパフォーマンス効率の柱に含まれます。"
+
+  - id: q12
+    prompt: "AWS Well-Architected Frameworkの「持続可能性（Sustainability）」の柱に沿った実践例として、最も適切なものはどれですか？"
+    choices:
+      - "使用率の低いサーバーを将来のために24時間稼働させたままにする"
+      - "すべてのデータをライフサイクル設定なしで無期限に複製保存する"
+      - "電力効率を考慮せず、常に旧世代のインスタンスタイプを選択する"
+      - "マネージドサービスの活用とリソースの適正サイズ化により、ワークロードあたりのエネルギー消費と環境負荷を最小化する"
+    answerIndex: 3
+    explanation: "持続可能性の柱は、クラウドワークロードの環境影響を長期的に削減することを目的としています。適正サイズ化、マネージドサービスの利用、不要データの削除、エネルギー効率の高いリージョン・インスタンス（AWS Graviton等）の選択が推奨されます。"
+
+  # ============================================================
+  # Domain 2: Security and Compliance (30% / 15 questions: q13-q27)
+  # ============================================================
+  - id: q13
+    prompt: "AWS責任共有モデル（Shared Responsibility Model）において、AWSが責任を負う「クラウドのセキュリティ（Security OF the Cloud）」に該当するものはどれですか？"
+    choices:
+      - "Amazon EC2インスタンスのゲストOSへのセキュリティパッチ適用"
+      - "Amazon S3バケットのアクセス制御ポリシーおよびデータ暗号化の設定"
+      - "データセンターの物理セキュリティ、ネットワークハードウェア、および仮想化レイヤーの管理"
+      - "AWS IAMユーザーのパスワードポリシーおよびMFA（多要素認証）の設定"
+    answerIndex: 2
+    explanation: "責任共有モデルでは、AWSはリージョン・アベイラビリティゾーンの物理的セキュリティ、サーバーハードウェア、仮想化レイヤーなど「クラウドのセキュリティ」に責任を持ちます。ゲストOSパッチ、S3設定、IAM設定などは顧客責任（クラウド内のセキュリティ）です。"
+
+  - id: q14
+    prompt: "Amazon EC2インスタンス上で動作するアプリケーションがAmazon S3バケットへ安全にアクセスする必要があります。AWSのセキュリティベストプラクティスに沿った認証方式はどれですか？"
+    choices:
+      - "必要最小限の権限を付与したIAMロールを作成し、EC2インスタンスプロファイルとして割り当てる"
+      - "AWSアカウントのルートユーザーのアクセスキーをEC2上の設定ファイルに保存する"
+      - "管理者権限（AdministratorAccess）を持つIAMユーザーの長期アクセスキーをコードに埋め込む"
+      - "S3バケットをパブリックアクセス許可にして認証なしで接続する"
+    answerIndex: 0
+    explanation: "IAMロールをEC2インスタンスに割り当てると、AWS STS経由で自動ローテーションされる一時的な認証情報が提供されます。これにより、長期アクセスキーをインスタンスやソースコードに保存する漏洩リスクを排除できます。"
+
+  - id: q15
+    prompt: "AWSアカウントのルートユーザー（Root user）のセキュリティ管理に関するベストプラクティスとして、正しいものはどれですか？"
+    choices:
+      - "開発チーム全員でルートユーザーの認証情報を共有して日常運用を行う"
+      - "ルートユーザーにMFAを有効化し、アクセスキーは作成せず、日常業務には最小権限のIAMユーザーやIAMロールを使用する"
+      - "ルートユーザーのMFAは無効化し、複雑なパスワードのみで保護する"
+      - "すべてのEC2自動化スクリプトでルートユーザーのアクセスキーを使用する"
+    answerIndex: 1
+    explanation: "ルートユーザーはAWSアカウント内のすべてのリソースに対する完全なアクセス権を持つため、MFAを有効化して厳重に保管し、アクセスキーは作成せず、日常タスクには最小権限の原則に基づいたIAMエンティティを使用することが強く推奨されます。"
+
+  - id: q16
+    prompt: "複数個のAWSアカウントと社内向けクラウドアプリケーションへのユーザーアクセスを一元管理し、既存の外部IDプロバイダー（IdP）と連携してシングルサインオン（SSO）を提供したい場合、最も適切なサービスはどれですか？"
+    choices:
+      - "Amazon Cognito"
+      - "AWS WAF"
+      - "AWS Artifact"
+      - "AWS IAM Identity Center"
+    answerIndex: 3
+    explanation: "AWS IAM Identity Center（旧AWS Single Sign-On）は、AWS Organizations配下の複数AWSアカウントやビジネスアプリケーションへの従業員アクセスを一元管理し、外部IdPとも連携してシングルサインオンを提供できるサービスです。"
+
+  - id: q17
+    prompt: "AWS Organizationsで管理する複数のメンバーアカウントに対して、特定のAWSリージョン以外でのリソース作成を組織全体で一律に禁止するガードレールを設定したい場合、使用する機能はどれですか？"
+    choices:
+      - "サービスコントロールポリシー（SCP）"
+      - "Amazon VPCセキュリティグループ"
+      - "Amazon S3バケットポリシー"
+      - "AWS Trusted Advisorチェック"
+    answerIndex: 0
+    explanation: "サービスコントロールポリシー（SCP）は、AWS Organizationsの組織単位（OU）やメンバーアカウントに対して「利用可能な最大権限（ガードレール）」を定義します。SCP単体では権限を付与せず、IAMポリシーと組み合わせて権限の上限を制御します。"
+
+  - id: q18
+    prompt: "Amazon EBSボリューム、Amazon RDSデータベース、Amazon S3オブジェクトなどのデータを保存時に暗号化するための暗号鍵（KMSキー）を作成・管理し、キーのローテーションや利用監査を一元的に行えるAWSサービスはどれですか？"
+    choices:
+      - "AWS Certificate Manager（ACM）"
+      - "AWS Shield"
+      - "AWS Key Management Service（AWS KMS）"
+      - "AWS CloudFormation"
+    answerIndex: 2
+    explanation: "AWS KMSは、データの暗号化・復号に使用する暗号鍵を安全に作成・管理・制御できるマネージドサービスです。多くのAWSサービスとネイティブに統合されており、キーの使用履歴はAWS CloudTrailに記録されます。"
+
+  - id: q19
+    prompt: "Amazon RDSのデータベース認証情報やサードパーティAPIキーを安全に保管し、設定したスケジュールに従ってパスワードを自動的にローテーションする機能を提供するAWSサービスはどれですか？"
+    choices:
+      - "AWS Artifact"
+      - "AWS Secrets Manager"
+      - "Amazon Inspector"
+      - "AWS IAM Access Analyzer"
+    answerIndex: 1
+    explanation: "AWS Secrets Managerは、データベース認証情報やAPIキーなどのシークレット情報を安全に管理・取得でき、Amazon RDSなどとの組み込み連携による自動ローテーション機能を提供します。"
+
+  - id: q20
+    prompt: "Amazon CloudFrontディストリビューションやApplication Load Balancer（ALB）で利用するパブリックSSL/TLS証明書を簡単に発行・プロビジョニングし、有効期限前の自動更新まで行えるAWSサービスはどれですか？"
+    choices:
+      - "AWS Key Management Service（AWS KMS）"
+      - "AWS Secrets Manager"
+      - "AWS CloudHSM"
+      - "AWS Certificate Manager（ACM）"
+    answerIndex: 3
+    explanation: "AWS Certificate Manager（ACM）は、AWSサービスや接続リソースで使用するSSL/TLS証明書の発行・管理・デプロイを簡素化するサービスです。パブリック証明書の自動更新に対応し、統合されたAWSサービスで利用する場合は証明書自体が無料です。"
+
+  - id: q21
+    prompt: "WebアプリケーションをSQLインジェクションやクロスサイトスクリプティング（XSS）といったレイヤー7（HTTP/HTTPS）の攻撃から保護するサービスと、DDoS攻撃から保護し高度なプランでは24時間365日の専門チーム（SRT）支援を受けられるサービスの正しい組み合わせはどれですか？"
+    choices:
+      - "AWS WAF と AWS Shield"
+      - "Amazon Macie と AWS Artifact"
+      - "AWS Config と AWS CloudTrail"
+      - "Amazon Inspector と AWS KMS"
+    answerIndex: 0
+    explanation: "AWS WAFはSQLインジェクションやXSSなどのレイヤー7 Web攻撃をルールベースで防御します。AWS ShieldはDDoS保護サービスであり、Standard（自動・無料）に加えてAdvancedではSRTによる24時間365日支援やDDoSコスト保護が提供されます。"
+
+  - id: q22
+    prompt: "AWS CloudTrailログ、VPCフローログ、DNSログなどを継続的に監視し、機械学習を用いて暗号通貨マイニングや不正アクセスなどの潜在的な脅威を自動検出するAWSサービスはどれですか？"
+    choices:
+      - "AWS Config"
+      - "Amazon GuardDuty"
+      - "AWS Artifact"
+      - "AWS Systems Manager"
+    answerIndex: 1
+    explanation: "Amazon GuardDutyは、AWSアカウントやワークロードにおける悪意あるアクティビティや異常な動作を継続的に監視・検出するマネージド型脅威検出サービスです。一方、Amazon InspectorはEC2・コンテナ・Lambdaのソフトウェア脆弱性を継続的にスキャンします。"
+
+  - id: q23
+    prompt: "Amazon S3バケットに保存されている大量のファイルの中から、個人情報（PII）やクレジットカード番号などの機密データを機械学習で自動的に検出し、保護状態を可視化するAWSサービスはどれですか？"
+    choices:
+      - "Amazon Inspector"
+      - "AWS Shield"
+      - "Amazon Macie"
+      - "AWS WAF"
+    answerIndex: 2
+    explanation: "Amazon Macieは、機械学習とパターンマッチングを使用してAmazon S3内の機密データ（個人情報など）を自動検出・分類し、意図しない公開設定や暗号化未設定のリスクを通知するデータセキュリティサービスです。"
+
+  - id: q24
+    prompt: "Amazon GuardDuty、Amazon Inspector、Amazon Macieなど複数のAWSセキュリティサービスからの検出結果を単一のダッシュボードに一元集約し、CISベンチマークなどのセキュリティ標準への準拠状況を自動評価するサービスはどれですか？"
+    choices:
+      - "AWS Security Hub"
+      - "AWS CloudTrail"
+      - "Amazon CloudWatch"
+      - "AWS Trusted Advisor"
+    answerIndex: 0
+    explanation: "AWS Security Hubは、複数のAWSセキュリティサービスやパートナー製品からの検出結果を標準形式（ASFF）で一元集約・優先順位付けし、AWS基礎セキュリティのベストプラクティスやCISベンチマーク等に対する継続的な準拠チェックを実行します。"
+
+  - id: q25
+    prompt: "「誰が・いつ・どのAWSリソースに対してAPI操作を実行したか」という監査ログを記録するサービスと、「AWSリソースの構成変更履歴を追跡し、定義したコンプライアンスルールへの準拠を継続評価する」サービスの正しい組み合わせはどれですか？"
+    choices:
+      - "Amazon CloudWatch と Amazon GuardDuty"
+      - "AWS Artifact と AWS Security Hub"
+      - "Amazon Inspector と AWS WAF"
+      - "AWS CloudTrail と AWS Config"
+    answerIndex: 3
+    explanation: "AWS CloudTrailはアカウント内のAPI呼び出しや操作履歴を記録してガバナンス・監査に役立てます。AWS ConfigはAWSリソースの設定スナップショットと変更履歴を記録し、ルールに対する構成の準拠状況を評価します。"
+
+  - id: q26
+    prompt: "外部監査対応のため、AWSのISO 27001認証書やSOC 2レポートなどの第三者コンプライアンスレポートをオンデマンドでダウンロードしたり、HIPAA対応のBAA（事業提携契約）を管理したりできるAWSサービスはどれですか？"
+    choices:
+      - "AWS Audit Manager"
+      - "AWS Artifact"
+      - "AWS Config"
+      - "AWS CloudTrail"
+    answerIndex: 1
+    explanation: "AWS Artifactは、AWSのセキュリティおよびコンプライアンスレポート（SOC、PCI DSS、ISOなど）へのオンデマンドアクセスと、AWSとのオンライン契約（BAAなど）の承諾・管理を提供するセルフサービスポータルです。"
+
+  - id: q27
+    prompt: "Amazon VPCにおける「セキュリティグループ（SG）」と「ネットワークACL（NACL）」の違いに関する記述として、正しいものはどれですか？"
+    choices:
+      - "セキュリティグループはサブネット単位で適用され、許可ルールと拒否ルールの両方を設定できる"
+      - "ネットワークACLはステートフルであり、インバウンドを許可すれば戻りのアウトバウンド通信は自動的に許可される"
+      - "セキュリティグループはステートフルで許可ルールのみをサポートし、ネットワークACLはステートレスで許可と拒否の両方のルールをサポートする"
+      - "セキュリティグループとネットワークACLはいずれも拒否ルールのみを設定できる"
+    answerIndex: 2
+    explanation: "セキュリティグループはENI（インスタンス）単位で動作するステートフルなファイアウォールで許可ルールのみを持ちます。ネットワークACLはサブネット単位で動作するステートレスなファイアウォールで、許可・拒否の両方のルールを番号順に評価します。"
+
+  # ============================================================
+  # Domain 3: Cloud Technology and Services (34% / 17 questions: q28-q44)
+  # ============================================================
+  - id: q28
+    prompt: "AWSグローバルインフラストラクチャにおける「リージョン（Region）」と「アベイラビリティゾーン（AZ）」の関係として、正しいものはどれですか？"
+    choices:
+      - "1つのリージョンは地理的に独立した複数のAZで構成され、各AZは独立した電源・冷却・物理セキュリティを備えつつ低レイテンシな専用ネットワークで接続されている"
+      - "1つのAZは世界中の複数のリージョンにまたがって配置される論理的なグループである"
+      - "AZ間はすべてパブリックインターネット経由で通信するため、高可用性構成には利用できない"
+      - "1つのリージョンには必ず1つのAZのみが含まれ、冗長化には常に複数リージョンの利用が必須である"
+    answerIndex: 0
+    explanation: "AWSリージョンは物理的に独立した複数のアベイラビリティゾーン（AZ）で構成されます。各AZは1つ以上の独立したデータセンターから成り、災害等の障害を分離しながら、高帯域幅・低レイテンシなプライベート回線で相互接続されています。"
+
+  - id: q29
+    prompt: "低レイテンシ要件やローカルデータ処理要件のため、AWSが設計・管理する物理ハードウェアラックを自社のオンプレミスデータセンター内に設置し、オンプレミス環境でAWSサービスやAPIを実行できるハイブリッドサービスはどれですか？"
+    choices:
+      - "AWS Local Zones"
+      - "AWS Wavelength"
+      - "Amazon CloudFront エッジロケーション"
+      - "AWS Outposts"
+    answerIndex: 3
+    explanation: "AWS Outpostsは、AWSマネージドな物理インフラを顧客のオンプレミス施設に設置して一貫したハイブリッド体験を提供するサービスです。なお、大都市圏向け低レイテンシはLocal Zones、5G通信網エッジはWavelength、CDNキャッシュはエッジロケーションが担います。"
+
+  - id: q30
+    prompt: "大規模なインメモリデータベースやリアルタイムのビッグデータ分析など、メモリ上で大量のデータセットを高速に処理するワークロードに最適なAmazon EC2インスタンスファミリーはどれですか？"
+    choices:
+      - "コンピューティング最適化（Cファミリー）"
+      - "メモリ最適化（Rファミリー／Xファミリー）"
+      - "汎用（Tファミリー／Mファミリー）"
+      - "ストレージ最適化（Iファミリー／Dファミリー）"
+    answerIndex: 1
+    explanation: "メモリ最適化インスタンス（R、Xファミリーなど）は、メモリ上で大規模データセットを処理するワークロード向けに高いメモリ対vCPU比率を提供します。CPU負荷の高い処理はCファミリー、バランスの取れた用途はM/Tファミリーが適しています。"
+
+  - id: q31
+    prompt: "Amazon S3へ画像ファイルがアップロードされたイベントをトリガーに、サーバーのプロビジョニングや管理を一切行わず、コードが実行されたリクエスト数と実行時間のみに対して課金される形でサムネイル生成を実行したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Amazon EC2"
+      - "Amazon Lightsail"
+      - "AWS Lambda"
+      - "AWS Elastic Beanstalk"
+    answerIndex: 2
+    explanation: "AWS Lambdaはイベント駆動型のサーバーレスコンピューティングサービスです。インフラの管理やパッチ適用が不要で、S3アップロード等のイベントに応じて自動スケーリングし、実行回数と実行時間のみに課金されます。"
+
+  - id: q32
+    prompt: "Amazon ECSまたはAmazon EKS上でコンテナアプリケーションを実行する際、基盤となるAmazon EC2インスタンスのプロビジョニング、パッチ適用、スケーリングを管理せずにコンテナ単位で実行できるサーバーレスコンピューティングエンジンはどれですか？"
+    choices:
+      - "AWS Fargate"
+      - "Amazon ECR"
+      - "AWS Batch"
+      - "AWS AppSync"
+    answerIndex: 0
+    explanation: "AWS Fargateは、Amazon ECSおよびAmazon EKSの両方に対応したサーバーレスなコンテナ実行エンジンです。サーバーやクラスター管理が不要になり、コンテナが必要とするvCPUとメモリ分のみを支払う形で運用できます。"
+
+  - id: q33
+    prompt: "VPC、サブネット、EC2インスタンス、RDSデータベースなどのAWSインフラ構成をYAMLまたはJSON形式のテンプレートファイルとしてコード化（Infrastructure as Code）し、複数環境へ一貫性を持って自動プロビジョニングできるサービスはどれですか？"
+    choices:
+      - "AWS Elastic Beanstalk"
+      - "AWS CloudFormation"
+      - "AWS CodeCommit"
+      - "AWS Artifact"
+    answerIndex: 1
+    explanation: "AWS CloudFormationはYAML/JSONテンプレートでAWSリソース群を宣言的に定義・複製できるIaCサービスです。一方、AWS Elastic BeanstalkはアプリケーションコードをアップロードするだけでWeb実行環境を自動構築・運用してくれるPaaS型サービスです。"
+
+  - id: q34
+    prompt: "Amazon VPCのプライベートサブネット内に配置されたAmazon EC2インスタンスが、インターネットからの直接のインバウンド接続は遮断したまま、ソフトウェア更新のために外部インターネットへアウトバウンド接続できるようにするための構成として正しいものはどれですか？"
+    choices:
+      - "プライベートサブネットにインターネットゲートウェイ（IGW）を直接関連付け、パブリックIPを付与する"
+      - "プライベートサブネット内にNATゲートウェイを配置し、インターネットへ直接ルーティングする"
+      - "プライベートサブネットのルートテーブルからすべてのルートを削除する"
+      - "パブリックサブネットにNATゲートウェイを配置し、プライベートサブネットのルートテーブルで外部宛通信をNATゲートウェイへ向ける"
+    answerIndex: 3
+    explanation: "プライベートサブネットから安全にアウトバウンドのインターネット通信を行うには、パブリックサブネットにNATゲートウェイを配置し、プライベートサブネットのルートテーブルでデフォルトルート（0.0.0.0/0）のターゲットをNATゲートウェイに設定します。"
+
+  - id: q35
+    prompt: "オンプレミスのデータセンターとAWS環境の間で、パブリックインターネットを経由せず、安定した高帯域幅と低レイテンシを提供する専用の物理ネットワーク接続を確立するサービスはどれですか？"
+    choices:
+      - "AWS Site-to-Site VPN"
+      - "インターネットゲートウェイ（IGW）"
+      - "AWS Direct Connect"
+      - "Amazon VPC ピアリング"
+    answerIndex: 2
+    explanation: "AWS Direct Connectは、オンプレミス環境とAWSの間を専用回線で物理的に直接接続し、一貫したネットワーク性能を提供します。一方、AWS Site-to-Site VPNはパブリックインターネット上に暗号化トンネルを構築するサービス、VPCエンドポイントはVPC内からAWSサービスへプライベート接続する機能です。"
+
+  - id: q36
+    prompt: "ドメイン名のDNS名前解決やヘルスチェックに基づくルーティングを提供するサービスと、世界中のエッジロケーションに静的・動的コンテンツをキャッシュしてエンドユーザーへ低レイテンシ配信するCDNサービスの正しい組み合わせはどれですか？"
+    choices:
+      - "Amazon Route 53 と Amazon CloudFront"
+      - "AWS Direct Connect と AWS Global Accelerator"
+      - "Amazon VPC と Elastic Load Balancing"
+      - "AWS Transit Gateway と Amazon S3"
+    answerIndex: 0
+    explanation: "Amazon Route 53は高可用性・スケーラブルなクラウドDNSサービス（ドメイン登録・ルーティング・ヘルスチェック対応）です。Amazon CloudFrontは世界中のエッジロケーションを活用してWebコンテンツや動画を高速配信するCDNサービスです。"
+
+  - id: q37
+    prompt: "複数のアベイラビリティゾーンに配置したAmazon EC2インスタンスへ受信トラフィックを自動分散し、同時にCPU使用率などの負荷指標に応じてEC2インスタンス数を自動的に増減させるために組み合わせるサービスのペアはどれですか？"
+    choices:
+      - "Amazon CloudFront と AWS Lambda"
+      - "Elastic Load Balancing（ELB）と Amazon EC2 Auto Scaling"
+      - "Amazon Route 53 と AWS CloudFormation"
+      - "Amazon SQS と AWS Direct Connect"
+    answerIndex: 1
+    explanation: "Elastic Load Balancing（ALB/NLBなど）が複数AZの正常なターゲットへトラフィックを分散し、Amazon EC2 Auto Scalingが負荷の変化や障害に応じてインスタンスの起動・終了を自動制御することで、高可用性と弾力性を実現します。"
+
+  - id: q38
+    prompt: "Amazon S3に保存するデータについて、アクセス頻度が予測できない、あるいは時間とともに頻繁に変化するオブジェクトを、パフォーマンスへの影響や運用オーバーヘッドなしに最適なアクセス階層へ自動移動してコスト削減できるストレージクラスはどれですか？"
+    choices:
+      - "S3 Standard"
+      - "S3 Glacier Deep Archive"
+      - "S3 One Zone-IA"
+      - "S3 Intelligent-Tiering"
+    answerIndex: 3
+    explanation: "S3 Intelligent-Tieringは、アクセスパターンを自動監視して頻繁・低頻度・アーカイブの各階層へ自動移行しコストを最適化します。なお長期アーカイブで最安（取り出しに12〜48時間）はS3 Glacier Deep Archive、定型ルールの自動移行・削除にはS3ライフサイクルポリシーを使用します。"
+
+  - id: q39
+    prompt: "複数のアベイラビリティゾーンにまたがる多数のLinux系Amazon EC2インスタンスから、共通のPOSIXファイルシステムとして同時に読み書きできるフルマネージドな共有ファイルストレージサービスはどれですか？"
+    choices:
+      - "Amazon EBS（Elastic Block Store）"
+      - "EC2 インスタンスストア"
+      - "Amazon EFS（Elastic File System）"
+      - "Amazon S3 Glacier Instant Retrieval"
+    answerIndex: 2
+    explanation: "Amazon EFSは複数AZの多数のEC2インスタンスからNFSプロトコルで同時マウントできる伸縮自在な共有ファイルストレージです。Amazon EBSは単一AZ内のブロックストレージ、EC2インスタンスストアはインスタンス停止・終了時にデータが消える一時的なローカルストレージです。"
+
+  - id: q40
+    prompt: "MySQLおよびPostgreSQLと互換性があり、ストレージを最大128 TiBまで自動拡張し、3つのアベイラビリティゾーンにまたがってデータを6重に自動複製することで高い可用性とパフォーマンスを提供するフルマネージドリレーショナルデータベースはどれですか？"
+    choices:
+      - "Amazon Aurora"
+      - "Amazon DynamoDB"
+      - "Amazon Redshift"
+      - "Amazon ElastiCache"
+    answerIndex: 0
+    explanation: "Amazon Auroraはクラウド向けに再設計されたMySQL/PostgreSQL互換のリレーショナルデータベースで、標準的なMySQL/PostgreSQLを大きく上回るスループットと、3AZ間での6コピー自動レプリケーションによる高い耐障害性を備えています。なお一般的な商用・OSS DBエンジンのマネージド運用にはAmazon RDSを使用します。"
+
+  - id: q41
+    prompt: "任意のスケールで1桁ミリ秒単位の安定したパフォーマンスを提供するフルマネージドなサーバーレスNoSQL（キーバリューおよびドキュメント型）データベースサービスはどれですか？"
+    choices:
+      - "Amazon RDS"
+      - "Amazon DynamoDB"
+      - "Amazon Redshift"
+      - "Amazon Neptune"
+    answerIndex: 1
+    explanation: "Amazon DynamoDBは、サーバー管理不要で1桁ミリ秒の高速応答を提供するNoSQLデータベースです。なお、サブミリ秒のインメモリキャッシュ（Valkey/Redis/Memcached互換）にはAmazon ElastiCache、ペタバイト規模の分析用データウェアハウス（OLAP）にはAmazon Redshiftを使用します。"
+
+  - id: q42
+    prompt: "大量の注文処理システムにおいて、Webフロントエンドとバックエンド処理ワーカーの間を疎結合にし、フロントエンドからの注文メッセージを確実にキューへ一時保管してワーカーが非同期にポーリング処理できるようにするサービスはどれですか？"
+    choices:
+      - "Amazon SNS（Simple Notification Service）"
+      - "Amazon SES（Simple Email Service）"
+      - "Amazon EventBridge"
+      - "Amazon SQS（Simple Queue Service）"
+    answerIndex: 3
+    explanation: "Amazon SQSはマイクロサービス間を疎結合化するフルマネージドなメッセージキューサービス（プル型）で、負荷スパイク時のメッセージ消失を防ぎます。一方、Amazon SNSは1つのイベントを複数のサブスクライバー（SQS、Lambda、メール等）へ一斉配信（ファンアウト／プッシュ型）するPub/Subサービスです。"
+
+  - id: q43
+    prompt: "Amazon EC2のCPU使用率やディスクI/Oなどのメトリクスをリアルタイムで収集・可視化し、設定したしきい値を超えた際にアラームを発報して自動通知やAuto Scalingアクションを起動できる監視・オブザーバビリティサービスはどれですか？"
+    choices:
+      - "AWS CloudTrail"
+      - "AWS Config"
+      - "Amazon CloudWatch"
+      - "AWS X-Ray"
+    answerIndex: 2
+    explanation: "Amazon CloudWatchは、AWSリソースやアプリケーションのメトリクス、ログ、イベントを一元的に監視・収集し、アラーム通知や自動スケーリングなどのアクションを実行できるオブザーバビリティサービスです。"
+
+  - id: q44
+    prompt: "生成AIアプリケーションを構築する際、基盤モデル（Foundation Models）を自前でホスト・管理することなく、単一のサーバーレスAPIを通じて主要AIプロバイダーの高性能モデルを選択・利用できるAWSサービスはどれですか？"
+    choices:
+      - "Amazon Bedrock"
+      - "Amazon SageMaker"
+      - "Amazon Rekognition"
+      - "Amazon Comprehend"
+    answerIndex: 0
+    explanation: "Amazon Bedrockは、各種基盤モデルをサーバーレスAPI経由で安全に利用できる生成AI向けフルマネージドサービスです。なお、カスタム機械学習モデルの構築・学習・デプロイ全般はAmazon SageMaker、画像・動画分析はAmazon Rekognition、自然言語処理（感情・エンティティ分析）はAmazon Comprehendが担います。"
+
+  # ============================================================
+  # Domain 4: Billing, Pricing, and Support (12% / 6 questions: q45-q50)
+  # ============================================================
+  - id: q45
+    prompt: "中断されてもチェックポイントから再開可能な耐障害性の高い大規模バッチ処理を実行する際、AWSの未使用EC2キャパシティを活用してオンデマンド料金から最大90%の割引を得られるEC2購入オプションはどれですか？"
+    choices:
+      - "オンデマンドインスタンス"
+      - "スポットインスタンス"
+      - "Dedicated Hosts（専有ホスト）"
+      - "リザーブドインスタンス（RI）"
+    answerIndex: 1
+    explanation: "スポットインスタンスは、AWSが2分前の通知で中断する可能性がある代わりに最大90%割引で利用できるため、ステートレスな処理や耐障害性の高いバッチ処理に最適です。なお継続利用の柔軟な割引にはSavings Plans、既存ソケット・コア単位ライセンス（BYOL）持ち込みにはDedicated Hostsを使用します。"
+
+  - id: q46
+    prompt: "新しいWebシステムをAWSへ移行する前に、想定するEC2台数、S3容量、データ転送料などの構成パラメータを入力して月額利用料金の見積もりを作成し、関係者と共有できる公式Webツールはどれですか？"
+    choices:
+      - "AWS Cost Explorer"
+      - "AWS Budgets"
+      - "AWS Cost and Usage Report（CUR）"
+      - "AWS Pricing Calculator"
+    answerIndex: 3
+    explanation: "AWS Pricing Calculatorは、ワークロードをデプロイする前にサービス構成ごとの概算コストを見積もるための無料ツールです。なおAWS無料利用枠（Free Tier）には「常に無料」「12か月間無料」「短期トライアル」の3種類があり、導入検証に活用できます。"
+
+  - id: q47
+    prompt: "複数部門がそれぞれ個別のAWSアカウントを運用している企業で、AWS Organizationsの一括請求（Consolidated Billing）を有効化した場合に得られる直接的なコストメリットはどれですか？"
+    choices:
+      - "すべてのメンバーアカウントでオンデマンドEC2インスタンスが自動的に無料になる"
+      - "各アカウントのデータ転送料金がリージョンを問わず一律ゼロになる"
+      - "全アカウントの利用量が合算されてボリュームディスカウントが適用され、リザーブドインスタンスやSavings Plansの割引もアカウント間で共有できる"
+      - "エンタープライズサポートプランが追加費用なしで自動付帯される"
+    answerIndex: 2
+    explanation: "AWS Organizationsの一括請求を利用すると、支払いを1つの請求書に統合できるだけでなく、全アカウントの利用量を合算して段階的なボリュームディスカウントの恩恵を受けられ、RIやSavings Plansの割引も組織内で共有できます。"
+
+  - id: q48
+    prompt: "月間のAWS利用料金や予測コストがあらかじめ設定したしきい値を超えそうになった際に、メールやAmazon SNSで自動アラートを送信し、必要に応じてリソース制御アクションも実行できるコスト管理サービスはどれですか？"
+    choices:
+      - "AWS Budgets"
+      - "AWS Pricing Calculator"
+      - "AWS Cost and Usage Report（CUR）"
+      - "AWS Artifact"
+    answerIndex: 0
+    explanation: "AWS Budgetsは、コストや使用量、RI/Savings Plansカバレッジに対するカスタム予算を設定し、実績または予測がしきい値を超えた際にアラート通知や自動アクションを実行できます。なお過去コストの可視化・予測にはCost Explorer、最も詳細な明細データ出力にはCURを使用します。"
+
+  - id: q49
+    prompt: "AWS環境を継続的に自動検査し、「コスト最適化」「パフォーマンス」「セキュリティ」「耐障害性」「サービス制限」の5つのカテゴリに沿ってベストプラクティス違反や改善推奨事項を提示してくれるサービスはどれですか？"
+    choices:
+      - "Amazon GuardDuty"
+      - "AWS Trusted Advisor"
+      - "AWS CloudTrail"
+      - "AWS Organizations"
+    answerIndex: 1
+    explanation: "AWS Trusted Advisorは5つの主要カテゴリでアカウント設定を診断し、アイドル状態のEC2削除やパブリック公開S3バケットの警告などを提示します。BasicおよびDeveloperプランでは一部の基本チェックのみ利用可能で、Business以上のプランで全チェックが解放されます。"
+
+  - id: q50
+    prompt: "ミッションクリティカルな本番ワークロードを運用しており、ビジネスクリティカルなシステム障害時に15分以内の初回応答SLA、専任のテクニカルアカウントマネージャー（TAM）、およびコンシェルジュサポートチームの支援が必要な場合に選択すべきAWSサポートプランはどれですか？"
+    choices:
+      - "ベーシックサポート（Basic）"
+      - "デベロッパーサポート（Developer）"
+      - "ビジネスサポート（Business）"
+      - "エンタープライズサポート（Enterprise）"
+    answerIndex: 3
+    explanation: "エンタープライズサポートは最上位のサポートプランであり、ビジネスクリティカルなシステム停止時の15分以内応答SLA、専任のTAM、コンシェルジュサポート、インフラストラクチャイベント管理（IEM）などを提供します。なおEnterprise On-Rampは30分以内応答とTAMプールによる支援となります。"

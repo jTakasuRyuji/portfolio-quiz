@@ -1,0 +1,48 @@
+# 公式シラバス準拠クイズ問題集カタログ（全5セット・250問）
+
+`concept/schema/quiz-set.schema.json` および `aws/app/api/src/parser.mjs`（Zod 厳格スキーマ検証）に完全準拠した、主要クラウド資格・IPA 国家試験向けの問題集コレクションです。
+
+---
+
+## 収録セット一覧
+
+| 資格・試験 | ファイル | Quiz ID | 問題数 | 主な準拠シラバス・公式ガイド |
+| :--- | :--- | :--- | :---: | :--- |
+| **AZ-900 (Azure Fundamentals)** | [`az-900.yaml`](./az-900.yaml) | `az-900-fundamentals` | 50問 | Microsoft Learn AZ-900 学習ガイド（2026年改定：クラウド概念 14 / Azure アーキテクチャ 19 / 管理とガバナンス 17） |
+| **AWS CLF-C02 (Cloud Practitioner)** | [`aws-clf.yaml`](./aws-clf.yaml) | `aws-clf-c02` | 50問 | AWS Certified Cloud Practitioner (CLF-C02) 試験ガイド（クラウド概念 12 / セキュリティ 15 / テクノロジー 17 / 請求と料金 6） |
+| **GCP エッセンシャル (Digital Leader)** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | `gcp-cloud-essentials` | 50問 | Google Cloud Digital Leader 6ドメイン & Core Infrastructure（DX 6 / データ 9 / AI 7 / インフラ・アプリ 12 / セキュリティ 9 / 運用 7） |
+| **基本情報技術者試験（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | `ipa-fe-kihon-joho` | 50問 | IPA 基本情報技術者試験シラバス Ver.9.2（テクノロジ系 32 / マネジメント系 9 / ストラテジ系 9） |
+| **ITパスポート試験（IP）** | [`it-passport.yaml`](./it-passport.yaml) | `ipa-it-passport` | 50問 | IPA ITパスポート試験シラバス Ver.6.4（ストラテジ系 18 / マネジメント系 10 / テクノロジ系 22・生成AI対応） |
+
+---
+
+## QR コード読み込み用 URL（GitHub 公開時）
+
+本リポジトリを Public に設定している場合、以下の GitHub Blob / Raw URL またはディープリンクをそのまま QR コード化してアプリから読み込めます（Private リポジトリの場合はローカルまたは Public リポジトリへ配置して利用します）。
+
+- **AZ-900**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/az-900.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faz-900.yaml`
+- **AWS CLF-C02**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/aws-clf.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faws-clf.yaml`
+- **GCP エッセンシャル**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/gcp-essentials.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fgcp-essentials.yaml`
+- **基本情報技術者（FE）**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/fe-basic-info.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Ffe-basic-info.yaml`
+- **ITパスポート（IP）**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/it-passport.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fit-passport.yaml`
+
+---
+
+## 品質・自動検証基準
+
+すべての問題集は `aws/app/api/test/quiz-sets.test.mjs` により CI で自動検証されています。
+
+- YAML 構文および Zod スキーマ（文字数上限・必須項目・`answerIndex` 範囲・ID 一意性）
+- 各セット厳密に 50 問・4 択・全問解説付き・重複問題なし
+- 正解位置（`0`〜`3`）の偏り防止（各選択肢 12〜13 問で均等配分）
+- ファイルサイズ上限（1MB 未満）およびサニタイズ安全性（`<` / `>` 不使用）

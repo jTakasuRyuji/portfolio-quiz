@@ -97,9 +97,10 @@ portfolio-quiz/
 │   ├── assets/                    # コンセプト画像（hero-concept.jpg / qr-bookshelf-flow.jpg）
 │   ├── slides/index.html          # HTML5 トランジションアニメーション付き解説スライド
 │   ├── schema/quiz-set.schema.json# YAML / XML 共通 JSON Schema
-│   └── demo-data/                 # alphabet-quiz.yaml（自動デモ）/ cloud-basics.xml（XML検証用）
+│   ├── demo-data/                 # alphabet-quiz.yaml（自動デモ）/ cloud-basics.xml（XML検証用）
+│   └── quiz-sets/                 # 公式シラバス準拠クイズ集（全5資格 × 50問 = 250問）
 ├── aws/                           # Phase 1（v0.1 基準実装：完了・CI検証済）
-│   ├── app/                       # Node.js 22 Lambda API + 静的Web UI + テスト（14件）
+│   ├── app/                       # Node.js 22 Lambda API + 静的Web UI + テスト（全セット自動検証）
 │   └── iac/                       # Terraform + LocalStack 4.4.0 Compose + スモークテスト
 ├── gcp/                           # Phase 2（Google Cloud 移植ガイド・予定領域）
 ├── azure/                         # Phase 2（Azure 移植ガイド・予定領域）
@@ -206,11 +207,26 @@ questions:
 
 ---
 
+## 公式シラバス準拠クイズ問題集（全5資格 &times; 50問 = 250問）
+
+[`concept/quiz-sets/`](./concept/quiz-sets/README.md) に、各試験の公式ガイド・シラバスに沿った 50 問セットを収録しています（全 250 問が CI の Zod スキーマ検証をパス）。
+
+| 資格・試験 | 問題数 | ファイル | 準拠シラバス・出題領域 |
+| :--- | :---: | :--- | :--- |
+| **AZ-900 (Azure Fundamentals)** | 50問 | [`az-900.yaml`](./concept/quiz-sets/az-900.yaml) | Microsoft Learn 2026年改定（クラウド概念 / Azure構成 / ガバナンス） |
+| **AWS CLF-C02 (Cloud Practitioner)** | 50問 | [`aws-clf.yaml`](./concept/quiz-sets/aws-clf.yaml) | AWS CLF-C02 試験ガイド（概念 / セキュリティ / サービス / 料金） |
+| **GCP エッセンシャル (Digital Leader)** | 50問 | [`gcp-essentials.yaml`](./concept/quiz-sets/gcp-essentials.yaml) | Google Cloud Digital Leader 6ドメイン &amp; Core Infrastructure |
+| **基本情報技術者試験（FE）** | 50問 | [`fe-basic-info.yaml`](./concept/quiz-sets/fe-basic-info.yaml) | IPA シラバス Ver.9.2（テクノロジ / マネジメント / ストラテジ） |
+| **ITパスポート試験（IP）** | 50問 | [`it-passport.yaml`](./concept/quiz-sets/it-passport.yaml) | IPA シラバス Ver.6.4（3分野＋生成AI・DX最新領域） |
+
+---
+
 ## ドキュメント &amp; ロードマップ
 
 - 共通仕様書: [`concept/SPEC.md`](./concept/SPEC.md)
 - アーキテクチャ詳細・シーケンス図: [`concept/ARCHITECTURE.md`](./concept/ARCHITECTURE.md)
 - JSON Schema: [`concept/schema/quiz-set.schema.json`](./concept/schema/quiz-set.schema.json)
+- 公式シラバス準拠問題集カタログ（250問）: [`concept/quiz-sets/README.md`](./concept/quiz-sets/README.md)
 - HTML5 解説スライド: [`concept/slides/index.html`](./concept/slides/index.html)
 - AWS Phase 1 実行ガイド: [`aws/README.md`](./aws/README.md)
 
