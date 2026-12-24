@@ -6,14 +6,22 @@
 
 ## ステータス概要
 
-- **実装済み**: 5 セット（計 250 問・すべて `examProfile` 付き）
-- **追加候補（Feature List）**: 26 セット（各 50 問・計 1,300 問追加見込み）
+- **実装済み**: 11 セット（全セット各 50 問・計 **550 問**・すべて `examProfile` 付き）
+  - クラウド 3大プロバイダー（基礎〜アソシエイト／エキスパート・AI）: 9 資格 × 50問
+  - IPA 国家試験（基本情報・ITパスポート）: 2 資格 × 50問
+- **追加候補（Feature List）**: 25 セット（各 50 問・計 1,250 問追加見込み）
 
 ### 実装済み（Implemented）
 
 - [x] **AZ-900**: Microsoft Azure Fundamentals（50問 / 45分・基準45問・合格70%）— [`az-900.yaml`](./az-900.yaml)
+- [x] **AZ-104**: Microsoft Azure Administrator Associate（50問 / 100分60問・合格70%）— [`az-104.yaml`](./az-104.yaml)
+- [x] **AZ-305**: Microsoft Azure Solutions Architect Expert（50問 / 100分60問・合格70%）— [`az-305.yaml`](./az-305.yaml)
 - [x] **AWS CLF-C02**: AWS Certified Cloud Practitioner（50問 / 90分65問・合格70%）— [`aws-clf.yaml`](./aws-clf.yaml)
-- [x] **GCP エッセンシャル**: Google Cloud Digital Leader / Core Infrastructure（50問 / 90分・基準60問・合格目安70%）— [`gcp-essentials.yaml`](./gcp-essentials.yaml)
+- [x] **AWS AIF-C01**: AWS Certified AI Practitioner（50問 / 90分65問・合格70%）— [`aws-aif-c01.yaml`](./aws-aif-c01.yaml)
+- [x] **AWS SAA-C03**: AWS Certified Solutions Architect - Associate（50問 / 130分65問・合格72%）— [`aws-saa-c03.yaml`](./aws-saa-c03.yaml)
+- [x] **GCP エッセンシャル**: Google Cloud Digital Leader 2026-08改定（50問 / 90分60問・合格目安70%）— [`gcp-essentials.yaml`](./gcp-essentials.yaml)
+- [x] **GCP ACE**: Google Cloud Associate Cloud Engineer（50問 / 120分50問・合格目安70%）— [`gcp-ace.yaml`](./gcp-ace.yaml)
+- [x] **GCP PCA**: Google Cloud Professional Cloud Architect（50問 / 120分50問・合格目安70%）— [`gcp-pca.yaml`](./gcp-pca.yaml)
 - [x] **基本情報技術者試験（FE）**: IPA シラバス Ver.9.2 準拠（50問 / 90分60問・合格60%）— [`fe-basic-info.yaml`](./fe-basic-info.yaml)
 - [x] **ITパスポート試験（IP）**: IPA シラバス Ver.6.4 準拠（50問 / 120分100問・合格60%）— [`it-passport.yaml`](./it-passport.yaml)
 
@@ -28,7 +36,7 @@
 | [ ] | **Anthropic: Claude Certified Associate – Foundations (`CCAO-F`)** | `claude-associate-f.yaml` | 120分/60問・72% | Claude.ai 業務活用・プロンプト設計・Projects/Artifacts・AI安全性・責任ある利用 |
 | [ ] | **Anthropic: Claude Certified Developer – Foundations (`CCDV-F`)** | `claude-developer-f.yaml` | 120分/53問・72% | Claude API・Tool Use・コンテキスト管理・Claude Code・評価とエラー設計 |
 | [ ] | **Anthropic: Claude Certified Architect – Foundations (`CCA-F`)** | `claude-architect-f.yaml` | 120分/60問・72% | エージェント設計・MCP サーバー連携・マルチエージェント・本番運用アーキテクチャ |
-| [ ] | **AWS Certified AI Practitioner (`AIF-C01`)** | `aws-aif.yaml` | 90分/65問・70% | AI/ML基礎・生成AI・基盤モデル活用・Bedrock/SageMaker・責任あるAI・ガバナンス |
+| [x] | **AWS Certified AI Practitioner (`AIF-C01`)** | [`aws-aif-c01.yaml`](./aws-aif-c01.yaml) | 90分/65問・70% | 実装済（50問フルセット） |
 | [ ] | **Microsoft Certified: Azure AI Fundamentals (`AI-900` / `AI-901`)** | `az-ai-900.yaml` | 45分/45問・70% | 責任あるAI・機械学習・Computer Vision・NLP・生成AI / Azure AI Foundry |
 | [ ] | **Google Cloud Generative AI Leader** | `gcp-genai-leader.yaml` | 90分/50〜60問・70% | 生成AI基礎・Gemini・Vertex AI・グラウンディング/RAG・組織導入と責任あるAI |
 | [ ] | **NVIDIA-Certified Associate: Generative AI LLMs (`NCA-GENL`)** | `nvidia-nca-genl.yaml` | 60分/55問・70% | LLMアーキテクチャ・Transformer・ファインチューニング・推論最適化・プロンプト/RAG |

@@ -3,20 +3,26 @@
 本ドキュメントは、`concept/quiz-sets/` に収録された各問題集が**最新の公式試験ガイド・シラバス**に適合しているかを定期監査・可視化するための検証用チェックリスト兼監査ログです。
 
 - **最終監査日**: `2026-12-24`
-- **監査対象**: 実装済み 5 セット（計 250 問）
+- **監査対象**: 実装済み 11 セット（全セット 50 問・計 **550 問**）
 - **自動スキーマ検証**: `aws/app/api/test/quiz-sets.test.mjs`（CI 毎回実行）
 
 ---
 
 ## 1. 全体サマリー（2026-12-24 時点）
 
-| 資格・試験 | 問題集ファイル | 公式最新シラバス / 改定日 | 判定 | 公式参照先 | 次回監査目安 |
-| :--- | :--- | :--- | :---: | :--- | :---: |
-| **AZ-900** | [`az-900.yaml`](./az-900.yaml) | Microsoft Learn 学習ガイド（**2026-07-20** 改定） | **✅ 最新適合** | [Microsoft Learn AZ-900](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900) | 2027-Q2 |
-| **AWS CLF-C02** | [`aws-clf.yaml`](./aws-clf.yaml) | AWS CLF-C02 試験ガイド（現行最新・CLF-C03 未発表） | **✅ 最新適合** | [AWS CLF-C02 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) | 2027-Q2 |
-| **GCP エッセンシャル** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | Cloud Digital Leader 試験ガイド（**2026-08-12** 改定・v1.1 追従済） | **✅ 最新適合** | [Google Cloud Digital Leader Guide](https://cloud.google.com/learn/certification/guides/cloud-digital-leader) | 2027-Q2 |
-| **基本情報（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | IPA シラバス **Ver.9.2**（2026年度現行）／2026-12-22 体系変更 Ver.1.9.2 公表 | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) | **2027-03（新制度前）** |
-| **ITパスポート（IP）** | [`it-passport.yaml`](./it-passport.yaml) | IPA シラバス **Ver.6.4**（2026年度現行・生成AI対応） | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) | **2027-03（新制度前）** |
+| 資格・試験 | 問題集ファイル | 収録数 | 公式最新シラバス / 改定日 | 判定 | 公式参照先 |
+| :--- | :--- | :---: | :--- | :---: | :--- |
+| **AZ-900** | [`az-900.yaml`](./az-900.yaml) | 50問 | Microsoft Learn 学習ガイド（**2026-07-20** 改定） | **✅ 最新適合** | [Microsoft Learn AZ-900](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900) |
+| **AZ-104** | [`az-104.yaml`](./az-104.yaml) | 50問 | Microsoft Learn AZ-104（2026年準拠） | **✅ 50問収録済（ドメイン詳細監査予定）** | [Microsoft Learn AZ-104](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104) |
+| **AZ-305** | [`az-305.yaml`](./az-305.yaml) | 50問 | Microsoft Learn AZ-305（2026年準拠） | **✅ 50問収録済（ドメイン詳細監査予定）** | [Microsoft Learn AZ-305](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305) |
+| **AWS CLF-C02** | [`aws-clf.yaml`](./aws-clf.yaml) | 50問 | AWS CLF-C02 試験ガイド（現行最新） | **✅ 最新適合** | [AWS CLF-C02 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) |
+| **AWS AIF-C01** | [`aws-aif-c01.yaml`](./aws-aif-c01.yaml) | 50問 | AWS AIF-C01 試験ガイド v1.2 | **✅ 50問収録済（ドメイン詳細監査予定）** | [AWS AIF-C01 Exam Guide](https://aws.amazon.com/certification/certified-ai-practitioner/) |
+| **AWS SAA-C03** | [`aws-saa-c03.yaml`](./aws-saa-c03.yaml) | 50問 | AWS SAA-C03 試験ガイド v1.1 | **✅ 50問収録済（ドメイン詳細監査予定）** | [AWS SAA-C03 Exam Guide](https://aws.amazon.com/certification/certified-solutions-architect-associate/) |
+| **GCP エッセンシャル** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | 50問 | Cloud Digital Leader（**2026-08-12** 改定・v1.1） | **✅ 最新適合** | [Google Cloud Digital Leader Guide](https://cloud.google.com/learn/certification/guides/cloud-digital-leader) |
+| **GCP ACE** | [`gcp-ace.yaml`](./gcp-ace.yaml) | 50問 | Associate Cloud Engineer（2026年準拠） | **✅ 50問収録済（ドメイン詳細監査予定）** | [GCP ACE Guide](https://cloud.google.com/learn/certification/guides/cloud-engineer) |
+| **GCP PCA** | [`gcp-pca.yaml`](./gcp-pca.yaml) | 50問 | Professional Cloud Architect（2026年準拠） | **✅ 50問収録済（ドメイン詳細監査予定）** | [GCP PCA Guide](https://cloud.google.com/learn/certification/guides/cloud-architect) |
+| **基本情報（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | 50問 | IPA シラバス **Ver.9.2**（2026年度現行） | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) |
+| **ITパスポート（IP）** | [`it-passport.yaml`](./it-passport.yaml) | 50問 | IPA シラバス **Ver.6.4**（2026年度現行） | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) |
 
 ---
 

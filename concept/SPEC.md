@@ -55,6 +55,12 @@ description: ...               # 任意（最大500文字）
 category: Language             # 任意（最大40文字）
 author: portfolio-quiz         # 任意（最大60文字）
 version: "1.0"                 # 任意
+examProfile:                   # 任意（未指定時は 60分/60問/70%/standard）
+  examDurationMinutes: 60      # 実試験時間（分）
+  examQuestionCount: 60        # 実試験出題数
+  passingAccuracyPercent: 70   # 実試験合格正答率（%）
+  style: "memorization"        # "memorization" | "standard"
+  note: "..."                  # 任意（最大240文字）
 questions:                     # 1〜100問
   - id: q1
     prompt: "問題文"
@@ -77,5 +83,7 @@ XML 形式では `<quizSet>` をルート要素とし、同一フィールド構
 | `GET` | `/api/quiz-sets` | 保存済み問題セット一覧を返却（DB 0 件時は `items: []`, `isEmpty: true`） |
 | `GET` | `/api/quiz-sets/:id` | 指定 ID の問題セット詳細（問題一覧含む）を返却 |
 | `GET` | `/api/demo` | 同梱デモ問題セット（パース・検証済み）を返却 |
+| `GET` | `/api/samples` | 同梱の公式シラバス問題集および検証サンプルの一覧を返却 |
 | `POST` | `/api/quiz-sets/import` | `{ "qrPayload": "..." }` を受け取り、検証・取得・保存して結果を返却 |
+| `POST` | `/api/quiz-sets/import-sample` | `{ "sampleKey": "..." }` で同梱サンプル／公式セットを本棚へ登録 |
 | `DELETE` | `/api/quiz-sets/:id` | 指定 ID の問題セットを完全削除 |
