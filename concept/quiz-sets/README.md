@@ -13,7 +13,7 @@
 | :--- | :--- | :--- | :---: | :--- |
 | **AZ-900 (Azure Fundamentals)** | [`az-900.yaml`](./az-900.yaml) | `az-900-fundamentals` | 50問 | Microsoft Learn AZ-900 学習ガイド（2026年改定：クラウド概念 14 / Azure アーキテクチャ 19 / 管理とガバナンス 17） |
 | **AWS CLF-C02 (Cloud Practitioner)** | [`aws-clf.yaml`](./aws-clf.yaml) | `aws-clf-c02` | 50問 | AWS Certified Cloud Practitioner (CLF-C02) 試験ガイド（クラウド概念 12 / セキュリティ 15 / テクノロジー 17 / 請求と料金 6） |
-| **GCP エッセンシャル (Digital Leader)** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | `gcp-cloud-essentials` | 50問 | Google Cloud Digital Leader 6ドメイン & Core Infrastructure（DX 6 / データ 9 / AI 7 / インフラ・アプリ 12 / セキュリティ 9 / 運用 7） |
+| **GCP エッセンシャル (Digital Leader)** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | `gcp-cloud-essentials` | 50問 | Google Cloud Digital Leader 2026年8月改定 6ドメイン（DX 9 / データ 9 / AI 9 / インフラ・アプリ 9 / セキュリティ 9 / 運用 5） |
 | **基本情報技術者試験（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | `ipa-fe-kihon-joho` | 50問 | IPA 基本情報技術者試験シラバス Ver.9.2（テクノロジ系 32 / マネジメント系 9 / ストラテジ系 9） |
 | **ITパスポート試験（IP）** | [`it-passport.yaml`](./it-passport.yaml) | `ipa-it-passport` | 50問 | IPA ITパスポート試験シラバス Ver.6.4（ストラテジ系 18 / マネジメント系 10 / テクノロジ系 22・生成AI対応） |
 

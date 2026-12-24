@@ -2,19 +2,19 @@
 
 本ドキュメントは、`concept/quiz-sets/` に収録された各問題集が**最新の公式試験ガイド・シラバス**に適合しているかを定期監査・可視化するための検証用チェックリスト兼監査ログです。
 
-- **最終監査日**: `2026-12-23`
+- **最終監査日**: `2026-12-24`
 - **監査対象**: 実装済み 5 セット（計 250 問）
 - **自動スキーマ検証**: `aws/app/api/test/quiz-sets.test.mjs`（CI 毎回実行）
 
 ---
 
-## 1. 全体サマリー（2026-12-23 時点）
+## 1. 全体サマリー（2026-12-24 時点）
 
 | 資格・試験 | 問題集ファイル | 公式最新シラバス / 改定日 | 判定 | 公式参照先 | 次回監査目安 |
 | :--- | :--- | :--- | :---: | :--- | :---: |
 | **AZ-900** | [`az-900.yaml`](./az-900.yaml) | Microsoft Learn 学習ガイド（**2026-07-20** 改定） | **✅ 最新適合** | [Microsoft Learn AZ-900](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900) | 2027-Q2 |
 | **AWS CLF-C02** | [`aws-clf.yaml`](./aws-clf.yaml) | AWS CLF-C02 試験ガイド（現行最新・CLF-C03 未発表） | **✅ 最新適合** | [AWS CLF-C02 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) | 2027-Q2 |
-| **GCP エッセンシャル** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | Cloud Digital Leader 試験ガイド（**2026-08-12** 改定） | **⚠️ 一部追従推奨** | [Google Cloud Digital Leader Guide](https://cloud.google.com/learn/certification/guides/cloud-digital-leader) | **即時〜次回更新** |
+| **GCP エッセンシャル** | [`gcp-essentials.yaml`](./gcp-essentials.yaml) | Cloud Digital Leader 試験ガイド（**2026-08-12** 改定・v1.1 追従済） | **✅ 最新適合** | [Google Cloud Digital Leader Guide](https://cloud.google.com/learn/certification/guides/cloud-digital-leader) | 2027-Q2 |
 | **基本情報（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | IPA シラバス **Ver.9.2**（2026年度現行）／2026-12-22 体系変更 Ver.1.9.2 公表 | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) | **2027-03（新制度前）** |
 | **ITパスポート（IP）** | [`it-passport.yaml`](./it-passport.yaml) | IPA シラバス **Ver.6.4**（2026年度現行・生成AI対応） | **✅ 現行適合**（2027年4月新制度予定） | [IPA 試験要綱・シラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) | **2027-03（新制度前）** |
 
@@ -63,24 +63,24 @@
 
 ### 2.3. GCP エッセンシャル: Cloud Digital Leader（[`gcp-essentials.yaml`](./gcp-essentials.yaml)）
 
-- **判定**: **⚠️ 一部追従推奨（2026年8月12日改定でウェイト＆AI新用語が更新）**
+- **判定**: **✅ 最新適合（2026年8月12日改定版に完全準拠・v1.1）**
 - **実試験プロファイル**: `90分 / 基準60問（公式50〜60問） / 合否判定（目安70%）`
 
-| 公式ドメイン（2026-08-12 改定版） | 公式ウェイト | 現行収録（50問中） | 現行比率 | 差分メモ |
-| :--- | :---: | :---: | :---: | :--- |
-| 1. Digital Transformation with Google Cloud | ~18%（目安9問） | `q1`〜`q6`（6問） | 12% | -3問（増強推奨） |
-| 2. Exploring Data Transformation | ~18%（目安9問） | `q7`〜`q15`（9問） | 18% | ✅ 一致 |
-| 3. Innovating with Google Cloud AI | ~18%（目安9問） | `q16`〜`q22`（7問） | 14% | -2問（Agentic AI 増強推奨） |
-| 4. Modernize Infrastructure and Applications | ~18%（目安9問） | `q23`〜`q34`（12問） | 24% | +3問（整理余地あり） |
-| 5. Trust and Security with Google Cloud | ~18%（目安9問） | `q35`〜`q43`（9問） | 18% | ✅ 一致 |
-| 6. Scaling with Google Cloud Operations | ~10%（目安5問） | `q44`〜`q50`（7問） | 14% | +2問（旧配分基準） |
+| 公式ドメイン（2026-08-12 改定版） | 公式ウェイト | 収録問題（50問中） | 収録比率 | 整合 |
+| :--- | :---: | :---: | :---: | :---: |
+| 1. Digital Transformation with Google Cloud | ~18%（9問） | `q1`〜`q9`（9問） | 18% | ✅ 完全一致 |
+| 2. Exploring Data Transformation | ~18%（9問） | `q10`〜`q18`（9問） | 18% | ✅ 完全一致 |
+| 3. Innovating with Google Cloud AI | ~18%（9問） | `q19`〜`q27`（9問） | 18% | ✅ 完全一致 |
+| 4. Modernize Infrastructure and Applications | ~18%（9問） | `q28`〜`q36`（9問） | 18% | ✅ 完全一致 |
+| 5. Trust and Security with Google Cloud | ~18%（9問） | `q37`〜`q45`（9問） | 18% | ✅ 完全一致 |
+| 6. Scaling with Google Cloud Operations | ~10%（5問） | `q46`〜`q50`（5問） | 10% | ✅ 完全一致 |
 
-- **2026年8月改定の未反映ギャップ（要アップデート項目）**:
-  - [x] コアサービス（Cloud Storage Autoclass / BigQuery / Spanner / Firestore / Cloud Run / GKE / IAM / Cloud Armor / SRE）は網羅済み
-  - [ ] **Agentic AI** と **Gemini Enterprise Agent Platform**（Agent Development Kit / Agent Registry / Agent Gateway）の設問追加
-  - [ ] **AI Hypercomputer** / **Dynamic Workload Scheduler** の設問追加
-  - [ ] **LLM 固有の攻撃（Prompt Injection / Jailbreaking / Data Poisoning）** と防御（**Model Armor** / AI Protection in Security Command Center）の設問追加
-  - [ ] Section 4・6 の問題数を調整し、新配分（各 9問 × 5 + 5問 = 50問）へリバランス
+- **2026年8月改定チェック項目**:
+  - [x] コアサービス（Cloud Storage Autoclass / BigQuery / Spanner / **AlloyDB Omni** / Firestore / Cloud Run / GKE / IAM / Cloud Armor / SRE）を網羅
+  - [x] **Agentic AI** と **Gemini Enterprise Agent Platform**（Agent Development Kit / Agent Registry / Agent Gateway）を収録（`q26`）
+  - [x] **AI Hypercomputer** / **Dynamic Workload Scheduler** を収録（`q27`）
+  - [x] **LLM 固有の脅威（プロンプトインジェクション・ジェイルブレイク）** と防御（**Model Armor** / Security Command Center AI Protection / Gemini in Security Operations）を収録（`q42`, `q45`）
+  - [x] 新配分（各 9問 × 5 + 5問 = 50問）へリバランス完了
 
 ---
 
@@ -156,3 +156,4 @@ for (const f of ['az-900.yaml','aws-clf.yaml','gcp-essentials.yaml','fe-basic-in
 | 日付 | 実施内容 | 結果・メモ |
 | :--- | :--- | :--- |
 | `2026-12-23` | 初回フル監査（全 5 資格 250 問 vs 2026年12月時点公式シラバス） | AZ-900 / AWS CLF-C02 / FE / IP は現行最新適合。GCP Digital Leader は 2026-08-12 改定（新配分 + Agentic AI / Model Armor）への追従項目を記録。 |
+| `2026-12-24` | `gcp-essentials.yaml` v1.1 改定追従＆再監査 | 2026-08-12 改定配分（9/9/9/9/9/5問）へ完全一致させ、Agentic AI・Gemini Enterprise Agent Platform・AI Hypercomputer・AlloyDB Omni・Model Armor を収録。**全 5 資格 250 問が最新適合達成。** |
