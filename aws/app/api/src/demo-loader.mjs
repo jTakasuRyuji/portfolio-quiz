@@ -145,6 +145,24 @@ export const BUNDLED_SAMPLES = [
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fit-passport.yaml',
   },
   {
+    key: 'fp-3kyu',
+    dir: 'quiz-sets',
+    filename: 'fp-3kyu.yaml',
+    format: 'yaml',
+    label: 'FP3級: ファイナンシャル・プランニング技能検定 学科（50問 / 90分60問・60%）',
+    sampleQrPayload:
+      'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Ffp-3kyu.yaml',
+  },
+  {
+    key: 'fp-2kyu',
+    dir: 'quiz-sets',
+    filename: 'fp-2kyu.yaml',
+    format: 'yaml',
+    label: 'FP2級: ファイナンシャル・プランニング技能検定 学科（50問 / 120分60問・60%）',
+    sampleQrPayload:
+      'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Ffp-2kyu.yaml',
+  },
+  {
     key: 'cloud-basics-xml',
     dir: 'demo-data',
     filename: 'cloud-basics.xml',

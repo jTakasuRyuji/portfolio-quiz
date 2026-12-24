@@ -211,6 +211,8 @@ async function loadSamplesCatalog() {
       { key: 'gcp-pca', label: 'GCP PCA: Professional Cloud Architect（50問 / 120分50問・70%）' },
       { key: 'fe-basic-info', label: '基本情報技術者試験（FE）（50問 / 90分60問・60%）' },
       { key: 'it-passport', label: 'ITパスポート試験（IP）（50問 / 120分100問・60%）' },
+      { key: 'fp-3kyu', label: 'FP3級: ファイナンシャル・プランニング技能検定 学科（50問 / 90分60問・60%）' },
+      { key: 'fp-2kyu', label: 'FP2級: ファイナンシャル・プランニング技能検定 学科（50問 / 120分60問・60%）' },
       { key: 'cloud-basics-xml', label: '3大クラウド基礎比較（XMLサンプル・3問）' },
     ];
   }

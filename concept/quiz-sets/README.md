@@ -1,6 +1,6 @@
-# 公式シラバス準拠クイズ問題集カタログ（全11セット・550問）
+# 公式シラバス準拠クイズ問題集カタログ（全13セット・650問）
 
-`concept/schema/quiz-set.schema.json` および `aws/app/api/src/parser.mjs`（Zod 厳格スキーマ検証）に完全準拠した、主要クラウド資格（AWS / Azure / Google Cloud）・IPA 国家試験向けの問題集コレクションです。
+`concept/schema/quiz-set.schema.json` および `aws/app/api/src/parser.mjs`（Zod 厳格スキーマ検証）に完全準拠した、主要クラウド資格（AWS / Azure / Google Cloud）・IPA 国家試験・FP技能検定向けの問題集コレクションです。
 
 > - 今後追加予定の同レベル IT・AI・人気プロダクト＆お遊び資格の一覧は **[Feature List（追加予定テストセット一覧）](./FEATURE_LIST.md)** を参照してください。
 > - 各問題集が最新の公式シラバスに適合しているかの監査状況は **[最新シラバス適用検証レポート（SYLLABUS_VERIFICATION.md）](./SYLLABUS_VERIFICATION.md)** で管理しています。
@@ -22,6 +22,8 @@
 | **GCP PCA (Professional Cloud Architect)** | [`gcp-pca.yaml`](./gcp-pca.yaml) | `gcp-pca` | 50問 | Google Cloud Professional Cloud Architect 試験ガイド（2026年準拠：マルチリージョン設計・Spanner・セキュリティ・移行・SRE） |
 | **基本情報技術者試験（FE）** | [`fe-basic-info.yaml`](./fe-basic-info.yaml) | `ipa-fe-kihon-joho` | 50問 | IPA 基本情報技術者試験シラバス Ver.9.2（テクノロジ系 32 / マネジメント系 9 / ストラテジ系 9） |
 | **ITパスポート試験（IP）** | [`it-passport.yaml`](./it-passport.yaml) | `ipa-it-passport` | 50問 | IPA ITパスポート試験シラバス Ver.6.4（ストラテジ系 18 / マネジメント系 10 / テクノロジ系 22・生成AI対応） |
+| **FP3級（ファイナンシャル・プランニング技能検定 学科）** | [`fp-3kyu.yaml`](./fp-3kyu.yaml) | `fp-grade3` | 50問 | 日本FP協会 3級試験範囲・2026年4月1日法令基準日対応（6分野均等・新NISA・2026年改正） |
+| **FP2級（ファイナンシャル・プランニング技能検定 学科）** | [`fp-2kyu.yaml`](./fp-2kyu.yaml) | `fp-grade2` | 50問 | 日本FP協会 2級試験範囲・2026年4月1日法令基準日対応（6分野均等・計算・法人税務・2026年改正） |
 
 ---
 
@@ -62,6 +64,12 @@
 - **ITパスポート（IP）**:
   - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/it-passport.yaml`
   - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fit-passport.yaml`
+- **FP3級（学科）**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/fp-3kyu.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Ffp-3kyu.yaml`
+- **FP2級（学科）**:
+  - `https://raw.githubusercontent.com/jTakasuRyuji/portfolio-quiz/main/concept/quiz-sets/fp-2kyu.yaml`
+  - `myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Ffp-2kyu.yaml`
 
 ---
 

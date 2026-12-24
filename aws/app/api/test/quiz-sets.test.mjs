@@ -21,9 +21,11 @@ const EXPECTED_SETS = [
   { filename: 'gcp-pca.yaml', id: 'gcp-pca', count: 50, minPerIndex: 10 },
   { filename: 'fe-basic-info.yaml', id: 'ipa-fe-kihon-joho', count: 50, minPerIndex: 10 },
   { filename: 'it-passport.yaml', id: 'ipa-it-passport', count: 50, minPerIndex: 10 },
+  { filename: 'fp-3kyu.yaml', id: 'fp-grade3', count: 50, minPerIndex: 10 },
+  { filename: 'fp-2kyu.yaml', id: 'fp-grade2', count: 50, minPerIndex: 10 },
 ];
 
-test('all 11 official-syllabus quiz sets pass strict Zod schema, count, balance, and size checks', async () => {
+test('all 13 official-syllabus quiz sets pass strict Zod schema, count, balance, and size checks', async () => {
   const seenSetIds = new Set();
 
   for (const spec of EXPECTED_SETS) {
