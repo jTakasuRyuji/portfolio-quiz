@@ -1,6 +1,6 @@
 id: az-305-architect
-title: "AZ-305: Azure Solutions Architect Expert（14問）"
-description: "Microsoft Certified: Azure Solutions Architect Expert（AZ-305）2026年試験ガイド準拠の設計実践問題集（全14問）です。ガバナンス・データストレージ・事業継続性・インフラ設計の4分野をカバーします。"
+title: "AZ-305: Azure Solutions Architect Expert（50問）"
+description: "Microsoft Certified: Azure Solutions Architect Expert（AZ-305）2026年試験ガイド準拠の設計実践問題集（全50問）です。ガバナンス・データストレージ・事業継続性・インフラ設計の4分野をカバーします。"
 category: "Azure / AZ-305"
 author: "portfolio-quiz"
 version: "1.0"
@@ -150,3 +150,363 @@ questions:
       - "Hyperscale 固定 80 vCore"
     answerIndex: 1
     explanation: "Azure SQL Database サーバーレス層は非アクティブ期間に自動で一時停止（ストレージ料金のみ課金）し、アクセス発生時に自動再開・自動スケーリングします。"
+
+  - id: q15
+    prompt: "グローバル企業が Cloud Adoption Framework の Azure ランディングゾーンを採用し、オンプレミスとハイブリッド接続する基幹系（Corp）とインターネット公開専用（Online）のワークロードを分離して異なる Azure Policy ベースラインを適用したいと考えています。最も適切な管理グループ階層設計はどれですか？"
+    choices:
+      - "すべての本番・開発ワークロードをルート管理グループ直下にフラット配置し、各リソースへ個別に RBAC とポリシーを割り当てる"
+      - "単一のサブスクリプション内に Corp 用と Online 用のリソースグループを作成し、リソースロックのみでポリシーを分離する"
+      - "ルート管理グループ配下に Platform と Landing Zones を分け、Landing Zones 配下に Corp と Online の管理グループを作成してサブスクリプションを配置する"
+      - "Corp と Online で別々の Microsoft Entra テナントを作成し、サブスクリプションを物理的に分離する"
+    answerIndex: 2
+    explanation: "Azure ランディングゾーンの参照アーキテクチャでは、Platform（Identity/Management/Connectivity）と Landing Zones（Corp/Online）に管理グループを階層化し、サブスクリプション単位でポリシーとガバナンスを継承させる設計が推奨されます。"
+
+  - id: q16
+    prompt: "複数のサブスクリプションにわたって新規作成されるすべての Azure SQL Database に対し、診断設定を中央の Log Analytics ワークスペースへ自動構成し、既存の未準拠リソースも修復タスクで一括適用したい場合、Azure Policy のどの効果（Effect）を使用すべきですか？"
+    choices:
+      - "Audit（監査）"
+      - "Deny（拒否）"
+      - "Disabled（無効）"
+      - "DeployIfNotExists（存在しない場合にデプロイ）"
+    answerIndex: 3
+    explanation: "DeployIfNotExists は関連リソース（診断設定など）が存在しない場合にマネージド ID を用いて自動デプロイを行い、修復タスク（Remediation Task）で既存リソースにも適用できます。Audit は記録のみ、Deny は作成自体をブロックします。"
+
+  - id: q17
+    prompt: "ゼロトラスト原則に基づき、Azure 管理ポータルへのサインインにおいて、Microsoft Entra ID Protection が「高リスクのサインイン」と判定した場合はアクセスをブロックし、通常時でも Intune 準拠デバイスかつフィッシング耐性のある MFA（FIDO2 または Windows Hello for Business）を強制したい場合、最適な設計はどれですか？"
+    choices:
+      - "Microsoft Entra 条件付きアクセス（Conditional Access）でリスクベースおよび認証強度ポリシーを構成する"
+      - "Azure Firewall のネットワークルールで管理者の自宅 IP アドレスのみを許可する"
+      - "各サブスクリプションの NSG で TCP 443 の送信元を制限する"
+      - "Microsoft Entra のセキュリティの既定値（Security Defaults）のみを有効化する"
+    answerIndex: 0
+    explanation: "Microsoft Entra 条件付きアクセスと ID Protection を組み合わせることで、サインインリスクに応じたブロック、準拠デバイス要件、認証強度（フィッシング耐性 MFA）をきめ細かく強制できます。セキュリティの既定値ではリスクベース制御や細かな条件指定ができません。"
+
+  - id: q18
+    prompt: "外部パートナー企業の B2B ゲストユーザーや特権セキュリティグループのメンバーシップについて、四半期ごとに部門責任者へ確認を依頼し、応答がない場合は自動的にアクセス権を剥奪するガバナンス要件があります。どの Microsoft Entra 機能を採用すべきですか？"
+    choices:
+      - "Microsoft Entra Connect Sync"
+      - "Microsoft Entra アクセスレビュー（Access Reviews）"
+      - "Azure Blueprints"
+      - "Azure Advisor"
+    answerIndex: 1
+    explanation: "Microsoft Entra アクセスレビューを使用すると、ゲストユーザーやグループ・アプリ割り当ての定期的な棚卸しを自動化し、レビュアー未応答時の自動アクセス削除（自動適用）まで一貫して運用できます。"
+
+  - id: q19
+    prompt: "GitHub Actions の CI/CD パイプラインおよび AKS 上の Pod から Azure リソースへデプロイ・アクセスする際、有効期限管理や漏洩リスクを伴うクライアントシークレットや証明書を一切発行せず、OIDC トークン交換のみで認証させる推奨設計はどれですか？"
+    choices:
+      - "長期有効なサービスプリンシパルのクライアントシークレットを GitHub Secrets に保存する"
+      - "グローバル管理者のユーザー名とパスワードをパイプライン変数に暗号化保存する"
+      - "ワークロード ID フェデレーション（フェデレーション ID 資格情報）を構成する"
+      - "ストレージアカウントの共有アクセス署名（SAS）トークンを 10 年有効で発行する"
+    answerIndex: 2
+    explanation: "Microsoft Entra のワークロード ID フェデレーション（Federated Identity Credentials）を使用すると、GitHub Actions や AKS（Workload Identity）が発行する OIDC トークンを信頼し、シークレットレスで安全に Azure リソースへアクセスできます。"
+
+  - id: q20
+    prompt: "一般消費者向けの会員制 EC ポータルを構築しており、顧客によるセルフサービスサインアップ、Google や Facebook などのソーシャル ID 連携、自社ブランドに合わせたログイン画面のカスタマイズを実現したい場合、最適な ID サービスはどれですか？"
+    choices:
+      - "Microsoft Entra Domain Services"
+      - "Azure Key Vault"
+      - "オンプレミス Active Directory Domain Services のみ"
+      - "Microsoft Entra External ID（外部テナント）"
+    answerIndex: 3
+    explanation: "Microsoft Entra External ID は次世代の顧客向け ID・アクセス管理（CIAM）プラットフォームであり、セルフサービス登録、ソーシャル IdP 連携、カスタムブランディングを統合的に提供します。"
+
+  - id: q21
+    prompt: "金融機関の規制要件により、顧客管理キー（CMK）の生成・保管を FIPS 140-3 Level 3 準拠のシングルテナント専用ハードウェアセキュリティモジュール内で行い、さらにキー単位で最小権限の RBAC 制御を適用したい場合、最適な設計はどれですか？"
+    choices:
+      - "Azure Key Vault マネージド HSM＋Azure RBAC 権限モデル"
+      - "Azure Storage のプラットフォーム管理キー（PMK）"
+      - "Azure Key Vault Standard 層＋アクセスポリシーモデル"
+      - "Azure App Configuration の標準ストア"
+    answerIndex: 0
+    explanation: "Azure Key Vault マネージド HSM は FIPS 140-3 Level 3 検証済みのシングルテナント専用 HSM プールを提供し、キー単位の細かな権限制御にはアクセスポリシーではなく Azure RBAC を使用します。"
+
+  - id: q22
+    prompt: "Azure だけでなく AWS と GCP にもワークロードを展開している企業が、マルチクラウド全体の設定不備、攻撃パス分析、PCI-DSS などの規制コンプライアンス評価、およびサーバーやコンテナの脅威検出を一元管理したい場合、どのサービスを採用すべきですか？"
+    choices:
+      - "Azure Network Watcher"
+      - "Microsoft Defender for Cloud（Defender CSPM およびワークロード保護プラン）"
+      - "Azure Traffic Manager"
+      - "Azure Cost Management"
+    answerIndex: 1
+    explanation: "Microsoft Defender for Cloud は Azure・AWS・GCP にまたがる CSPM（クラウドセキュリティ態勢管理、攻撃パス分析、コンプライアンス評価）と CWPP（サーバー、コンテナ、DB 等の脅威保護）を一元提供します。"
+
+  - id: q23
+    prompt: "Microsoft Entra ID、Microsoft Defender XDR、およびオンプレミスの次世代ファイアウォールからセキュリティログを収集し、横断的な脅威ハンティングを行うとともに、不正アクセス検知時に自動で該当アカウントを無効化する SOAR プレイブックを実行したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure DDoS Protection Standard"
+      - "Azure Monitor メトリクスのみ"
+      - "Microsoft Sentinel"
+      - "Azure Bastion"
+    answerIndex: 2
+    explanation: "Microsoft Sentinel はクラウドネイティブな SIEM および SOAR ソリューションであり、マルチソースのログ相関分析、脅威ハンティング、Logic Apps を用いた自動インシデント対応（プレイブック）を提供します。"
+
+  - id: q24
+    prompt: "欧州（EU）と日本に拠点を持つ企業が、GDPR のデータ所在地要件を満たすためリージョン別にログを保管しつつ、不要なデバッグログを取り込み前にフィルタリングして Log Analytics のコストを削減し、中央 SOC からは横断クエリで分析したい場合、最適な監視設計はどれですか？"
+    choices:
+      - "全リージョンのログを単一の米国リージョン Log Analytics ワークスペースへ生データのまま転送する"
+      - "Diagnostic Settings をすべて無効化し、Activity Log のみ参照する"
+      - "すべてのログを各 VM のローカルディスクにのみ保存し、SSH で手動確認する"
+      - "リージョンごとに Log Analytics ワークスペースを配置し、データ収集ルール（DCR）の変換でフィルタリングした上でクロスワークスペースクエリを行う"
+    answerIndex: 3
+    explanation: "データ主権・所在地要件がある場合はリージョン別の Log Analytics ワークスペースを設計します。データ収集ルール（DCR）のインジェスト時変換で不要ログを除外してコストを最適化し、クロスワークスペースクエリで中央監視を実現できます。"
+
+  - id: q25
+    prompt: "App Service、Azure Functions、Azure SQL Database で構成された分散マイクロサービスにおいて、リクエスト単位のエンドツーエンド分散トレース、外部依存関係の遅延ボトルネック可視化、および経営層・運用チーム向けの対話型カスタムダッシュボードを構築したい場合、最適な組み合わせはどれですか？"
+    choices:
+      - "Application Insights（OpenTelemetry 対応）と Azure Workbooks"
+      - "Azure Activity Log と Azure Resource Graph"
+      - "Azure Service Health と Azure Advisor"
+      - "Azure Bastion と NSG フローログ"
+    answerIndex: 0
+    explanation: "Application Insights は APM として分散トレース・アプリケーションマップ・依存関係エラー分析を提供し、Azure Workbooks はログ・メトリクスを統合した柔軟な対話型レポートの作成に最適です。"
+
+  - id: q26
+    prompt: "現在 15 TB あり将来的に 60 TB まで成長見込みのミッションクリティカルな OLTP データベースを Azure SQL Database で運用したいと考えています。データベース容量に依存しない高速なバックアップ・リストアと、読み取り専用レプリカの迅速なスケールアウトが求められます。最適なサービス層はどれですか？"
+    choices:
+      - "General Purpose（汎用目的）層"
+      - "Hyperscale（ハイパースケール）層"
+      - "Business Critical 層（最大 4 TB 構成）"
+      - "Basic DTU 層"
+    answerIndex: 1
+    explanation: "Azure SQL Database Hyperscale はコンピューティングとストレージを分離したアーキテクチャにより最大 100 TB まで自動拡張でき、ストレージスナップショットによる高速バックアップと複数の高速読み取りレプリカ追加に対応します。"
+
+  - id: q27
+    prompt: "B2B 向けマルチテナント SaaS アプリケーションで 150 社分の顧客データベースを個別に管理しています。各データベースの利用ピーク時間帯は予測不能かつ互いに重複しにくく、平均 CPU 使用率は低い状態です。Azure SQL Database のコストを最も効率的に最適化できる構成はどれですか？"
+    choices:
+      - "すべての顧客データを単一の Azure Table Storage に移行する"
+      - "150 個のデータベースすべてを個別に Business Critical 32 vCore で常時プロビジョニングする"
+      - "Azure SQL Database エラスティックプール（Elastic Pools）に複数 DB を収容してリソースを共有する"
+      - "150 台の個別 Azure VM に SQL Server をインストールする"
+    answerIndex: 2
+    explanation: "Azure SQL Database エラスティックプールは、利用パターンが間欠的かつピークが分散する多数のデータベース間で vCore や eDTU リソースを共有でき、個別プロビジョニングに比べて大幅なコスト削減が可能です。"
+
+  - id: q28
+    prompt: "オンプレミスで稼働中の基幹 ERP システムを Azure へ移行するにあたり、Windows OS レベルでのカスタマイズ、サードパーティ製 COM コンポーネントの導入、および特定の SQL Server 2019 累積更新プログラム（CU）の厳格な適用タイミング制御が必要です。最適な移行先はどれですか？"
+    choices:
+      - "Azure SQL Database（シングルデータベース）"
+      - "Azure Cosmos DB for NoSQL"
+      - "Azure SQL Managed Instance"
+      - "SQL Server on Azure Virtual Machines（IaaS）"
+    answerIndex: 3
+    explanation: "OS レベルのアクセス権、サードパーティ製拡張機能、および SQL Server バージョンやパッチ適用の完全な制御が必要な場合は、IaaS である SQL Server on Azure Virtual Machines を選択します。"
+
+  - id: q29
+    prompt: "不正送金検知システムにおいて、口座・ユーザー・端末・加盟店間の複雑な多段階リレーションシップをリアルタイムに探索・トラバーサルし、グローバルに低遅延でスケールさせたい場合、Azure Cosmos DB のどの API を選択すべきですか？"
+    choices:
+      - "API for Apache Gremlin"
+      - "API for Cassandra"
+      - "API for Table"
+      - "API for MongoDB"
+    answerIndex: 0
+    explanation: "Azure Cosmos DB for Apache Gremlin はグラフデータベース API であり、エンティティ（頂点）と関係性（エッジ）の多段階トラバーサルを高速に実行できるため、不正検知やレコメンデーションに最適です。"
+
+  - id: q30
+    prompt: "数百万台の IoT センサーから毎秒テレメトリを受信する Azure Cosmos DB for NoSQL コンテナーにおいて、特定パーティションへの書き込み集中（ホットパーティション）を防ぎつつ、季節やイベントによる急激なトラフィック変動に自動追従させたい場合、最適な設計はどれですか？"
+    choices:
+      - "パーティションキーに「国コード（値 3 種類）」を指定し、手動固定 RU/s を設定する"
+      - "高カーディナリティな階層パーティションキー（例：TenantId と DeviceId の組み合わせ）を採用し、自動スケール（Autoscale）スループットを構成する"
+      - "すべてのデータを単一の論理パーティションに格納し、TTL のみを設定する"
+      - "パーティションキーに「現在の日付（YYYY-MM-DD）」を指定し、サーバーレスモードにする"
+    answerIndex: 1
+    explanation: "書き込み負荷を均等に分散するには高カーディナリティなパーティションキー（または階層パーティションキー）が不可欠です。また、予測困難なスパイクを伴う大規模ワークロードには Autoscale RU/s が最適です。"
+
+  - id: q31
+    prompt: "複数リージョンに分散配置されたリアルタイム在庫・株価配信システムで Azure Cosmos DB を利用しています。読み取りレプリカでは書き込み順序のグローバルな整合性を保ちつつ、遅延を最大 5 秒以内または 100 操作以内に厳密に制限したい場合、どの整合性レベルを選択すべきですか？"
+    choices:
+      - "Session（セッション）"
+      - "Eventual（結果整合性）"
+      - "Bounded Staleness（有界整合性制約）"
+      - "Consistent Prefix（一貫性のあるプレフィックス）"
+    answerIndex: 2
+    explanation: "Bounded Staleness は、読み取りが書き込みから指定したバージョン数（K）または時間間隔（T）を超えて遅れないことと、グローバルな書き込み順序の維持を保証します。Strong より低遅延でリージョン間の鮮度上限を明示制御できます。"
+
+  - id: q32
+    prompt: "全社的なデータ分析基盤を刷新するにあたり、データ取り込み・Spark によるデータエンジニアリング・データウェアハウス・リアルタイムインテリジェンス・Power BI レポートを、単一の SaaS 環境と共通ストレージ（OneLake / Delta Parquet）上で統合管理し、サービス間の接続・権限管理の運用負荷を最小化したい場合、最適なプラットフォームはどれですか？"
+    choices:
+      - "複数の Azure VM 上に自前で Hadoop と Spark を構築する"
+      - "Azure Cache for Redis のみ"
+      - "Azure Queue Storage と Azure Files の組み合わせ"
+      - "Microsoft Fabric"
+    answerIndex: 3
+    explanation: "Microsoft Fabric は OneLake を基盤とした統合型 SaaS 分析プラットフォームであり、データ統合・Lakehouse・Data Warehouse・Real-Time Intelligence・Power BI を単一環境でシームレスに連携できます。"
+
+  - id: q33
+    prompt: "グローバル展開する Web アプリケーションで、頻繁に参照される商品カタログ情報と分散セッション状態をインメモリに保持し、Azure SQL Database への読み取り負荷を大幅に削減するとともに、複数リージョン間でのアクティブ Geo レプリケーションを実現したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Cache for Redis（Enterprise 層）"
+      - "Azure Data Factory"
+      - "Azure Blob Storage のアーカイブ層"
+      - "Azure File Sync"
+    answerIndex: 0
+    explanation: "Azure Cache for Redis はサブミリ秒のインメモリキャッシュおよびセッションストアとして機能し、Enterprise 層（Azure Managed Redis 含む）では CRDT ベースのアクティブ Geo レプリケーションにより複数リージョン間でキャッシュを同期できます。"
+
+  - id: q34
+    prompt: "証券取引の監査ログを Azure Blob Storage に 7 年間保存する要件があります。SEC Rule 17a-4 準拠のため保持期間中は管理者であっても削除・上書きを一切禁止し、かつ生成後 30 日でクール層、180 日でアーカイブ層へ自動移行してストレージコストを最小化したい場合、最適な構成はどれですか？"
+    choices:
+      - "リソースグループの読み取り専用ロックのみを設定し、手動で階層を変更する"
+      - "時間ベースの不変ストレージポリシー（ロック済み WORM）と Blob ライフサイクル管理ポリシーを組み合わせる"
+      - "アクセスキーを定期的にローテーションし、Blob のバージョニングを無効化する"
+      - "論理的な削除（Soft Delete）のみを有効にし、すべてホット層で 7 年間保管する"
+    answerIndex: 1
+    explanation: "ロック済みの時間ベース不変ストレージ（Immutable Blob Storage）は WORM 状態を強制し規制要件を満たします。さらにライフサイクル管理ポリシーを併用することで、経過日数に応じた自動ティアリングによりコストを最適化できます。"
+
+  - id: q35
+    prompt: "24 時間 365 日稼働するグローバル決済 API において、単一リージョン全体の障害が発生してもデータ損失ゼロ（RPO = 0）かつ 1 分未満の復旧（RTO 1 分未満）を達成する必要があります。最も適切な高可用性アーキテクチャはどれですか？"
+    choices:
+      - "セカンダリリージョンに最小構成の DB のみ待機させ、障害時にアプリサーバーを IaC で新規構築する（パイロットライト方式）"
+      - "単一リージョンに VM を配置し、日次スナップショットから手動リストアする（バックアップ＆リストア方式）"
+      - "複数リージョンでのアクティブ/アクティブ構成とし、Azure Front Door と Azure Cosmos DB のマルチリージョン書き込みを組み合わせる"
+      - "ローカル冗長ストレージ（LRS）と単一ゾーンの App Service で運用する"
+    answerIndex: 2
+    explanation: "RPO = 0 かつ RTO 1 分未満という極めて厳しい継続性要件を満たすには、複数リージョンで常時トラフィックを処理するアクティブ/アクティブ構成（Front Door ＋ マルチリージョン書き込み対応 DB）が必要です。"
+
+  - id: q36
+    prompt: "オンプレミスの VMware 環境および Azure 上のマルチティア IaaS 仮想マシン群をセカンダリリージョンへ継続的にレプリケーションし、起動順序を制御した復旧計画（Recovery Plan）と本番環境に影響を与えない非破壊的な DR テスト訓練を実施したい場合、どのサービスを採用すべきですか？"
+    choices:
+      - "Azure Backup のみ"
+      - "Azure Migrate 評価ツールのみ"
+      - "Azure Data Box"
+      - "Azure Site Recovery（ASR）"
+    answerIndex: 3
+    explanation: "Azure Site Recovery（ASR）はオンプレミス VM や Azure VM の継続的なレプリケーション、多層アプリの起動順序を定義する復旧計画、および分離ネットワークでの非破壊テストフェイルオーバーを提供します。"
+
+  - id: q37
+    prompt: "参照系中心のミッションクリティカルな Web アプリケーションで Azure Blob Storage を使用しています。単一データセンター（可用性ゾーン）障害とリージョン全体障害の双方に耐え、さらにプライマリリージョン障害発生時でも Microsoft 側のフェイルオーバー完了を待たずにセカンダリリージョンから即座に読み取りを継続したい場合、最適な冗長オプションはどれですか？"
+    choices:
+      - "RA-GZRS（読み取りアクセス Geo ゾーン冗長ストレージ）"
+      - "ZRS（ゾーン冗長ストレージ）"
+      - "LRS（ローカル冗長ストレージ）"
+      - "GRS（Geo 冗長ストレージ）"
+    answerIndex: 0
+    explanation: "RA-GZRS はプライマリリージョン内の 3 つの可用性ゾーンへ同期レプリケーションし、さらにペアのセカンダリリージョンへ非同期レプリケーションした上で、セカンダリエンドポイントからの常時読み取りアクセスを提供します。"
+
+  - id: q38
+    prompt: "単一の Azure SQL Database に対して、グローバル各地のユーザー向けに 4 つの異なるリージョンへ読み取り専用セカンダリレプリカを配置して読み取りスケールアウトを実現しつつ、災害時にはアプリケーション側で制御されたフェイルオーバーを行いたい場合、最適な機能はどれですか？"
+    choices:
+      - "自動フェイルオーバーグループ（Failover Groups）"
+      - "アクティブ Geo レプリケーション（Active Geo-Replication）"
+      - "ポイントインタイムリストア（PITR）"
+      - "長期保持バックアップ（LTR）"
+    answerIndex: 1
+    explanation: "Failover Groups は単一のセカンダリリージョンのみサポートしますが、アクティブ Geo レプリケーションは単一 DB に対して最大 4 つの読み取り可能なセカンダリレプリカを複数リージョンに配置できます。"
+
+  - id: q39
+    prompt: "HTTP だけでなく独自 TCP/UDP プロトコルも使用するグローバル分散サービスを複数リージョンに展開しています。各ユーザーをネットワーク遅延が最も低いリージョンへ DNS レベルで誘導し、リージョン障害時には自動的に健全なリージョンへ切り替える場合、最適なサービスとルーティング方式はどれですか？"
+    choices:
+      - "Azure Load Balancer（Internal）"
+      - "Azure Application Gateway（単一リージョン）"
+      - "Azure Traffic Manager（パフォーマンスルーティング方式）"
+      - "Azure Bastion"
+    answerIndex: 2
+    explanation: "Azure Traffic Manager は DNS ベースのため HTTP 以外のプロトコルにも対応し、パフォーマンスルーティング方式によりユーザーから最も低遅延なエンドポイントへ自動誘導およびヘルスチェックに基づくフェイルオーバーを行います。"
+
+  - id: q40
+    prompt: "可用性 SLA 99.9% の独立した 2 つのリージョンに同一のステートレス Web アプリケーション層をアクティブ/アクティブで並列配置した場合、この並列構成部分（ロードバランサー除く）の理論上の複合 SLA はいくらになりますか？"
+    choices:
+      - "99.8001%"
+      - "99.95%"
+      - "99.9%"
+      - "99.9999%"
+    answerIndex: 3
+    explanation: "並列（冗長）構成の複合 SLA は「1 −（各系統の障害確率の積）」で算出します。1系統の障害確率は 1 − 0.999 = 0.001 であるため、1 − (0.001 × 0.001) = 0.999999 = 99.9999% となります。"
+
+  - id: q41
+    prompt: "Azure Backup を用いて本番 VM やデータベースのバックアップを運用しており、プライマリリージョン全体が完全に停止して利用不能になった場合でも、ペアとなるセカンダリリージョンへ任意のタイミングでバックアップデータを復元できるようにしたい場合、どの設定を有効化すべきですか？"
+    choices:
+      - "GRS ストレージ冗長とリージョン間復元（Cross-Region Restore: CRR）"
+      - "ゾーン冗長ストレージ（ZRS）のみ"
+      - "LRS ストレージ冗長とインスタントリストアのみ"
+      - "ローカルディスクへの手動エクスポート"
+    answerIndex: 0
+    explanation: "Recovery Services コンテナーまたは Backup コンテナーで GRS を選択し、リージョン間復元（CRR）を有効化することで、プライマリリージョン障害時や任意の監査テスト時にセカンダリリージョンへデータを復元できます。"
+
+  - id: q42
+    prompt: "大規模なコンテナプラットフォームを構築するにあたり、Kubernetes API の完全な制御、カスタム DaemonSet によるセキュリティエージェント配備、Istio サービスメッシュ、GPU ノードプール、および Cilium/Calico による厳密なネットワークポリシーが求められます。最適なコンピューティングサービスはどれですか？"
+    choices:
+      - "Azure Container Instances（ACI）"
+      - "Azure Kubernetes Service（AKS）"
+      - "Azure App Service（Web App for Containers）"
+      - "Azure Container Apps"
+    answerIndex: 1
+    explanation: "AKS はフル機能のマネージド Kubernetes であり、カスタム DaemonSet、GPU ノードプール、高度なネットワークポリシーやサービスメッシュなど Kubernetes エコシステム全体を細かく制御したい要件に最適です。"
+
+  - id: q43
+    prompt: "サーバーレス環境で複数ステップの長時間ステートフル処理（ファンアウト/ファンインによる並列集計と人間承認待機）を実行しつつ、プライベート VNet 内のデータベースへ安全に接続し、コールドスタートによる遅延を完全に排除したい場合、最適な設計はどれですか？"
+    choices:
+      - "Azure Static Web Apps"
+      - "Azure Functions 従量課金（Consumption）プラン単体"
+      - "Azure Functions Premium プランと Durable Functions の組み合わせ"
+      - "Azure Logic Apps 従量課金プラン（パブリック接続のみ）"
+    answerIndex: 2
+    explanation: "Durable Functions はコードベースでファンアウト/ファンインや承認待機などのステートフルオーケストレーションを実現し、Premium プランにより事前ウォーム済みインスタンス（コールドスタート回避）と VNet 統合・長時間実行に対応します。"
+
+  - id: q44
+    prompt: "金融リスクシミュレーションおよび 3D 映像レンダリングのため、毎晩数千並列のバッチ計算ジョブを実行する必要があります。ジョブスケジューラやクラスター管理の手間を省きつつ、Azure Spot VM を活用して計算コストを大幅に抑えたい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure App Service"
+      - "Azure Spring Apps"
+      - "Azure Container Instances（単一コンテナ）"
+      - "Azure Batch"
+    answerIndex: 3
+    explanation: "Azure Batch は大規模な並列処理および HPC ワークロード向けのマネージドジョブスケジューリングサービスであり、Spot VM プールを組み合わせて自動的にノードをスケールさせながら低コストで実行できます。"
+
+  - id: q45
+    prompt: "社内業務 Web アプリケーションを Azure App Service でホストする際、シングルテナント専用ハードウェア（ASE v3）のコストは避けつつ、オンプレミス DB への送信トラフィックを VNet 経由にし、社内ネットワークからの受信トラフィックもプライベート IP のみに限定したい場合、最適な構成はどれですか？"
+    choices:
+      - "App Service Premium v3 層でリージョン VNet 統合（送信）とプライベートエンドポイント（受信）を構成する"
+      - "App Service Shared 層と Azure Traffic Manager を組み合わせる"
+      - "App Service Free 層にパブリック IP 制限のみ設定する"
+      - "App Service Environment v3（Isolated v2）を 2 リージョンに構築する"
+    answerIndex: 0
+    explanation: "マルチテナントの App Service（Premium v3 等）でも、リージョン VNet 統合で送信を VNet 経由にし、プライベートエンドポイントで受信をプライベート化することで、ASE v3 より低コストに完全プライベート通信を実現できます。"
+
+  - id: q46
+    prompt: "Azure Blob Storage に新しい請求書 PDF がアップロードされた瞬間に、イベント属性（コンテナ名や拡張子）でフィルタリングし、プッシュ型で即座に Azure Functions をトリガーするサーバーレス連携を設計したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Event Hubs"
+      - "Azure Event Grid"
+      - "Azure Data Factory の日次スケジュールトリガー"
+      - "Azure Queue Storage（ポーリング方式）"
+    answerIndex: 1
+    explanation: "Azure Event Grid はリアクティブなイベントルーティングサービスであり、Blob Storage などの Azure リソースイベントをサブスクリプションフィルタ付きで低遅延にプッシュ配信できます。"
+
+  - id: q47
+    prompt: "コネクテッドカーから毎秒数百万件のテレメトリストリームを取り込み、既存の Apache Kafka クライアントを変更せずに接続可能とし、さらに取り込んだ生データをコード不要で自動的に ADLS Gen2 へ Parquet/Avro 形式でアーカイブしたい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Event Grid"
+      - "Azure Service Bus キュー"
+      - "Azure Event Hubs（Kafka エンドポイントおよび Capture 機能有効）"
+      - "Azure Relay"
+    answerIndex: 2
+    explanation: "Azure Event Hubs は大規模ストリーミングデータ取り込みプラットフォームであり、Kafka プロトコル互換エンドポイントと、ADLS Gen2 や Blob へ自動保存する Capture 機能を備えています。"
+
+  - id: q48
+    prompt: "Web フロントエンドとバックエンドワーカー VM 間の単純な非同期処理の疎結合化において、FIFO 保証やトピック配信は不要な一方、メッセージ 1 件あたり 64 KB 以下で合計 100 GB を超える大量メッセージを最も低コストに一時蓄積したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Service Bus Premium（16 メッセージングユニット）"
+      - "Azure Notification Hubs"
+      - "Azure Event Grid"
+      - "Azure Queue Storage"
+    answerIndex: 3
+    explanation: "Azure Queue Storage は最大 64 KB/メッセージのシンプルな非同期キューを非常に低コストで提供し、ストレージアカウントの容量上限（最大 500 TB）まで大量メッセージを蓄積できます。"
+
+  - id: q49
+    prompt: "社内マイクロサービスの API 群を外部インターネットへ一切公開せず、VNet 内および ExpressRoute 経由の社内クライアントのみへ提供し、JWT 検証・レート制限・複数リージョンでのゲートウェイ冗長化を実現したい場合、Azure API Management の最適な構成はどれですか？"
+    choices:
+      - "Premium 層（内部 VNet モード＋マルチリージョンデプロイ）"
+      - "Developer 層（本番 SLA なし）"
+      - "Consumption 層（外部パブリックモード）"
+      - "Basic 層（パブリック IP のみ）"
+    answerIndex: 0
+    explanation: "Azure API Management の内部 VNet モード（Internal VNet）は VNet 内部のみからアクセス可能とし、さらに複数リージョンデプロイと本番 SLA（最大 99.995%）を満たすには Premium 層が必要です。"
+
+  - id: q50
+    prompt: "東京とロンドンのオンプレミスデータセンターがそれぞれ最寄りの Azure リージョンへ ExpressRoute 回線で接続されています。Azure VNet 内の NVA を経由させず、Microsoft のグローバルバックボーン網を使って東京とロンドンのオンプレミス拠点間を直接通信させたい場合、どの機能を有効化すべきですか？"
+    choices:
+      - "ExpressRoute FastPath のみ"
+      - "ExpressRoute Global Reach"
+      - "Azure Bastion"
+      - "VNet ピアリングのみ"
+    answerIndex: 1
+    explanation: "ExpressRoute Global Reach は、異なる ExpressRoute 回線同士を Microsoft グローバルネットワーク上で直接リンクし、オンプレミス拠点間通信を実現します。なお FastPath はオンプレミスと Azure VNet 内 VM 間のデータパスでゲートウェイをバイパスする機能です。"

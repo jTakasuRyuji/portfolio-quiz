@@ -1,6 +1,6 @@
 id: gcp-pca
-title: "GCP PCA: Professional Cloud Architect（14問）"
-description: "Google Cloud Professional Cloud Architect（PCA）2026年試験ガイド準拠のアーキテクチャ設計問題集（全14問）です。マルチリージョン設計・Spanner/BigQuery・セキュリティ・移行・SREをカバーします。"
+title: "GCP PCA: Professional Cloud Architect（50問）"
+description: "Google Cloud Professional Cloud Architect（PCA）2026年試験ガイド準拠のアーキテクチャ設計問題集（全50問）です。マルチリージョン設計・Spanner/BigQuery・セキュリティ・移行・SREをカバーします。"
 category: "GCP / PCA"
 author: "portfolio-quiz"
 version: "1.0"
@@ -150,3 +150,363 @@ questions:
       - "Cloud NAT のみ"
     answerIndex: 1
     explanation: "プレミアムティアのグローバル外部アプリケーションロードバランサーは単一のグローバル Anycast IP で世界中の最寄り健全バックエンドへ自動ルーティングし、Cloud Armor / Cloud CDN とシームレスに統合されます。"
+
+  - id: q15
+    prompt: "グローバル金融サービス企業が Cloud Spanner のマルチリージョン構成で決済台帳を運用していますが、ピーク時に特定ノードの CPU 使用率が急上昇し書き込み遅延が発生しています。主キーに単調増加するタイムスタンプと連番 ID を使用していることが判明しました。ホットスポットを解消する最適なスキーマ設計はどれですか？"
+    choices:
+      - "すべてのテーブルのプライマリキーを削除し、セカンダリインデックスのみで検索を行う"
+      - "Cloud Spanner のノード数を手動で 10 倍に増やし、単調増加キーのまま運用を継続する"
+      - "主キーに UUIDv4 やビット反転シーケンス、またはハッシュプレフィックスを採用し、スプリット全体へ書き込みを分散させる"
+      - "書き込み先のリージョンを毎時間手動で切り替えるバッチ処理を追加する"
+    answerIndex: 2
+    explanation: "Cloud Spanner は主キーの辞書順でデータをスプリット分割するため、単調増加キーを先頭に置くと最新スプリットへ書き込みが集中（ホットスポット化）します。UUIDv4、ビット反転シーケンス、ハッシュプレフィックスによりキーを分散させるのがベストプラクティスです。"
+
+  - id: q16
+    prompt: "大規模広告配信プラットフォームが Cloud Bigtable にクリックログを蓄積していますが、一部ノードのみ負荷が極端に高くなるホットスポットが発生しています。現在の行キー設計は「タイムスタンプ#デバイスID」です。パフォーマンスを改善するための最適な行キー再設計はどれですか？"
+    choices:
+      - "行キーを「年#月#日#時#分#秒」の形式に細分化する"
+      - "Cloud Bigtable の代わりに Cloud Storage の Archive クラスへ直接書き込む"
+      - "すべてのデータを単一のカラムファミリに統合し、タイムスタンプのみの行キーにする"
+      - "行キーを「デバイスID#逆順タイムスタンプ」のように高カーディナリティな識別子を先頭に配置する形式に変更する"
+    answerIndex: 3
+    explanation: "Cloud Bigtable ではタイムスタンプを先頭にした行キーを使うと最新データが単一タブレットに集中しホットスポットを引き起こします。デバイス ID などカーディナリティの高い値を先頭に置き、逆順タイムスタンプを組み合わせることで負荷分散と最新データ取得の両立が可能です。"
+
+  - id: q17
+    prompt: "EC サイトの注文処理マイクロサービスを Pub/Sub で非同期連携しています。同一顧客の注文イベント（作成・決済・キャンセル）は厳密に発生順で処理しつつ、形式不正などで処理失敗を繰り返すポイズンメッセージが後続処理を永続的に詰まらせないようにしたいです。最適な構成はどれですか？"
+    choices:
+      - "顧客 ID を順序付けキー（Ordering Key）に設定し、最大配信試行回数を指定したデッドレタートピック（DLQ）を構成する"
+      - "顧客 ID ごとに個別の Pub/Sub トピックを動的に作成し、失敗時は無限リトライさせる"
+      - "Pub/Sub の順序保証を無効にし、すべてのメッセージを単一の Cloud Run インスタンスで直列処理する"
+      - "Pub/Sub ではなく Cloud Scheduler で 1 分おきにデータベースをポーリングする"
+    answerIndex: 0
+    explanation: "Pub/Sub の順序付けキー（Ordering Key）に顧客 ID を指定すると同一キー内のメッセージ順序が保証されます。さらにデッドレタートピック（DLQ）と最大配信試行回数を組み合わせることで、処理不能なメッセージを隔離し後続処理の停滞を防げます。"
+
+  - id: q18
+    prompt: "エンタープライズ企業が社内の膨大な規程文書やマニュアルに基づく生成 AI ヘルプデスクを Google Cloud 上に構築します。ハルシネーションを抑えて根拠資料への引用付きで回答させつつ、社内データを基盤モデルの学習に使われないようデータレジデンシーを厳格に保護する最適なアーキテクチャはどれですか？"
+    choices:
+      - "社内文書をパブリックな Cloud Storage バケットに公開し、汎用的な外部チャットサービスから参照させる"
+      - "Vertex AI の Gemini モデルと Vertex AI Search によるグラウンディング（RAG）を組み合わせ、リージョン指定と VPC Service Controls で保護する"
+      - "オンプレミスの GPU サーバーでゼロから大規模言語モデルを独自開発・事前学習する"
+      - "すべての社内文書をプロンプトのテキストに毎回全量貼り付けて API を呼び出す"
+    answerIndex: 1
+    explanation: "Vertex AI では顧客データが基盤モデルの学習に利用されないエンタープライズ保証があり、Vertex AI Search を用いたグラウンディング（RAG）により社内文書に基づく根拠付き回答でハルシネーションを抑制できます。リージョン指定や VPC-SC でデータ統制も強化できます。"
+
+  - id: q19
+    prompt: "全国展開する小売チェーンが、各店舗の POS 端末からリアルタイムに送信される売上イベントを集計し、遅延到着するデータもイベント発生時刻ベースで正確に処理して 5 分間のスライディングウィンドウ集計を行いたいと考えています。サーバーレスかつ自動スケーリングで実現する最適なサービスはどれですか？"
+    choices:
+      - "Compute Engine 上に手動構築した単一の Python スクリプト"
+      - "Cloud Composer で 1 時間おきに実行するバッチスクリプト"
+      - "Cloud Dataflow（Apache Beam のイベントタイムウィンドウと許容遅延設定を活用）"
+      - "Cloud Storage のライフサイクル管理ルール"
+    answerIndex: 2
+    explanation: "Cloud Dataflow は Apache Beam ベースのフルマネージドストリーム処理サービスであり、イベント時刻に基づくスライディングウィンドウ、ウォーターマーク、遅延データの許容（Allowed Lateness）をサーバーレスかつ自動スケーリングで処理できます。"
+
+  - id: q20
+    prompt: "オンプレミスで稼働している本番 PostgreSQL データベース（約 2TB）を、業務停止時間を数分以内の最小ダウンタイムに抑えながら Google Cloud の Cloud SQL for PostgreSQL へ移行したいと考えています。継続的な変更データキャプチャ（CDC）レプリケーションを利用できる最適なサービスはどれですか？"
+    choices:
+      - "Cloud Storage への手動 pg_dump とリストア"
+      - "BigQuery Data Transfer Service"
+      - "Transfer Appliance によるオフライン物理配送"
+      - "Database Migration Service（DMS）の継続的移行ジョブ"
+    answerIndex: 3
+    explanation: "Database Migration Service（DMS）の継続的移行ジョブを使用すると、初期ダンプ後にオンプレミス DB の変更を継続的にレプリケーションできるため、最小限のダウンタイムで Cloud SQL へ安全にカットオーバーできます。"
+
+  - id: q21
+    prompt: "マルチクラウド戦略を採用しているメディア企業が、AWS S3 および Azure Blob Storage に蓄積されたペタバイト級のログデータを、高額なクラウド間データ転送料（エグレス料金）を発生させずに標準 SQL で直接分析し、結果を Google Cloud 側で統合したいと考えています。最適なソリューションはどれですか？"
+    choices:
+      - "BigQuery Omni を使用し、AWS・Azure 上のデータを移動せずに直接クエリ分析する"
+      - "AWS と Azure の各リージョンに Cloud SQL を構築する"
+      - "全データを毎月インターネット経由で Cloud Storage へコピーしてから分析する"
+      - "Memorystore for Memcached に全ログをキャッシュする"
+    answerIndex: 0
+    explanation: "BigQuery Omni は AWS や Azure 上で BigQuery の分析エンジンを実行できるマルチクラウド分析ソリューションであり、元データを Google Cloud へ移動せずに標準 SQL でクエリできるためエグレスコストとデータ複製を最小化できます。"
+
+  - id: q22
+    prompt: "複数の事業部門を持つ持株会社が Google Cloud を全社導入します。事業部門ごとに独自の IAM 管理権限を委譲しつつ、全社共通のセキュリティポリシーを強制し、さらに各部門内で開発・検証・本番環境ごとに課金とアクセス権限を明確に分離したい場合、推奨されるリソース階層設計はどれですか？"
+    choices:
+      - "全社のリソースを単一のプロジェクトに配置し、リソース名に部門プレフィックスを付ける"
+      - "単一の組織ノード配下に事業部門フォルダ、その配下に環境別フォルダを設け、ワークロード単位でプロジェクトを分離する"
+      - "組織ノードを使用せず、個人の Gmail アカウント配下にプロジェクトを作成する"
+      - "事業部門ごとに別々の Google Cloud 組織（Organization）を作成し、個別に管理する"
+    answerIndex: 1
+    explanation: "Google Cloud のリソース階層では、単一の組織配下に部門別・環境別のフォルダ階層を設計し、最下層にワークロード単位のプロジェクトを配置することで、組織ポリシーや IAM の継承と責任分離を両立できます。"
+
+  - id: q23
+    prompt: "B2B SaaS ベンダーが自社 VPC 内で運用する API サービスを、多数の顧客企業の Google Cloud VPC へプライベート接続で提供したいと考えています。顧客側 VPC とはプライベート IP アドレス範囲（RFC 1918）が重複しているケースが多く、VPC ネットワークピアリングの推移的制限や上限も回避したい場合、最適な接続方式はどれですか？"
+    choices:
+      - "顧客ごとに個別の Cloud VPN トンネルを手動で構築し、NAT ゲートウェイで全通信を変換する"
+      - "全顧客と VPC ネットワークピアリングをフルメッシュで接続する"
+      - "Private Service Connect（PSC）を使用し、プロデューサー側でサービスアタッチメント、コンシューマー側で PSC エンドポイントを構成する"
+      - "API サービスにパブリック IP を付与し、ファイアウォールで顧客の外部 IP を許可する"
+    answerIndex: 2
+    explanation: "Private Service Connect（PSC）はプロデューサーとコンシューマー間で NAT 変換を透過的に行うため、IP アドレス範囲が重複していても安全にプライベート接続でき、VPC ピアリングの接続数上限や推移的ルーティング制約も回避できます。"
+
+  - id: q24
+    prompt: "中堅金融機関がオンプレミスデータセンターと Google Cloud VPC 間をインターネット経由の暗号化トンネルで接続し、99.99% の可用性 SLA を確保したいと考えています。また通常時はプライマリ回線を優先利用し、障害時のみセカンダリ回線へ自動フェイルオーバーさせたい場合、最適な構成はどれですか？"
+    choices:
+      - "Classic VPN を 1 本構築し、静的ルートを設定する"
+      - "単一の VPN トンネルに 2 つの静的ルートを同じ優先度で設定する"
+      - "Cloud NAT と外部 IP を使用して HTTPS リバースプロキシ経由で接続する"
+      - "HA VPN（2 つのインターフェース）と Cloud Router を組み合わせ、BGP の MED 値でプライマリ・セカンダリの優先度を制御する"
+    answerIndex: 3
+    explanation: "HA VPN は 2 つのインターフェースによる冗長構成で 99.99% SLA を提供します。Cloud Router の動的ルーティング（BGP）で MED（Multi-Exit Discriminator）値を調整することで、アクティブ・パッシブの優先制御と自動フェイルオーバーを実現できます。"
+
+  - id: q25
+    prompt: "大手通信企業が Google Cloud 上の複数 GKE クラスターとオンプレミス VMware 上の Kubernetes クラスターを併用しています。全クラスターを横断して一貫した mTLS 暗号化、トラフィック制御、および宣言的なセキュリティポリシーの自動強制を一元管理したい場合、最適なプラットフォーム構成はどれですか？"
+    choices:
+      - "GKE Enterprise（Fleet）に全クラスターを登録し、Cloud Service Mesh と Policy Controller で一元統制する"
+      - "オンプレミスのワークロードをすべて Compute Engine VM に手動移行し、Kubernetes の利用を廃止する"
+      - "各クラスターに個別のスクリプトを配布し、手動で iptables ルールを同期する"
+      - "クラスターごとに別々の Cloud Armor ポリシーのみを設定する"
+    answerIndex: 0
+    explanation: "GKE Enterprise（Fleet）は複数リージョンやハイブリッド環境の Kubernetes クラスターを統合管理し、Cloud Service Mesh による mTLS・トラフィック管理と Policy Controller による一貫したガードレール適用を実現します。"
+
+  - id: q26
+    prompt: "AWS 上の基幹システムと Google Cloud 上のリアルタイム分析基盤の間で、オンプレミスデータセンターを経由せずに 10Gbps 以上の広帯域・低遅延なプライベート専用線接続を直接確立したいと考えています。最も適したネットワークサービスはどれですか？"
+    choices:
+      - "Cloud CDN と外部アプリケーションロードバランサー"
+      - "Cross-Cloud Interconnect"
+      - "インターネット経由の単一 Classic VPN トンネル"
+      - "Cloud DNS の転送ゾーン構成"
+    answerIndex: 1
+    explanation: "Cross-Cloud Interconnect は Google Cloud と AWS や Azure などの他クラウドプロバイダー間を専用の高速プライベート回線で直接接続するマネージドサービスであり、オンプレミス経由のヘアピンルーティングを回避できます。"
+
+  - id: q27
+    prompt: "地方拠点のデータセンターから Google Cloud へ 1Gbps 帯域のプライベート接続を構築したい企業があります。Google Cloud のコロケーション施設に直接回線を引き込む設備がなく、初期投資を抑えて迅速に開通させたい場合、最適な接続オプションはどれですか？"
+    choices:
+      - "Direct Peering によるパブリック IP 経路交換"
+      - "100Gbps 単位で契約する Dedicated Interconnect"
+      - "認定サービスプロバイダー経由で接続する Partner Interconnect"
+      - "Transfer Appliance の定期配送"
+    answerIndex: 2
+    explanation: "Partner Interconnect は Google の認定パートナー経由で 50Mbps から 50Gbps の柔軟な帯域を利用できるため、コロケーション施設への直接引き込みが難しい拠点や 10Gbps 未満の要件に最適です。"
+
+  - id: q28
+    prompt: "プラットフォームエンジニアリングチームが Terraform を用いて Google Cloud インフラをコード管理（IaC）していますが、外部の CI サーバーや自前のステートロック基盤の運用負荷を削減し、Google Cloud ネイティブの IAM 権限と統合してデプロイを自動管理したいと考えています。最適なサービスはどれですか？"
+    choices:
+      - "Cloud Console からの手動プロビジョニングとスクリーンショット記録"
+      - "Cloud Storage のバージョニング機能のみ"
+      - "Cloud Scheduler と Startup Script の組み合わせ"
+      - "Google Cloud Infrastructure Manager"
+    answerIndex: 3
+    explanation: "Infrastructure Manager は Terraform 構成を Google Cloud のフルマネージドサービスとして実行・状態管理できる IaC サービスであり、IAM や Cloud Audit Logs とネイティブに統合されます。"
+
+  - id: q29
+    prompt: "企業のセキュリティ基準として、原則すべてのプロジェクトで Compute Engine VM への外部 IP アドレス付与を禁止しつつ、監査承認を得た特定の踏み台 VM プロジェクトのみ例外的に許可したいと考えています。最も確実で保守性の高い制御方法はどれですか？"
+    choices:
+      - "組織レベルで組織ポリシー制約 constraints/compute.vmExternalIpAccess を全拒否に設定し、対象プロジェクトでのみ例外を許可する"
+      - "毎日深夜にスクリプトで外部 IP 付き VM を検索して手動削除する"
+      - "開発者向け Wiki に外部 IP 付与禁止のガイドラインを記載して周知する"
+      - "すべてのプロジェクトから Compute Engine API を完全に無効化する"
+    answerIndex: 0
+    explanation: "組織ポリシー制約（constraints/compute.vmExternalIpAccess）を組織またはフォルダレベルで強制し、必要なプロジェクト単位で例外（オーバーライド）を設定することで、予防的ガードレールを確実に適用できます。"
+
+  - id: q30
+    prompt: "少人数のプロダクト開発チームが GKE 上でマイクロサービスを運用します。ノードのサイジング・OS パッチ適用・ノードプール管理の運用負荷を極力ゼロにし、Pod のリクエスト量に応じた従量課金と標準で強化されたセキュリティ設定を利用したい場合、最適な GKE 運用モードはどれですか？"
+    choices:
+      - "Compute Engine VM 上に kubeadm で独自構築したセルフマネージド Kubernetes"
+      - "GKE Autopilot モード"
+      - "GKE Standard モードでルート権限コンテナを全許可"
+      - "GKE Standard モードで手動ノードスケーリングを有効化"
+    answerIndex: 1
+    explanation: "GKE Autopilot はノードのプロビジョニング・スケーリング・セキュリティ強化を Google がフルマネージドで担い、実行中の Pod リソース分のみ課金されるため、運用負荷の最小化に最適です。"
+
+  - id: q31
+    prompt: "すでに数十のプロジェクトが本番稼働している環境へ VPC Service Controls を新規導入します。いきなり境界を強制適用すると正規のプロジェクト間連携や管理ツールが遮断されるリスクがあるため、本番トラフィックに影響を与えずに違反通信を事前に洗い出す最適な手順はどれですか？"
+    choices:
+      - "境界を強制モードで即時適用し、ユーザーからの障害報告を受けてから許可ルールを追加する"
+      - "本番プロジェクトをすべて一時停止し、強制モードで境界を作成して手動テストする"
+      - "VPC Service Controls をドライラン（Dry-Run）モードで構成し、Cloud Audit Logs のドライラン違反ログを分析してイングレス・エグレスルールを整備してから強制適用する"
+      - "すべての API を VPC Service Controls の保護対象から除外して境界を作成する"
+    answerIndex: 2
+    explanation: "VPC Service Controls のドライランモードを使うと、実際の通信をブロックせずに「強制適用した場合にブロックされるリクエスト」を監査ログへ記録できます。ログを精査しアクセスレベルやイングレス・エグレスルールを定義してから本番適用するのが定石です。"
+
+  - id: q32
+    prompt: "厳格な金融規制の対象となる欧州の銀行が、BigQuery および Compute Engine 永続ディスクのデータを暗号化する際、暗号鍵の実体を Google Cloud のインフラ外（自社データセンターまたは第三者の HSM）に保持し、Google 側が鍵マテリアルを一切保持しない構成を義務付けられています。最適な鍵管理方式はどれですか？"
+    choices:
+      - "Google 管理のデフォルト暗号化キー（GMEK）"
+      - "Cloud IAM の条件付きロールバインディング"
+      - "Cloud Storage の署名付き URL"
+      - "Cloud External Key Manager（Cloud EKM）を利用した外部管理暗号鍵"
+    answerIndex: 3
+    explanation: "Cloud External Key Manager（Cloud EKM）は、Google Cloud 外部のサードパーティ製 KMS やオンプレミス HSM 上にある鍵を参照して Google Cloud リソースを暗号化できるため、鍵マテリアルの外部保持と主権要件を満たせます。"
+
+  - id: q33
+    prompt: "GitHub Actions の CI/CD ワークフローから Google Cloud へコンテナイメージをプッシュし Cloud Run へデプロイします。漏洩リスクの高い長期有効なサービスアカウント JSON キーの発行・保管・ローテーションを完全に廃止するための推奨認証方式はどれですか？"
+    choices:
+      - "Workload Identity Federation を構成し、GitHub Actions の OIDC トークンを短寿命の Google Cloud 認証情報へ交換してサービスアカウント権限を借用する"
+      - "個人の Google アカウントのパスワードを環境変数に設定する"
+      - "サービスアカウント JSON キーを GitHub リポジトリのプライベートブランチに直接コミットする"
+      - "Cloud Run と Artifact Registry を未認証のパブリックアクセスへ変更する"
+    answerIndex: 0
+    explanation: "Workload Identity Federation は GitHub Actions や AWS などの外部 ID プロバイダーが発行する OIDC トークンを検証し、短寿命トークンへ交換するため、静的なサービスアカウントキーを一切作成せずに安全な認証を実現できます。"
+
+  - id: q34
+    prompt: "マルチテナント型 SaaS の分析基盤では、全顧客のトランザクションデータが単一の BigQuery テーブルに格納されています。テーブルを顧客ごとに物理複製することなく、各顧客の分析担当者には自社テナントの行のみを参照可能とし、さらに機密列を隠蔽したい場合、最適な設計はどれですか？"
+    choices:
+      - "全顧客にプロジェクト編集者ロールを付与し、アプリ側の画面制御だけで隠す"
+      - "BigQuery の行レベルセキュリティ（行レベルアクセスポリシー）と承認済みビュー（または列レベルポリシー）を組み合わせる"
+      - "テーブルを CSV にエクスポートしてメールで各顧客へ送信する"
+      - "顧客ごとに毎日テーブルを全件コピーして別プロジェクトへ配布する"
+    answerIndex: 1
+    explanation: "BigQuery の行レベルセキュリティによりユーザーやグループに応じた行単位のフィルタリングを強制でき、承認済みビューや列レベルセキュリティを併用することで、データ複製なしに厳格なマルチテナントアクセス制御が実現します。"
+
+  - id: q35
+    prompt: "医療機関が患者アンケートや診療記録の CSV ファイルを Cloud Storage から BigQuery へ取り込み、機械学習モデル学習に活用します。取り込み前に氏名・電話番号・クレジットカード番号などの個人情報（PII）を自動検出し、形式保持暗号化やトークン化で匿名化（非特定化）したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Cloud DNS の DNSSEC 機能"
+      - "Cloud Armor の WAF ルール"
+      - "Sensitive Data Protection（旧 Cloud DLP）の検査テンプレートおよび匿名化テンプレート"
+      - "Cloud NAT の静的 IP 割り当て"
+    answerIndex: 2
+    explanation: "Sensitive Data Protection（Cloud DLP）は機密情報（PII）の自動分類・検出と、マスキング・トークン化・形式保持暗号化などの非特定化処理をパイプラインへ組み込めるマネージドサービスです。"
+
+  - id: q36
+    prompt: "公共機関向けシステムを受託する SIer が、データレジデンシー（国内リージョン限定）、サポート要員のアクセス統制、および特定コンプライアンス基準に準拠したガードレールをフォルダ作成時から自動適用し、コンプライアンス違反リソースの作成を未然に防ぎたいと考えています。最適な機能はどれですか？"
+    choices:
+      - "Cloud Billing の予算アラート設定"
+      - "Cloud Monitoring の稼働時間チェック"
+      - "Compute Engine のプリエンプティブル VM 構成"
+      - "Assured Workloads を利用したコンプライアンス準拠フォルダの構成"
+    answerIndex: 3
+    explanation: "Assured Workloads は規制要件に応じたデータ所在地制約、組織ポリシー、暗号化・サポートアクセス制御を自動適用した専用フォルダ環境を提供し、継続的なコンプライアンス準拠を支援します。"
+
+  - id: q37
+    prompt: "グローバル企業の SOC（セキュリティオペレーションセンター）が、Google Cloud 内の設定ミス・脆弱性・脅威検知（CSPM/CNAPP）を一元管理しつつ、マルチクラウドとオンプレミスの膨大なセキュリティログをペタバイト規模で高速相関分析・自動対応（SIEM/SOAR）したいと考えています。最適な組み合わせはどれですか？"
+    choices:
+      - "Security Command Center と Google Security Operations（Chronicle SIEM/SOAR）を連携させる"
+      - "Cloud Trace と Cloud Profiler のみを利用する"
+      - "VPC フローログを Cloud Storage に保存し、手動で grep 検索する"
+      - "Cloud Load Balancing のアクセスログをスプレッドシートへ手動転記する"
+    answerIndex: 0
+    explanation: "Security Command Center はクラウド環境の設定不備・脆弱性・脅威を検出する中核サービスであり、Google Security Operations（Chronicle）と連携することで組織全体の SIEM/SOAR による高速相関分析と自動インシデント対応を実現できます。"
+
+  - id: q38
+    prompt: "グローバル外部アプリケーションロードバランサー背後で稼働する EC サイトが、従来の静的レート制限ルールをすり抜ける高度なレイヤー 7 HTTP フラッド攻撃（DDoS）を断続的に受けています。機械学習で正常トラフィックのベースラインを学習し、異常攻撃を自動検知して防御ルールを提案・適用できる機能はどれですか？"
+    choices:
+      - "VPC ファイアウォールの下りルール"
+      - "Cloud Armor Adaptive Protection"
+      - "Identity-Aware Proxy のセッションタイムアウト延長"
+      - "Cloud Router の BGP セッション制限"
+    answerIndex: 1
+    explanation: "Cloud Armor Adaptive Protection は機械学習モデルを用いてバックエンドサービスへの通常トラフィックを学習し、異常な L7 DDoS 攻撃をリアルタイム検知してシグネチャベースの防御ルールを自動生成・適用できます。"
+
+  - id: q39
+    prompt: "データ分析部門で BigQuery をオンデマンド課金で運用していますが、一部ユーザーのアドホッククエリによる高額請求が頻発し月次予算の予測が困難です。通常負荷のコストを予測可能にしつつ、月末の集計スパイク時には自動スケールさせ、さらに個人クエリの暴走も防ぐ最適なガバナンス設計はどれですか？"
+    choices:
+      - "全テーブルを Cloud SQL へ戻して固定インスタンス課金にする"
+      - "全アナリストの BigQuery アクセス権限を剥奪し、毎週管理者が代行実行する"
+      - "BigQuery Editions（Enterprise 等）の自動スケーリングスロット予約を導入し、カスタムクォータや maximum_bytes_billed でクエリ上限を設定する"
+      - "オンデマンド課金のまま毎月月末に予算超過アラートメールだけを受け取る"
+    answerIndex: 2
+    explanation: "BigQuery Editions のスロット予約と自動スケーリングによりベースラインの予算予測性とスパイク対応を両立できます。さらにプロジェクト・ユーザー単位のカスタムクォータや maximum_bytes_billed を組み合わせることで意図しない高額クエリを防止できます。"
+
+  - id: q40
+    prompt: "経営層向けの Looker ダッシュボードが BigQuery の売上データマートを参照しています。月曜朝のアクセス集中時に数百人が同時にフィルタ操作を行っても、既存の SQL を一切書き換えることなく 1 秒未満の高速レスポンスを実現したい場合、最適な高速化機能はどれですか？"
+    choices:
+      - "すべての BigQuery テーブルを JSON 形式で Cloud Storage にエクスポートする"
+      - "BigQuery のリージョンを毎週変更する"
+      - "Looker のキャッシュを無効化して毎回フルテーブルスキャンを実行させる"
+      - "BigQuery BI Engine を有効化し、対象プロジェクトにインメモリ分析容量を予約する"
+    answerIndex: 3
+    explanation: "BigQuery BI Engine は SQL を変更せずに BigQuery のクエリ結果をインメモリで高速処理するサービスであり、Looker や Looker Studio などの高同時接続 BI ダッシュボードでサブ秒の応答性能を実現します。"
+
+  - id: q41
+    prompt: "複数の事業部が Cloud Storage と BigQuery に分散してデータを保有しており、データの所在把握、データリネージ追跡、自動データ品質チェック、および一貫したアクセスガバナンスを「データを物理的に一か所へ移動せず」に統合管理したいと考えています。最適なデータガバナンスサービスはどれですか？"
+    choices:
+      - "Dataplex を導入し、分散したデータ資産に対する統合カタログ・品質管理・ポリシー統制を適用する"
+      - "Cloud Build で毎日全データのチェックサムをメール送信する"
+      - "全データを単一の Compute Engine NFS サーバーへ集約する"
+      - "Cloud Storage のバケット名をすべて連番に統一する"
+    answerIndex: 0
+    explanation: "Dataplex は Cloud Storage や BigQuery に分散したデータを移動させることなく論理的に統合管理し、メタデータ検索、データリネージ、自動データ品質チェック、一元的なセキュリティ統制を提供するデータファブリックサービスです。"
+
+  - id: q42
+    prompt: "FinOps 推進チームが、複数プロジェクトで 24 時間 365 日稼働する Compute Engine および GKE ワークロードのクラウド利用料を大幅に削減しつつ、同時にアイドル状態の VM や過剰プロビジョニングされた永続ディスクを継続的に検出して適正化したいと考えています。最適なアプローチはどれですか？"
+    choices:
+      - "すべての本番 VM を Spot VM のみに置き換える"
+      - "請求先アカウント単位で割引共有を有効にした確約利用割引（CUD）を購入し、Active Assist（Recommender）の推奨事項を継続適用する"
+      - "毎月手動で請求書 PDF を確認し、利用量の多い VM を予告なく停止する"
+      - "プロジェクトごとに個別の請求先アカウントを分割して管理する"
+    answerIndex: 1
+    explanation: "定常稼働するワークロードには請求先アカウント全体で割引共有できる確約利用割引（CUD）が最も高いコスト削減効果をもたらします。併せて Active Assist（Recommender）を活用することで、アイドルリソース削減やマシンタイプ適正化を継続できます。"
+
+  - id: q43
+    prompt: "オンプレミスの Hadoop/Spark クラスターで夜間バッチ処理を実行している企業が Google Cloud へ移行します。ストレージとコンピュートを分離してバッチ実行時のみ課金されるようにし、インフラコストを最小化する最適な Dataproc 設計はどれですか？"
+    choices:
+      - "すべての Spark ジョブを Cloud Functions の HTTP トリガーに書き換える"
+      - "24 時間常時稼働する大規模な Dataproc クラスターを構築し、データをローカル HDFS に永続保存する"
+      - "データを Cloud Storage に保存し、ジョブ単位で起動・終了するエフェメラルな Dataproc クラスター（または Dataproc Serverless）を利用する"
+      - "永続ディスクを最大容量でアタッチした単一 VM 上で Hadoop を実行する"
+    answerIndex: 2
+    explanation: "Dataproc では HDFS の代わりに Cloud Storage をデータレイクとして利用することでコンピュートとストレージを分離でき、ジョブ実行時のみ起動するエフェメラルクラスターや Dataproc Serverless により大幅なコスト最適化が可能です。"
+
+  - id: q44
+    prompt: "デジタルメディア企業が AWS S3 バケットに保存されている 20TB の動画素材を Cloud Storage へ移行し、完全切り替えまでの 2 週間は日次で差分同期を行いたいと考えています。十分なネットワーク帯域が確保されている場合、最も運用負荷が少なく効率的な移行ツールはどれですか？"
+    choices:
+      - "Transfer Appliance を注文して AWS から物理配送する"
+      - "Pub/Sub と Cloud Functions でファイルを分割転送する"
+      - "Compute Engine VM を立てて手動で aws s3 sync と gcloud storage cp を繰り返す"
+      - "Storage Transfer Service で AWS S3 から Cloud Storage への定期同期ジョブを構成する"
+    answerIndex: 3
+    explanation: "Storage Transfer Service は AWS S3 や Azure Blob Storage など他クラウドのオブジェクトストレージから Cloud Storage への大規模転送および定期的な差分同期をサーバーレスで自動実行できるマネージドサービスです。"
+
+  - id: q45
+    prompt: "オンプレミスの VMware vSphere 環境で稼働する 80 台の Linux・Windows 業務サーバーを、アプリケーションのコード変更なしに短期間かつ最小ダウンタイムで Compute Engine へリフトアンドシフト移行し、本番切り替え前にクローン環境で事前検証も行いたいと考えています。最適なツールはどれですか？"
+    choices:
+      - "Migrate to Virtual Machines"
+      - "Storage Transfer Service"
+      - "Database Migration Service"
+      - "Cloud Build"
+    answerIndex: 0
+    explanation: "Migrate to Virtual Machines は VMware や他クラウド上の VM を継続的レプリケーションで Compute Engine へ移行でき、カットオーバー前のテストクローン検証と最小ダウンタイム切り替えをサポートします。"
+
+  - id: q46
+    prompt: "Compute Engine VM 上で稼働しているレガシーな Java/Tomcat アプリケーションを、手作業でのコンテナ化コストを抑えつつモダナイゼーションし、Dockerfile や Kubernetes マニフェストを自動生成して GKE へ移行したいと考えています。最適なツールはどれですか？"
+    choices:
+      - "Transfer Appliance"
+      - "Migrate to Containers"
+      - "VPC Flow Logs"
+      - "Cloud Scheduler"
+    answerIndex: 1
+    explanation: "Migrate to Containers は既存 VM 上のアプリケーションや設定を解析・抽出し、コンテナイメージ（Dockerfile）や GKE 用 Kubernetes マニフェストを自動生成してモダナイゼーションを加速するツールです。"
+
+  - id: q47
+    prompt: "監査要件の厳しいエンタープライズ企業が、GKE 向け CI/CD パイプラインを刷新します。コンテナビルド（CI）と環境デプロイ（CD）の責務を分離し、開発・ステージング・本番への段階的プロモーション、本番リリース前の手動承認ゲート、および障害時のワンクリックロールバックを監査ログ付きで実現する最適な組み合わせはどれですか？"
+    choices:
+      - "単一のシェルスクリプトでビルドから本番デプロイまでを承認なしで一括実行する"
+      - "開発者のローカル PC から kubectl apply を本番クラスターへ直接実行する"
+      - "Cloud Build でビルドとテストを行い、Cloud Deploy のデリバリーパイプラインで段階的プロモーション・承認ゲート・ロールバックを管理する"
+      - "Compute Engine VM に SSH ログインして手動でコンテナを再起動する"
+    answerIndex: 2
+    explanation: "Cloud Build（CI）と Cloud Deploy（CD）を組み合わせることで、ビルドとデプロイの責務分離、環境間の宣言的プロモーション、手動承認ゲート、カナリア配信、ワンクリックロールバックおよび完全な監査証跡をマネージドに実現できます。"
+
+  - id: q48
+    prompt: "決済ゲートウェイのバックエンドを新アーキテクチャへ刷新しました。本番ユーザーへのレスポンスや課金処理には一切影響を与えずに、本番環境の実トラフィックを非同期で複製して新バージョンへ流し、実データのエッジケースや負荷耐性を事前検証したい場合、最適なテスト手法はどれですか？"
+    choices:
+      - "ビッグバン切り替え（Recreate デプロイ）"
+      - "DNS の TTL を 24 時間に延長したラウンドロビン配信"
+      - "本番データベースを直接書き換える手動テスト"
+      - "シャドウテスト（アプリケーションロードバランサーや Cloud Service Mesh のトラフィックミラーリングを活用）"
+    answerIndex: 3
+    explanation: "シャドウテスト（トラフィックミラーリング）は本番トラフィックのコピーを新バージョンへ非同期送信し、その応答を破棄しつつログやメトリクスを検証できるため、ユーザー影響ゼロで本番同等の検証が可能です。"
+
+  - id: q49
+    prompt: "SRE チームが「CPU 使用率 80% 超過」などの静的なインフラ閾値アラートによる大量の誤報（アラート疲れ）に悩まされる一方、ユーザー視点の緩やかなエラー率上昇を見逃してしまいました。ユーザー体験に直結する異常を迅速かつ高精度に検知する最適な監視設計はどれですか？"
+    choices:
+      - "Cloud Monitoring でユーザー視点の SLI・SLO を定義し、マルチウィンドウ・マルチバーンレートによるエラーバジェット消費アラートを構成する"
+      - "すべてのログエラー発生時に即座にオンコール担当者へ電話通知する"
+      - "CPU 使用率の閾値を 99% に引き上げ、その他のアラートをすべて無効化する"
+      - "監視ツールを廃止し、ユーザーからの問い合わせ件数のみで障害を判断する"
+    answerIndex: 0
+    explanation: "SRE のベストプラクティスでは、インフラ指標ではなくリクエスト成功率やレイテンシーなどユーザー視点の SLI/SLO を定義し、短時間・長時間の複数ウィンドウでエラーバジェット消費速度（バーンレート）を監視することで、誤報を減らしつつ重大障害を迅速に検知できます。"
+
+  - id: q50
+    prompt: "ミッションクリティカルな EC プラットフォームにおいて、単一リージョン全体が停止する大規模障害が発生した場合でも、RTO 15 分以内・RPO ほぼゼロを達成しつつ、完全アクティブ・アクティブ構成よりインフラコストを抑えたいと考えています。最もバランスの取れたディザスタリカバリ（DR）設計はどれですか？"
+    choices:
+      - "週次で Cloud Storage の Archive クラスへバックアップを取得し、障害時に手動で一から構築する"
+      - "セカンダリリージョンへ継続的レプリケーション（クロスリージョンリードレプリカ等）と最小構成のアプリ基盤を常時待機させるウォームスタンバイを構成し、ロードバランサーで自動フェイルオーバーする"
+      - "障害発生時にオンプレミスサーバーを新規購入してデータセンターへ設置する"
+      - "同一リージョン内の単一ゾーンにのみデータベースと VM を配置する"
+    answerIndex: 1
+    explanation: "ウォームスタンバイ構成では、別リージョンへデータを継続的レプリケーションしつつ最小限のアプリ基盤を常時稼働させておくため、障害時の昇格・スケールアウトによって RTO 数分・RPO ほぼゼロを適正コストで達成できます。"

@@ -1,6 +1,6 @@
 id: aws-saa-c03
-title: "AWS SAA-C03: Solutions Architect - Associate（20問）"
-description: "AWS Certified Solutions Architect - Associate（SAA-C03）公式試験ガイド（2026年10月改訂 v1.1）準拠のシナリオ実践問題集（全20問）です。セキュア・弾力性・高パフォーマンス・コスト最適化の4分野と高難度シナリオを網羅しています。"
+title: "AWS SAA-C03: Solutions Architect - Associate（50問）"
+description: "AWS Certified Solutions Architect - Associate（SAA-C03）公式試験ガイド（2026年10月改訂 v1.1）準拠のシナリオ実践問題集（全50問）です。セキュア・弾力性・高パフォーマンス・コスト最適化の4分野と高難度シナリオを網羅しています。"
 category: "AWS / SAA-C03"
 author: "portfolio-quiz"
 version: "1.0"
@@ -32,181 +32,481 @@ questions:
     explanation: "S3 Object Lock のコンプライアンスモード（WORM）を使用すると、保持期間中は AWS アカウントのルートユーザーであってもオブジェクトの削除や保持期間の短縮ができません。ガバナンスモードは特別な権限を持つユーザーが上書き可能です。"
 
   - id: q3
-    prompt: "ある企業はプライベートサブネット内の EC2 インスタンスから、インターネットを経由せずに Amazon S3 および AWS Secrets Manager に安全にアクセスする必要があります。データ転送コストとセキュリティリスクを最小限に抑える構成として最も適切なものはどれですか？"
-    choices:
-      - "S3 と Secrets Manager の両方に VPC ゲートウェイエンドポイントを作成し、ルートテーブルを更新する。"
-      - "パブリックサブネットに NAT ゲートウェイを作成し、S3 と Secrets Manager のすべての通信をインターネット経由でルーティングする。"
-      - "S3 用に VPC ゲートウェイエンドポイントを作成し、Secrets Manager 用に VPC インターフェースエンドポイント（AWS PrivateLink）を作成する。"
-      - "プライベートサブネットにインターネットゲートウェイを直接アタッチし、セキュリティグループで送信先を制限する。"
-    answerIndex: 2
-    explanation: "Amazon S3 と DynamoDB は無料の VPC ゲートウェイエンドポイントに対応しています。Secrets Manager を含むその他のほとんどの AWS サービスは AWS PrivateLink ベースの VPC インターフェースエンドポイントを使用します。"
-
-  - id: q4
     prompt: "ある企業は AWS Organizations を使用して 30 個の AWS アカウントを運用しています。すべてのメンバーアカウントで Amazon EC2 の起動を東京リージョン（ap-northeast-1）のみに制限し、管理者が誤って他リージョンにリソースを作成することを防ぐ最も効果的な方法はどれですか？"
     choices:
       - "各アカウントのすべての IAM ユーザーにインラインポリシーを手動でアタッチする。"
       - "AWS Config ルールを設定して、他リージョンで作成された EC2 インスタンスを自動検知する。"
-      - "AWS IAM Identity Center のアクセス許可セットで東京リージョンのみを許可する。"
       - "AWS Organizations でサービスコントロールポリシー（SCP）を作成し、aws:RequestedRegion 条件キーで ap-northeast-1 以外のアクションを拒否してルート OU にアタッチする。"
-    answerIndex: 3
+      - "AWS IAM Identity Center のアクセス許可セットで東京リージョンのみを許可する。"
+    answerIndex: 2
     explanation: "AWS Organizations の SCP（サービスコントロールポリシー）は予防的ガードレールとして機能し、ルート OU に適用することで全メンバーアカウントの IAM ユーザー・ロールの最大権限を確実に制限できます。"
 
-  - id: q5
+  - id: q4
     prompt: "ある EC サイトは注文処理システムを運用しています。セール時に注文リクエストが急増すると、バックエンドのデータベース書き込み処理が追いつかず注文が失敗することがあります。注文データを一切失わず、かつ重複処理や順序の逆転を防ぎながらコンポーネントを疎結合にする最適なサービスはどれですか？"
     choices:
-      - "Amazon SQS FIFO キュー"
-      - "Amazon SQS スタンダードキュー"
       - "Amazon SNS スタンダードトピック"
+      - "Amazon SQS スタンダードキュー"
       - "Amazon EventBridge イベントバス"
-    answerIndex: 0
+      - "Amazon SQS FIFO キュー"
+    answerIndex: 3
     explanation: "Amazon SQS FIFO キューは、厳密な先入れ先出し（順序保証）と 1 回限りの処理（Exactly-once processing）を提供するため、注文処理など順序と重複排除が重要な疎結合ワークロードに最適です。"
 
-  - id: q6
+  - id: q5
     prompt: "あるグローバル金融アプリケーションは Amazon Aurora PostgreSQL を使用しています。プライマリリージョン全体で障害が発生した場合でも、RPO を数秒以内、RTO を 1 分未満で別リージョンへフェイルオーバーできるアーキテクチャが求められています。最も適切な構成はどれですか？"
     choices:
-      - "Amazon RDS for PostgreSQL の Multi-AZ 配置を有効にし、自動バックアップを別リージョンへコピーする。"
       - "Amazon Aurora Global Database を構成し、セカンダリリージョンにリードレプリカクラスターを配置する。"
+      - "Amazon RDS for PostgreSQL の Multi-AZ 配置を有効にし、自動バックアップを別リージョンへコピーする。"
       - "Amazon Aurora のクロスリージョンスナップショットコピーを 5 分ごとにスケジュール実行する。"
       - "Amazon DynamoDB を単一リージョンで構成し、オンデマンドバックアップを有効化する。"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Aurora Global Database はストレージレベルで通常 1 秒未満のレイテンシーで別リージョンへレプリケーションを行い、リージョン障害時にも 1 分未満でセカンダリクラスターを昇格できます。"
 
-  - id: q7
+  - id: q6
     prompt: "ある企業は 12 個の VPC とオンプレミスのデータセンター（AWS Direct Connect および Site-to-Site VPN）を相互接続したいと考えています。VPC ピアリングのフルメッシュ構成では管理が煩雑になるため、単一の中央ハブでルーティングを一元管理できる最もスケーラブルなサービスはどれですか？"
     choices:
       - "AWS PrivateLink"
-      - "AWS Global Accelerator"
       - "AWS Transit Gateway"
+      - "AWS Global Accelerator"
       - "VPC エンドポイント"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "AWS Transit Gateway はハブ＆スポーク型のトランジットハブとして機能し、多数の VPC とオンプレミスネットワーク（VPN / Direct Connect）の相互接続とルーティングを一元管理できます。"
 
-  - id: q8
+  - id: q7
     prompt: "ある重要な業務アプリケーションのディザスタリカバリ（DR）計画を策定しています。コストを中程度に抑えつつ、災害発生時には数分以内の RTO で復旧できるよう、別リージョンに最小構成のアプリケーションサーバーと同期済みデータベースを常時稼働させておく DR 戦略はどれですか？"
     choices:
       - "Backup and Restore（バックアップ＆リストア）"
       - "Pilot Light（パイロットライト）"
-      - "Multi-Site Active-Active（マルチサイト アクティブ-アクティブ）"
       - "Warm Standby（ウォームスタンバイ）"
-    answerIndex: 3
+      - "Multi-Site Active-Active（マルチサイト アクティブ-アクティブ）"
+    answerIndex: 2
     explanation: "Warm Standby は本番環境の縮小版（最小構成のアプリ層＋DB）を別リージョンで常時稼働させ、災害時にスケールアウトして数分で復旧する戦略です。Pilot Light はコアデータ（DB）のみ稼働させアプリ層は停止状態です。"
 
-  - id: q9
+  - id: q8
     prompt: "あるサーバーレスアプリケーションでは、多数の AWS Lambda 関数が同時実行されて Amazon RDS for MySQL データベースに接続します。トラフィック急増時にデータベースの最大接続数上限に達し、接続エラーが発生しています。最小限の運用負荷で問題を解決する方法はどれですか？"
     choices:
-      - "Amazon RDS Proxy を導入し、Lambda 関数からの接続先を RDS Proxy エンドポイントに変更する。"
+      - "RDS の自動バックアップウィンドウを無効化する。"
       - "RDS インスタンスの前に Application Load Balancer (ALB) を配置して接続を分散する。"
       - "Lambda 関数のメモリ割り当てを最大（10GB）に引き上げる。"
-      - "RDS の自動バックアップウィンドウを無効化する。"
-    answerIndex: 0
+      - "Amazon RDS Proxy を導入し、Lambda 関数からの接続先を RDS Proxy エンドポイントに変更する。"
+    answerIndex: 3
     explanation: "Amazon RDS Proxy はフルマネージドのコネクションプーリングを提供し、Lambda のようなサーバーレスからの大量同時接続を集約・再利用して DB 負荷と接続枯渇を防ぎます。"
 
-  - id: q10
+  - id: q9
     prompt: "あるハイパフォーマンスコンピューティング（HPC）チームは、数百台の Linux EC2 インスタンスから同時にアクセスでき、サブミリ秒のレイテンシーと毎秒数百 GB のスループット、さらに Amazon S3 とのシームレスなデータ連携が可能な共有ファイルシステムを必要としています。最適なストレージサービスはどれですか？"
     choices:
-      - "Amazon EFS (Standard)"
       - "Amazon FSx for Lustre"
       - "Amazon FSx for Windows File Server"
+      - "Amazon EFS (Standard)"
       - "Amazon EBS (io2 Block Express)"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Amazon FSx for Lustre は HPC や機械学習ワークロード向けに設計された高性能並列ファイルシステムで、サブミリ秒レイテンシー・高スループットに加え、S3 バケットとの直接統合をサポートします。"
 
-  - id: q11
+  - id: q10
     prompt: "ある企業は S3 データレイクに毎日アップロードされる大量の CSV ファイルを Apache Parquet 形式へ自動変換し、スキーマをカタログ化して Amazon Athena で高速かつ低コストに SQL 分析したいと考えています。最も運用負荷の少ないサーバーレスな組み合わせはどれですか？"
     choices:
       - "EC2 インスタンス上で cron スクリプトを実行して変換し、RDS にロードする。"
-      - "Amazon Redshift クラスターを常時稼働させて CSV をロードし、UNLOAD する。"
       - "AWS Glue クローラーで Glue Data Catalog を作成し、AWS Glue ETL ジョブで Parquet へ変換する。"
+      - "Amazon Redshift クラスターを常時稼働させて CSV をロードし、UNLOAD する。"
       - "AWS DataSync を使用して CSV ファイルを Parquet 形式に変換する。"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "AWS Glue はサーバーレス ETL サービスであり、Glue クローラーによるスキーマ自動検出・Glue Data Catalog 登録、および CSV から列指向形式（Parquet）への変換を最小限の運用負荷で実現します。"
 
-  - id: q12
+  - id: q11
     prompt: "ある企業は、VPC に出入りするすべてのネットワークトラフィックをサードパーティ製の仮想ファイアウォールアプライアンス群（IDS/IPS）に通して透過的に検査・自動スケーリングしたいと考えています。最適なロードバランサーはどれですか？"
     choices:
       - "Application Load Balancer (ALB)"
       - "Network Load Balancer (NLB)"
-      - "Classic Load Balancer (CLB)"
       - "Gateway Load Balancer (GWLB)"
-    answerIndex: 3
+      - "Classic Load Balancer (CLB)"
+    answerIndex: 2
     explanation: "Gateway Load Balancer (GWLB) はレイヤー 3 で動作し、GENEVE プロトコルを用いてサードパーティ仮想ネットワークアプライアンス（ファイアウォール、IDS/IPS 等）への透過的なトラフィック転送とスケーリングを実現します。"
 
-  - id: q13
+  - id: q12
     prompt: "ある企業は、不規則で予測困難なアクセスパターンを持つ数 TB のデータを Amazon S3 に保存しています。運用上のオーバーヘッドやデータ取り出し料金を発生させずに、ストレージコストを自動的に最適化したい場合、どの S3 ストレージクラスが最適ですか？"
     choices:
-      - "S3 Intelligent-Tiering"
-      - "S3 One Zone-IA"
       - "S3 Standard-IA"
+      - "S3 One Zone-IA"
       - "S3 Glacier Flexible Retrieval"
-    answerIndex: 0
+      - "S3 Intelligent-Tiering"
+    answerIndex: 3
     explanation: "S3 Intelligent-Tiering はアクセスパターンが不明または変動するデータに対し、アクセス頻度に応じて自動的に最適な階層へ移動し、取り出し料金なしでコストを最適化します。"
 
-  - id: q14
+  - id: q13
     prompt: "ある企業は今後 3 年間、安定したベースラインのコンピューティングワークロードを運用する予定です。現在は Amazon EC2 を使用していますが、1 年以内にインスタンスファミリーを変更したり、一部を AWS Fargate や AWS Lambda へ移行する可能性があります。柔軟性を維持しつつ最大のコスト削減を実現する購入オプションはどれですか？"
     choices:
-      - "標準リザーブドインスタンス（3 年）"
       - "Compute Savings Plans（3 年）"
       - "EC2 Instance Savings Plans（3 年）"
+      - "標準リザーブドインスタンス（3 年）"
       - "オンデマンドキャパシティリザベーション"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "Compute Savings Plans はインスタンスファミリー・サイズ・AZ・リージョン・OS の変更に加え、EC2 から AWS Fargate や AWS Lambda への移行にも自動的に割引が適用される最も柔軟な割引モデルです。"
 
-  - id: q15
+  - id: q14
     prompt: "ある企業は、動画レンダリングの夜間バッチ処理を EC2 上で実行しています。処理は中断されてもチェックポイントから再開できるステートレス設計であり、完了時刻にも柔軟性があります。最もコスト効率の高い EC2 購入オプションはどれですか？"
     choices:
       - "オンデマンドインスタンス"
-      - "Dedicated Hosts（専有ホスト）"
       - "スポットインスタンス"
+      - "Dedicated Hosts（専有ホスト）"
       - "標準リザーブドインスタンス"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "スポットインスタンスは AWS の余剰キャパシティをオンデマンド比最大 90% 割引で利用でき、中断を許容できるバッチ処理やチェックポイント再開可能なワークロードに最もコスト効率が高い選択肢です。"
 
-  - id: q16
+  - id: q15
     prompt: "ある企業は AWS Organizations 配下の複数アカウントで本番ワークロードを運用しています。特定のメンバーアカウントにおいて、開発者が IAM ポリシーで AdministratorAccess を付与されていても、CloudTrail の証跡を削除・停止できないようにし、さらに S3 バケット内の既存ログファイルも一定期間削除不可にしたいと考えています。最も確実な組み合わせはどれですか？"
     choices:
       - "IAM アクセス許可の境界（Permissions Boundary）のみを設定し、S3 バージョニングを有効にする。"
-      - "AWS Config の自動修復で CloudTrail が削除されたら再作成する。"
       - "CloudTrail のイベント履歴（90日）のみを利用し、S3 バケットポリシーで s3:DeleteObject を Deny する。"
       - "AWS Organizations の SCP で cloudtrail:DeleteTrail / StopLogging を明示的に Deny し、ログ保存先 S3 バケットで S3 Object Lock（コンプライアンスモード）を有効にする。"
-    answerIndex: 3
+      - "AWS Config の自動修復で CloudTrail が削除されたら再作成する。"
+    answerIndex: 2
     explanation: "SCP による予防的ガードレール（AdministratorAccess でも上書き不可）と、S3 Object Lock コンプライアンスモード（ルートユーザーでも削除不可）の組み合わせが最も堅牢です。"
 
-  - id: q17
+  - id: q16
     prompt: "ある企業は 2 つのリージョン（東京・大阪）でアクティブ-アクティブの Web アプリを稼働させています。エンドユーザーは固定の 2 つの静的 IP アドレスのみを自社ファイアウォールでホワイトリスト登録する必要があり、かつリージョン障害時には DNS キャッシュ（TTL）の影響を受けずに数秒以内で健全なリージョンへ自動フェイルオーバーさせたいと考えています。最適な構成はどれですか？"
     choices:
-      - "AWS Global Accelerator を作成し、東京・大阪の各 ALB をエンドポイントグループとして登録する。"
       - "Route 53 のレイテンシーベースルーティング＋ヘルスチェックを ALB に向ける。"
-      - "Amazon CloudFront ディストリビューションのオリジングループでフェイルオーバーを設定する。"
       - "各リージョンの ALB に Elastic IP を直接割り当てて Route 53 フェイルオーバーを使う。"
-    answerIndex: 0
+      - "Amazon CloudFront ディストリビューションのオリジングループでフェイルオーバーを設定する。"
+      - "AWS Global Accelerator を作成し、東京・大阪の各 ALB をエンドポイントグループとして登録する。"
+    answerIndex: 3
     explanation: "固定の 2 つの静的 Anycast IP アドレスを提供し、DNS TTL キャッシュの影響を受けずに AWS グローバルネットワーク上で高速リージョンフェイルオーバーできるのは AWS Global Accelerator です。"
 
-  - id: q18
+  - id: q17
     prompt: "ある EC サイトは Amazon DynamoDB を使用しています。通常は毎秒数千リクエストですが、フラッシュセール時に特定商品の参照リクエストが数百万リクエスト/秒まで急増し、読み取りレイテンシーをマイクロ秒レベルに抑えつつ DynamoDB の読み込みキャパシティ消費（RCU）を大幅に削減したいと考えています。アプリケーションの DynamoDB API コードを変更せずに実現する最適なサービスはどれですか？"
     choices:
-      - "Amazon ElastiCache for Redis を導入する。"
       - "Amazon DynamoDB Accelerator (DAX) クラスターを配置する。"
+      - "Amazon ElastiCache for Redis を導入する。"
       - "DynamoDB Global Tables を有効化する。"
       - "DynamoDB Streams と AWS Lambda を連携させる。"
-    answerIndex: 1
+    answerIndex: 0
     explanation: "DAX は DynamoDB API と完全互換のフルマネージドインメモリキャッシュであり、既存の DynamoDB 呼び出しロジックを書き換えることなくマイクロ秒応答と RCU 削減を実現します（ElastiCache はアプリ側のキャッシュロジック実装が必要）。"
 
-  - id: q19
+  - id: q18
     prompt: "プライベートサブネット内の多数の EC2 インスタンスが、毎日数十 TB のデータを同じリージョン内の Amazon S3 バケットへアップロードしています。現在すべてのトラフィックが NAT ゲートウェイを経由しており、NAT ゲートウェイのデータ処理料金が高額になっています。セキュリティを維持したまま転送コストをゼロに近づける最適な変更はどれですか？"
     choices:
       - "NAT ゲートウェイを NAT インスタンス（t3.micro）に置き換える。"
-      - "S3 用の VPC インターフェースエンドポイント（PrivateLink）を作成する。"
       - "S3 用の VPC ゲートウェイエンドポイントを作成し、プライベートサブネットのルートテーブルに関連付ける。"
+      - "S3 用の VPC インターフェースエンドポイント（PrivateLink）を作成する。"
       - "EC2 インスタンスをパブリックサブネットへ移動し、インターネットゲートウェイ経由で接続する。"
-    answerIndex: 2
+    answerIndex: 1
     explanation: "S3 用の VPC ゲートウェイエンドポイントは利用料・データ処理料ともに無料であり、トラフィックも AWS 内部ネットワークにとどまるため、NAT ゲートウェイのデータ処理コストを完全に削減できます。"
 
-  - id: q20
+  - id: q19
     prompt: "ある企業はオンプレミスの 50TB の NFS 共有ファイルを Amazon EFS へ移行したいと考えています。1Gbps の AWS Direct Connect 回線がすでにあり、移行中もオンプレミス側でファイル更新が続くため、最終カットオーバー前に差分のみを高速・自動でスケジュール同期し、ファイル権限やメタデータも保持する必要があります。最適なサービスはどれですか？"
     choices:
       - "AWS Snowball Edge"
-      - "AWS Transfer Family"
       - "AWS Storage Gateway (Volume Gateway)"
       - "AWS DataSync"
-    answerIndex: 3
+      - "AWS Transfer Family"
+    answerIndex: 2
     explanation: "AWS DataSync は Direct Connect 経由での高速オンライン転送、差分スケジュール同期、NFS メタデータ/権限の保持、自動整合性検証をサポートしており、継続更新中の NFS→EFS 移行に最適です。"
+
+  - id: q20
+    prompt: "ある企業は Amazon RDS for PostgreSQL を利用する Web アプリケーションを運用しています。セキュリティ監査の指摘により、データベースの認証情報をコードや環境変数にハードコードするのを廃止し、30 日ごとに自動でパスワードをローテーションする仕組みを最小限の運用負荷で導入したいと考えています。最も適切なサービスはどれですか？"
+    choices:
+      - "Amazon S3 の暗号化バケットに認証情報ファイルを配置し、EC2 起動時にダウンロードする。"
+      - "AWS Systems Manager Parameter Store の SecureString に保存し、手動で定期的に更新する。"
+      - "AWS KMS のカスタマーマネージドキーにパスワードを直接格納し、自動キーローテーションを有効にする。"
+      - "AWS Secrets Manager に認証情報を保存し、RDS 向けの自動ローテーションを有効にする。"
+    answerIndex: 3
+    explanation: "AWS Secrets Manager は Amazon RDS とのネイティブ統合を備えており、Lambda 関数による 30 日ごとの自動パスワードローテーションを最小限の運用負荷で実現できます。Parameter Store には組み込みの自動ローテーション機能がなく、KMS は暗号鍵の管理サービスであり機密文字列の保管場所ではありません。"
+
+  - id: q21
+    prompt: "アカウント A の Amazon S3 バケットにある機密データを、アカウント B の IAM ロールから読み取る必要があります。オブジェクトはアカウント A の AWS KMS カスタマーマネージドキー（SSE-KMS）で暗号化されています。アカウント A の S3 バケットポリシーとアカウント B の IAM ポリシーで s3:GetObject を許可しましたが、アクセス拒否エラーが発生します。追加で必要な設定はどれですか？"
+    choices:
+      - "アカウント A の KMS キーポリシーとアカウント B の IAM ポリシーの両方で、アカウント B のロールに kms:Decrypt 権限を許可する。"
+      - "アカウント B で新しい KMS キーを作成し、S3 バケットのデフォルト暗号化に設定する。"
+      - "アカウント A の S3 バケットでパブリックアクセスブロックを解除する。"
+      - "アカウント A の S3 オブジェクトの暗号化方式を AWS マネージドキー（aws/s3）に変更する。"
+    answerIndex: 0
+    explanation: "SSE-KMS で暗号化されたオブジェクトをクロスアカウントで復号するには、S3 の読み取り権限に加えて、暗号化に使用した KMS カスタマーマネージドキーのキーポリシーと、呼び出し元アカウントの IAM ポリシーの両方で kms:Decrypt を許可する必要があります。AWS マネージドキー（aws/s3）はキーポリシーを変更できないためクロスアカウント共有には使えません。"
+
+  - id: q22
+    prompt: "AWS Organizations で 50 個の AWS アカウントを管理している企業があります。従業員が既存の外部 ID プロバイダー（Microsoft Entra ID）の認証情報を使ってシングルサインオンし、職務に応じた一時的な認証情報で各 AWS アカウントへ安全にアクセスできるようにしたいと考えています。最も推奨されるサービスはどれですか？"
+    choices:
+      - "各 AWS アカウントに従業員ごとの IAM ユーザーを作成し、MFA を強制する。"
+      - "AWS IAM Identity Center を有効化し、外部 ID プロバイダーと連携してアクセス許可セットを割り当てる。"
+      - "Amazon Cognito ユーザープールを作成し、AWS マネジメントコンソールへのログインに利用する。"
+      - "AWS Directory Service の Simple AD を各アカウントに個別構築する。"
+    answerIndex: 1
+    explanation: "AWS IAM Identity Center は AWS Organizations と統合されており、外部 IdP（Entra ID や Okta 等）と連携して複数 AWS アカウントへの SSO と一時認証情報ベースの権限管理（アクセス許可セット）を一元化できます。Cognito は主にエンドユーザー向けアプリの認証サービスです。"
+
+  - id: q23
+    prompt: "ある企業は新規にマルチアカウントの AWS 環境を立ち上げようとしています。セキュリティベストプラクティスに沿ったランディングゾーンを迅速に構築し、新規アカウント払い出しの自動化に加え、予防的ガードレール（SCP）と発見的ガードレール（AWS Config ルール）を一元的に適用・監視できるマネージドサービスはどれですか？"
+    choices:
+      - "AWS CloudFormation StackSets のみを使用する。"
+      - "AWS Service Catalog のみを使用する。"
+      - "AWS Control Tower を使用してランディングゾーンと Account Factory を構成する。"
+      - "AWS Security Hub のみを使用する。"
+    answerIndex: 2
+    explanation: "AWS Control Tower は AWS Organizations、IAM Identity Center、AWS Config、CloudTrail などを統合し、ベストプラクティスに基づくマルチアカウントのランディングゾーンを自動構築します。Account Factory によるアカウント払い出しと、SCP・Config ベースのガードレール管理を一元化できます。"
+
+  - id: q24
+    prompt: "グローバルに展開する金融系 Web サービスは Amazon CloudFront と ALB を使用しています。SQL インジェクションや特定 IP からのボットによる HTTP フラッド攻撃をブロックしつつ、大規模な DDoS 攻撃発生時には 24 時間 365 日の AWS 専任チームによる支援と、攻撃に伴うスケーリング料金のコスト保護も確保したいと考えています。最適な組み合わせはどれですか？"
+    choices:
+      - "ALB のセキュリティグループで 443 番ポート以外のインバウンド通信を拒否する。"
+      - "AWS Shield Standard のみを利用し、VPC のネットワーク ACL で攻撃元 IP を手動でブロックする。"
+      - "Amazon GuardDuty を有効化し、CloudFront のエッジロケーションで直接パケットを遮断させる。"
+      - "AWS WAF を CloudFront に関連付けてマネージドルールとレートベースルールを設定し、AWS Shield Advanced に加入する。"
+    answerIndex: 3
+    explanation: "AWS WAF はレイヤー 7 の SQLi やレートベースの HTTP フラッド防御を提供し、AWS Shield Advanced は大規模 DDoS 対策に加えて AWS Shield Response Team（SRT）による 24/7 サポートと DDoS コスト保護を提供します。GuardDuty は脅威検知サービスであり、直接トラフィックを遮断しません。"
+
+  - id: q25
+    prompt: "ある企業は複数の Amazon S3 バケットに顧客から提出されたドキュメントやログを保存しています。個人情報保護法への準拠のため、バケット内にクレジットカード番号やマイナンバーなどの機密個人データ（PII）が誤って保存されていないかを自動的に検出・分類し、発見時に通知したいと考えています。最適なサービスはどれですか？"
+    choices:
+      - "Amazon Macie"
+      - "Amazon Detective"
+      - "Amazon Inspector"
+      - "AWS Artifact"
+    answerIndex: 0
+    explanation: "Amazon Macie は機械学習とパターンマッチングを用いて、Amazon S3 バケット内の機密データ（PII や金融情報など）を自動的に検出・分類し、EventBridge 等を通じてアラート通知できます。AWS Artifact はコンプライアンスレポート取得サービスです。"
+
+  - id: q26
+    prompt: "ある企業は複数の AWS アカウントで稼働する EC2 インスタンスや IAM 認証情報に対して、暗号通貨マイニングの実行、不審なポートスキャン、異常な API 呼び出しといった脅威を継続的に監視したいと考えています。EC2 へのエージェント導入やネットワーク性能への影響を一切与えずに実現できる最適なサービスはどれですか？"
+    choices:
+      - "Amazon Inspector"
+      - "Amazon GuardDuty"
+      - "AWS Trusted Advisor"
+      - "AWS CloudTrail Insights のみ"
+    answerIndex: 1
+    explanation: "Amazon GuardDuty は AWS CloudTrail イベント、VPC フローログ、DNS ログなどをバックエンドで自動分析し、エージェント不要かつワークロードのパフォーマンス影響なしで脅威を継続的に検知するマネージド脅威検出サービスです。"
+
+  - id: q27
+    prompt: "ある開発チームは Amazon EC2 インスタンス、Amazon ECR にプッシュされたコンテナイメージ、および AWS Lambda 関数に含まれるソフトウェアの既知の脆弱性（CVE）や、EC2 の意図しないネットワーク到達可能性を継続的かつ自動的にスキャンし、リスクスコア付きで優先度付けしたいと考えています。最適なサービスはどれですか？"
+    choices:
+      - "AWS Config"
+      - "AWS Shield Standard"
+      - "Amazon Inspector"
+      - "Amazon Macie"
+    answerIndex: 2
+    explanation: "Amazon Inspector は EC2（SSM エージェント経由）、ECR コンテナイメージ、Lambda 関数を継続的に自動スキャンし、ソフトウェアの脆弱性（CVE）や意図しないネットワーク露出を検出してスコア化します。AWS Config はリソース構成の変更・準拠性評価サービスです。"
+
+  - id: q28
+    prompt: "ある企業は外部の SaaS ベンダーが提供するコスト分析ツールに、自社の AWS アカウント内の特定リソースに対する読み取り専用アクセスを許可する必要があります。長期的なアクセスキーの発行を避けつつ、第三者がベンダーを悪用して自社リソースへ不正アクセスする「混乱した使節（Confused Deputy）」問題も防ぎたい場合、最もセキュアな方法はどれですか？"
+    choices:
+      - "自社アカウントのルートユーザーの MFA デバイスをベンダーと共有する。"
+      - "自社アカウントに読み取り専用の IAM ユーザーを作成し、アクセスキーとシークレットキーをベンダーへ安全に共有する。"
+      - "S3 バケットポリシーで Principal にワイルドカードを指定し、IP アドレス制限のみを適用する。"
+      - "自社アカウントに最小権限の IAM ロールを作成し、信頼ポリシーでベンダーの AWS アカウントと一意の ExternalId 条件を指定する。"
+    answerIndex: 3
+    explanation: "外部 SaaS ベンダーへクロスアカウントアクセスを付与する場合は、一時認証情報を発行する IAM ロール（STS AssumeRole）を使用し、信頼ポリシーにベンダーから指定された一意の sts:ExternalId 条件を設定することで、Confused Deputy 攻撃を防止できます。"
+
+  - id: q29
+    prompt: "ある動画配信サービスは、有料会員のみが Amazon CloudFront 経由で HLS 形式の複数セグメント動画ファイルおよび関連する複数の有料コンテンツを視聴できるようにしたいと考えています。各ファイルごとに URL を書き換えることなく、1 回の認証で対象パス配下の複数プライベートファイルへアクセス制御を行う最適な方法はどれですか？"
+    choices:
+      - "CloudFront の署名付き Cookie を発行し、キャッシュビヘイビアで信頼されたキーグループによるアクセス制限を設定する。"
+      - "CloudFront の署名付き URL をすべてのファイルに対して個別発行する。"
+      - "Amazon S3 の署名付き URL を動画セグメントごとに発行する。"
+      - "S3 バケットポリシーで HTTP Referer ヘッダーを検証する。"
+    answerIndex: 0
+    explanation: "CloudFront の署名付き Cookie を使用すると、URL を変更せずに特定のパス配下にある複数ファイル（HLS の複数動画セグメントなど）へのアクセスを一括制御できます。署名付き URL は単一ファイルへのアクセスや Cookie 非対応クライアント向けです。"
+
+  - id: q30
+    prompt: "ある企業は AWS Transit Gateway で接続された 20 個のスポーク VPC からインターネットへ向かうアウトバウンド通信を、中央の検査用 VPC（Inspection VPC）に集約し、許可されたドメイン名（FQDN）リストに基づくステートフルなフィルタリングと侵入防御（IPS）を実施したいと考えています。AWS マネージドサービスで最小限の運用負荷で実現できる構成はどれですか？"
+    choices:
+      - "各スポーク VPC のセキュリティグループに許可する FQDN を直接登録する。"
+      - "検査用 VPC に AWS Network Firewall を配置し、Transit Gateway のルートテーブルでアウトバウンド通信をファイアウォールエンドポイントへ誘導する。"
+      - "各サブネットのネットワーク ACL に許可ドメイン名のルールを設定する。"
+      - "Transit Gateway に AWS WAF を直接アタッチする。"
+    answerIndex: 1
+    explanation: "AWS Network Firewall は VPC 境界でステートフルな FQDN フィルタリングや Suricata 互換の IPS ルールを実行できるマネージドファイアウォールです。セキュリティグループや NACL はドメイン名フィルタリングや IPS に対応しておらず、AWS WAF は Transit Gateway には直接アタッチできません。"
+
+  - id: q31
+    prompt: "ある企業はオンプレミスのデータセンターと AWS VPC を 10Gbps の AWS Direct Connect 専用接続で結んでおり、ミッションクリティカルな基幹システムを稼働させています。Direct Connect 回線に障害が発生した場合でも自動的に通信を継続し、かつバックアップ経路上のデータも暗号化しつつコストを抑えたいと考えています。最適な構成はどれですか？"
+    choices:
+      - "Direct Connect 接続にパブリック VIF を追加してインターネット経由で手動切替する。"
+      - "AWS Storage Gateway をオンプレミスに設置して回線冗長化を行う。"
+      - "BGP を有効化した AWS Site-to-Site VPN をバックアップ経路として構成し、Direct Connect 障害時に自動フェイルオーバーさせる。"
+      - "Direct Connect の帯域を 100Gbps に増強し、単一回線のまま運用する。"
+    answerIndex: 2
+    explanation: "コストを抑えながら Direct Connect の耐障害性を高める標準的な構成は、BGP 動的ルーティングを用いた AWS Site-to-Site VPN をバックアップ回線として構成することです。通常時は優先度の高い Direct Connect を使用し、障害時には IPSec で暗号化された VPN 経路へ自動的にフェイルオーバーします。"
+
+  - id: q32
+    prompt: "ある企業は東京リージョンの Application Load Balancer（ALB）上で Web サイトを稼働させています。本番環境で障害が発生した場合に、自動的に Amazon S3 でホストされた静的なメンテナンスページへユーザーを切り替えたいと考えています。最も運用負荷の少ない Amazon Route 53 の構成はどれですか？"
+    choices:
+      - "Route 53 の位置情報ルーティングポリシーで日本以外を S3 へ向ける。"
+      - "Route 53 の加重ルーティングポリシーで ALB に 100、S3 に 0 を設定し、障害時に手動変更する。"
+      - "Route 53 の複数値回答ルーティングポリシーで ALB と S3 の両方を返すように設定する。"
+      - "Route 53 のフェイルオーバールーティングポリシーを設定し、プライマリに ALB（ヘルスチェック有効）、セカンダリに S3 静的ウェブサイトを指定する。"
+    answerIndex: 3
+    explanation: "アクティブ-パッシブ構成で障害時に自動的にバックアップサイト（S3 静的メンテナンスページ等）へ切り替えるには、Route 53 のフェイルオーバールーティングポリシーとヘルスチェックの組み合わせが最適です。"
+
+  - id: q33
+    prompt: "あるメディア企業は世界中に Web コンテンツを配信していますが、著作権ライセンス契約により、特定の国からのアクセスに対してはその国向けにローカライズされたコンテンツを返し、契約対象外の国からのアクセスは専用の案内ページへ誘導する必要があります。Amazon Route 53 で使用すべきルーティングポリシーはどれですか？"
+    choices:
+      - "位置情報ルーティング（Geolocation routing）"
+      - "加重ルーティング"
+      - "レイテンシーベースルーティング"
+      - "地理的近接性ルーティング（Geoproximity routing）"
+    answerIndex: 0
+    explanation: "位置情報ルーティング（Geolocation routing）はユーザーの地理的位置（大陸・国・米国州）に基づいてトラフィックを振り分けるため、国別のローカライズ配信や著作権に基づく地域制限に最適です。レイテンシーベースは応答速度が最速のリージョンへ誘導するため国別制限には適しません。"
+
+  - id: q34
+    prompt: "ある EC プラットフォームでは、注文確定イベントが発生した際に「在庫管理」「請求処理」「分析」の 3 つの独立したマイクロサービスへ非同期に通知する必要があります。各サービスは一時的な障害時にもメッセージを取りこぼさずリトライでき、さらに「請求処理」サービスには支払い種別がクレジットカードの注文イベントだけが届くようにしたいです。最適な構成はどれですか？"
+    choices:
+      - "単一の Amazon SQS キューを作成し、3 つのマイクロサービスから同時にポーリングさせる。"
+      - "Amazon SNS トピックに注文イベントを発行し、各マイクロサービス専用の Amazon SQS キューをサブスクライブして、請求処理用サブスクリプションにフィルターポリシーを設定する。"
+      - "Amazon EventBridge の代わりに EC2 上の cron で RDS テーブルを毎分ポーリングする。"
+      - "Amazon Kinesis Data Firehose で各マイクロサービスの HTTP エンドポイントへ直接配信する。"
+    answerIndex: 1
+    explanation: "SNS＋複数 SQS のファンアウトパターンにより、1 つのイベントを複数サービスへ並列かつ耐障害性高く配信できます。さらに SNS サブスクリプションフィルターポリシーを使えば、条件に合致するメッセージのみを特定の SQS キューへ配信できます。単一 SQS では 1 メッセージを 1 コンシューマーしか処理できません。"
+
+  - id: q35
+    prompt: "ある企業は、外部の SaaS パートナー（Zendesk や Stripe など）から送信されるイベントと自社 AWS サービスからのイベントを一元的に受け取り、JSON ペイロードの内容に応じたルールで複数の AWS Lambda 関数や Step Functions へルーティングしたいと考えています。また、障害復旧時に過去のイベントを再処理できるアーカイブおよびリプレイ機能も必要です。最適なサービスはどれですか？"
+    choices:
+      - "Amazon SQS スタンダードキュー"
+      - "Amazon SNS FIFO トピック"
+      - "Amazon EventBridge"
+      - "Amazon MQ"
+    answerIndex: 2
+    explanation: "Amazon EventBridge は SaaS パートナー統合、きめ細かいイベントパターンによるコンテンツベースのルーティング、多数の AWS ターゲット連携、さらにイベントのアーカイブとリプレイ機能をネイティブにサポートしています。"
+
+  - id: q36
+    prompt: "ある金融機関は、ローン審査から本人確認、承認者による手動確認待ち（最大数日間）、融資実行、および途中失敗時の補償トランザクション（ロールバック）までを含む一連のビジネスワークフローをサーバーレスで構築したいと考えています。状態管理とリトライを視覚的かつ確実に制御できる最適なサービスはどれですか？"
+    choices:
+      - "Amazon SQS の遅延キューのみを使用する。"
+      - "AWS Step Functions（エクスプレスワークフロー）"
+      - "単一の AWS Lambda 関数内で sleep 処理を実行する。"
+      - "AWS Step Functions（スタンダードワークフロー）"
+    answerIndex: 3
+    explanation: "AWS Step Functions スタンダードワークフローは最大 1 年間の長時間実行、コールバックトークンを用いた人間の承認待ち、エラーハンドリング・補償処理（Saga パターン）をサポートします。エクスプレスワークフローの最大実行時間は 5 分、Lambda 単体は最大 15 分です。"
+
+  - id: q37
+    prompt: "あるグローバルオンラインゲーム会社は、東京と米国東部の両リージョンにユーザーを抱えています。両リージョンから同じプレイヤープロフィールテーブルに対して低レイテンシーで読み取りおよび書き込みを行えるアクティブ-アクティブ構成を実現し、リージョン間のデータ同期をフルマネージドで行いたいと考えています。最適な構成はどれですか？"
+    choices:
+      - "Amazon DynamoDB Global Tables を東京と米国東部の両リージョンで構成する。"
+      - "Amazon ElastiCache for Redis を単一リージョンで運用する。"
+      - "Amazon RDS for MySQL のクロスリージョンリードレプリカを作成する。"
+      - "Amazon DynamoDB のオンデマンドバックアップを毎日別リージョンへコピーする。"
+    answerIndex: 0
+    explanation: "DynamoDB Global Tables はフルマネージドのマルチリージョン・マルチアクティブ（アクティブ-アクティブ）データベースであり、複数リージョンでのローカル読み書きと自動的な双方向レプリケーションを提供します。RDS のリードレプリカは書き込みを受け付けられません。"
+
+  - id: q38
+    prompt: "ある企業の業務システムでは、大規模災害時に別リージョンへ復旧させる DR 構成を検討しています。RPO は数分以内、RTO は十数分〜数十分以内が許容されており、平常時の待機コストは Warm Standby より低く抑えたいと考えています。別リージョンではデータベースのレプリケーションのみを常時稼働させ、アプリサーバー群は停止しておき、災害時に Auto Scaling で起動する DR 戦略はどれですか？"
+    choices:
+      - "Backup and Restore（バックアップ＆リストア）"
+      - "Pilot Light（パイロットライト）"
+      - "Warm Standby（ウォームスタンバイ）"
+      - "Multi-Site Active-Active（マルチサイト アクティブ-アクティブ）"
+    answerIndex: 1
+    explanation: "Pilot Light はコアとなるデータ層（DB レプリカ等）のみを別リージョンで常時稼働させ、アプリ層は停止または未プロビジョニング状態にしておくことでコストを抑えつつ、災害時にアプリ層を迅速に起動して十数分程度で復旧する戦略です。Warm Standby は最小構成のアプリ層も常時稼働させます。"
+
+  - id: q39
+    prompt: "ある製薬企業は、東京リージョンの Amazon S3 バケットにアップロードされる臨床試験データを、コンプライアンス要件により 99.99% 以上のオブジェクトについて 15 分以内に大阪リージョンの S3 バケットへ確実に複製し、レプリケーション遅延を CloudWatch メトリクスで監視できるようにする必要があります。最適な設定はどれですか？"
+    choices:
+      - "S3 バージョニングのみを有効にし、毎日 AWS DataSync で同期する。"
+      - "S3 同一リージョンレプリケーション（SRR）を有効にする。"
+      - "送信元・送信先バケットでバージョニングを有効化し、S3 クロスリージョンレプリケーション（CRR）と S3 Replication Time Control（S3 RTC）を有効にする。"
+      - "AWS Lambda 関数で S3 イベントを検知して別リージョンへ手動コピーする。"
+    answerIndex: 2
+    explanation: "S3 クロスリージョンレプリケーション（CRR）に S3 Replication Time Control（S3 RTC）を組み合わせることで、新規オブジェクトの 99.99% を 15 分以内に別リージョンへ複製する SLA が提供され、進捗や遅延の CloudWatch メトリクス監視も可能になります。"
+
+  - id: q40
+    prompt: "ある Web アプリケーションは Amazon CloudFront を通じて毎秒数万件のリクエストを処理しています。すべてのリクエストに対して軽量な URL リダイレクト処理と HTTP セキュリティヘッダーの付与を行いたいと考えています。実行レイテンシーをサブミリ秒に抑え、最も低コストでスケーラブルに実現できる機能はどれですか？"
+    choices:
+      - "Amazon API Gateway とリージョナル AWS Lambda 関数を CloudFront の前段に配置する。"
+      - "Lambda@Edge をオリジンリクエストに関連付ける。"
+      - "オリジンの EC2 インスタンス上で Nginx の書き換えルールを処理する。"
+      - "CloudFront Functions をビューワーリクエストおよびビューワーレスポンスに関連付ける。"
+    answerIndex: 3
+    explanation: "CloudFront Functions は CloudFront のエッジロケーションでサブミリ秒で実行され、URL リダイレクトや HTTP ヘッダー操作のような軽量なビューワーリクエスト/レスポンス処理において、Lambda@Edge よりも低レイテンシーかつ約 1/6 の低コストで高スループットに動作します。"
+
+  - id: q41
+    prompt: "ある IoT プラットフォームは、数万台のセンサーから毎秒数万件のテレメトリデータを受信しています。受信したデータを 1 秒未満の低レイテンシーで複数の独立した分析アプリケーション（異常検知、リアルタイムダッシュボード、課金集計）が同時にコンシュームし、各コンシューマーに専用スループットを割り当てたいと考えています。最適な構成はどれですか？"
+    choices:
+      - "Amazon Kinesis Data Streams を構成し、拡張ファンアウト（Enhanced Fan-Out）を有効化する。"
+      - "Amazon SQS スタンダードキューを作成し、複数アプリからポーリングする。"
+      - "Amazon Data Firehose を作成し、S3 へ直接配信する。"
+      - "Amazon S3 バケットへ直接アップロードし、S3 イベント通知で処理する。"
+    answerIndex: 0
+    explanation: "Amazon Kinesis Data Streams はサブ秒のリアルタイムストリーミング取り込みと複数コンシューマーによる並列処理に対応し、拡張ファンアウト（Enhanced Fan-Out）を有効にすることで各コンシューマーに専用の 2MB/秒/シャードのスループットと低レイテンシー配信を提供できます。"
+
+  - id: q42
+    prompt: "ある企業は Web サーバーのアクセスログ（JSON 形式）をリアルタイムに収集し、バッファリング・圧縮および Apache Parquet 形式への自動変換を行ったうえで Amazon S3 データレイクへ保存したいと考えています。シャード管理やスケーリングなどのインフラ運用を一切行わずに実現できる最適なサービスはどれですか？"
+    choices:
+      - "Amazon Kinesis Data Streams（プロビジョンドモード）"
+      - "Amazon Data Firehose"
+      - "Amazon MSK（プロビジョンドクラスター）"
+      - "Amazon EC2 上に構築したセルフマネージド Apache Kafka"
+    answerIndex: 1
+    explanation: "Amazon Data Firehose（旧 Kinesis Data Firehose）はフルマネージドのサーバーレス配信サービスで、シャード管理不要で自動スケーリングし、データ圧縮や JSON から Parquet/ORC への形式変換を行いながら S3 等へ直接配信できます。"
+
+  - id: q43
+    prompt: "あるスタートアップ企業は、Docker コンテナ化したマイクロサービス群を AWS 上で運用したいと考えています。少人数のチームであるため、Kubernetes のコントロールプレーン管理や EC2 ワーカーノードの OS パッチ適用・キャパシティ計画といった運用負荷を完全に排除し、ALB や IAM とのシンプルな統合で自動スケーリングしたい場合、最適なサービスはどれですか？"
+    choices:
+      - "Amazon EC2 上にセルフマネージド Kubernetes を構築する。"
+      - "Amazon EKS（セルフマネージド型ノードグループ）を使用する。"
+      - "Amazon ECS（AWS Fargate 起動タイプ）を使用する。"
+      - "Amazon ECS（EC2 起動タイプ）を使用する。"
+    answerIndex: 2
+    explanation: "Amazon ECS on AWS Fargate はサーバーレスのコンテナ実行環境であり、Kubernetes の運用複雑さや EC2 ノードのパッチ・スケーリング管理を一切不要にし、AWS サービス（ALB、IAM、CloudWatch 等）とシームレスに統合できます。"
+
+  - id: q44
+    prompt: "ある大企業はオンプレミスで運用している NetApp ストレージを AWS へ移行しようとしています。Linux クライアントからの NFS と Windows クライアントからの SMB の両プロトコルで同一データへ同時アクセスする必要があり、さらに既存環境からのデータ同期に NetApp SnapMirror を活用し、シンプロビジョニングや重複排除も維持したいと考えています。最適なサービスはどれですか？"
+    choices:
+      - "Amazon FSx for Lustre"
+      - "Amazon EFS"
+      - "Amazon FSx for Windows File Server"
+      - "Amazon FSx for NetApp ONTAP"
+    answerIndex: 3
+    explanation: "Amazon FSx for NetApp ONTAP は NFS・SMB・iSCSI のマルチプロトコル同時アクセス、NetApp SnapMirror によるオンプレミスからのシームレスなレプリケーション、シンプロビジョニング、データ重複排除・圧縮をフルマネージドで提供します。"
+
+  - id: q45
+    prompt: "ある企業は Windows Server 上で稼働する業務アプリケーションを AWS へ移行します。複数 AZ にまたがる高可用な共有ファイルストレージが必要であり、ネイティブの SMB プロトコル、Active Directory 統合、NTFS アクセス制御リスト（ACL）、および DFS 名前空間のサポートが必須です。最も適切なサービスはどれですか？"
+    choices:
+      - "Amazon FSx for Windows File Server（Multi-AZ デプロイ）"
+      - "Amazon S3 File Gateway"
+      - "Amazon EFS（Standard ストレージクラス）"
+      - "Amazon EBS Multi-Attach ボリューム"
+    answerIndex: 0
+    explanation: "Amazon FSx for Windows File Server は Windows Server ベースのフルマネージド共有ファイルシステムであり、SMB、Active Directory 統合、NTFS ACL、DFS 名前空間をネイティブサポートし、Multi-AZ 構成で高可用性を確保できます。"
+
+  - id: q46
+    prompt: "ある写真・動画投稿プラットフォームは、世界中のユーザーから数 GB サイズのメディアファイルを米国東部リージョンの単一 Amazon S3 バケットへアップロードさせています。遠隔地のユーザーからアップロード速度が遅いという不満が出ています。インフラ構成を大きく変えずにアップロード転送速度を高速化する最適な機能はどれですか？"
+    choices:
+      - "S3 クロスリージョンレプリケーション（CRR）を有効化する。"
+      - "S3 Transfer Acceleration を有効化し、専用エンドポイント経由でマルチパートアップロードを行う。"
+      - "S3 バケットのストレージクラスを S3 One Zone-IA に変更する。"
+      - "Amazon S3 Glacier Instant Retrieval に直接アップロードさせる。"
+    answerIndex: 1
+    explanation: "S3 Transfer Acceleration は世界中にある Amazon CloudFront のエッジロケーションを経由し、AWS の最適化されたグローバルバックボーンネットワークを使って遠隔地からの S3 アップロードを高速化します。マルチパートアップロードと併用することでさらに効果的です。"
+
+  - id: q47
+    prompt: "あるグローバル EC サイトは、東京・フランクフルト・米国東部の 3 リージョンに Web アプリケーションサーバーと Amazon Aurora のリードレプリカを展開しています。世界中のエンドユーザーをネットワーク応答時間が最も短いリージョンの ALB へ自動的にルーティングし、閲覧体験を最適化したい場合、どの Amazon Route 53 ルーティングポリシーを使用すべきですか？"
+    choices:
+      - "フェイルオーバールーティング"
+      - "加重ルーティング"
+      - "レイテンシーベースルーティング"
+      - "シンプルルーティング"
+    answerIndex: 2
+    explanation: "Route 53 のレイテンシーベースルーティングは、ユーザーから各 AWS リージョンまでのネットワーク遅延を測定し、最も低レイテンシーなリージョンのエンドポイント（ALB）へ自動誘導するため、グローバルな応答性能の最適化に最適です。"
+
+  - id: q48
+    prompt: "ある SaaS 企業は、日中の業務時間帯のみ不規則にスパイクが発生し、夜間や週末はほとんどアクセスがない MySQL 互換データベースを運用しています。急激な負荷増加時にダウンタイムなしで数秒以内にきめ細かくスケールアップし、アイドル時には最小キャパシティまで自動的にスケールダウンしてコストを最適化したい場合、最適な構成はどれですか？"
+    choices:
+      - "Amazon EC2 上に MySQL をインストールし、手動でインスタンスタイプを変更する。"
+      - "Amazon RDS for MySQL の最大インスタンスサイズを常時稼働させる。"
+      - "Amazon Redshift プロビジョンドクラスターへ移行する。"
+      - "Amazon Aurora Serverless v2 を採用し、最小・最大 ACU（Aurora Capacity Unit）を設定する。"
+    answerIndex: 3
+    explanation: "Amazon Aurora Serverless v2 は 0.5 ACU 単位のきめ細かいキャパシティ調整を瞬時に行い、トラフィックの急増・急減に合わせて自動スケーリングするため、不規則・間欠的なリレーショナル DB ワークロードのコスト最適化に最適です。"
+
+  - id: q49
+    prompt: "ある企業は多数の EC2 インスタンス、EBS ボリューム、AWS Lambda 関数、および ECS on Fargate サービスを運用していますが、過剰プロビジョニングによるコスト浪費が課題となっています。過去の CloudWatch 使用率メトリクスを機械学習で分析し、最適なインスタンスタイプ（Graviton 移行を含む）やメモリ設定のサイジング推奨事項を自動で取得できるサービスはどれですか？"
+    choices:
+      - "AWS Compute Optimizer"
+      - "AWS Cost and Usage Report（CUR）のみ"
+      - "AWS Budgets"
+      - "AWS License Manager"
+    answerIndex: 0
+    explanation: "AWS Compute Optimizer は CloudWatch メトリクスを機械学習で分析し、EC2、Auto Scaling、EBS、Lambda、ECS on Fargate、RDS などのリソースに対して過剰・過小プロビジョニングを検知し、具体的なライトサイジング推奨を提示します。"
+
+  - id: q50
+    prompt: "AWS Organizations 配下に 40 個のアカウントを持つ企業が、全アカウントに分散した数百個の Amazon S3 バケットの使用状況を一元的に可視化したいと考えています。未完了のマルチパートアップロード、暗号化されていないバケット、アクセス頻度の低い古いバージョンなどを特定し、組織全体のストレージコストを最適化するのに最も適した機能はどれですか？"
+    choices:
+      - "S3 サーバーアクセスログをすべてのバケットで有効化して手動集計する。"
+      - "Amazon S3 Storage Lens の組織レベルダッシュボードを有効化する。"
+      - "AWS CloudTrail のデータイベントを全バケットで有効化する。"
+      - "S3 イベント通知を各バケットに設定して Lambda で集計する。"
+    answerIndex: 1
+    explanation: "Amazon S3 Storage Lens は AWS Organizations 全体にわたる S3 ストレージの使用量・アクティビティメトリクスとコスト最適化（未完了マルチパートアップロードや非現行バージョン等）・データ保護の推奨事項を単一ダッシュボードで可視化できます。"

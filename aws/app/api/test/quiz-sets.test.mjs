@@ -11,14 +11,14 @@ const quizSetsDir = path.resolve(__dirname, '../../../../concept/quiz-sets');
 
 const EXPECTED_SETS = [
   { filename: 'az-900.yaml', id: 'az-900-fundamentals', count: 50, minPerIndex: 10 },
-  { filename: 'az-104.yaml', id: 'az-104-administrator', count: 14, minPerIndex: 3 },
-  { filename: 'az-305.yaml', id: 'az-305-architect', count: 14, minPerIndex: 3 },
+  { filename: 'az-104.yaml', id: 'az-104-administrator', count: 50, minPerIndex: 10 },
+  { filename: 'az-305.yaml', id: 'az-305-architect', count: 50, minPerIndex: 10 },
   { filename: 'aws-clf.yaml', id: 'aws-clf-c02', count: 50, minPerIndex: 10 },
-  { filename: 'aws-aif-c01.yaml', id: 'aws-aif-c01', count: 18, minPerIndex: 4 },
-  { filename: 'aws-saa-c03.yaml', id: 'aws-saa-c03', count: 20, minPerIndex: 5 },
+  { filename: 'aws-aif-c01.yaml', id: 'aws-aif-c01', count: 50, minPerIndex: 10 },
+  { filename: 'aws-saa-c03.yaml', id: 'aws-saa-c03', count: 50, minPerIndex: 10 },
   { filename: 'gcp-essentials.yaml', id: 'gcp-cloud-essentials', count: 50, minPerIndex: 10 },
-  { filename: 'gcp-ace.yaml', id: 'gcp-ace', count: 14, minPerIndex: 3 },
-  { filename: 'gcp-pca.yaml', id: 'gcp-pca', count: 14, minPerIndex: 3 },
+  { filename: 'gcp-ace.yaml', id: 'gcp-ace', count: 50, minPerIndex: 10 },
+  { filename: 'gcp-pca.yaml', id: 'gcp-pca', count: 50, minPerIndex: 10 },
   { filename: 'fe-basic-info.yaml', id: 'ipa-fe-kihon-joho', count: 50, minPerIndex: 10 },
   { filename: 'it-passport.yaml', id: 'ipa-it-passport', count: 50, minPerIndex: 10 },
 ];

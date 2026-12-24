@@ -59,7 +59,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'az-104.yaml',
     format: 'yaml',
-    label: 'AZ-104: Azure Administrator Associate（14問 / 100分・70%）',
+    label: 'AZ-104: Azure Administrator Associate（50問 / 100分・70%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faz-104.yaml',
   },
@@ -68,7 +68,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'az-305.yaml',
     format: 'yaml',
-    label: 'AZ-305: Azure Solutions Architect Expert（14問 / 100分・70%）',
+    label: 'AZ-305: Azure Solutions Architect Expert（50問 / 100分・70%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faz-305.yaml',
   },
@@ -86,7 +86,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'aws-aif-c01.yaml',
     format: 'yaml',
-    label: 'AWS AIF-C01: AI Practitioner（18問 / 90分65問・70%）',
+    label: 'AWS AIF-C01: AI Practitioner（50問 / 90分65問・70%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faws-aif-c01.yaml',
   },
@@ -95,7 +95,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'aws-saa-c03.yaml',
     format: 'yaml',
-    label: 'AWS SAA-C03: Solutions Architect - Associate（20問 / 130分65問・72%）',
+    label: 'AWS SAA-C03: Solutions Architect - Associate（50問 / 130分65問・72%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Faws-saa-c03.yaml',
   },
@@ -113,7 +113,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'gcp-ace.yaml',
     format: 'yaml',
-    label: 'GCP ACE: Associate Cloud Engineer（14問 / 120分50問・70%）',
+    label: 'GCP ACE: Associate Cloud Engineer（50問 / 120分50問・70%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fgcp-ace.yaml',
   },
@@ -122,7 +122,7 @@ export const BUNDLED_SAMPLES = [
     dir: 'quiz-sets',
     filename: 'gcp-pca.yaml',
     format: 'yaml',
-    label: 'GCP PCA: Professional Cloud Architect（14問 / 120分50問・70%）',
+    label: 'GCP PCA: Professional Cloud Architect（50問 / 120分50問・70%）',
     sampleQrPayload:
       'myapp://load?url=https%3A%2F%2Fgithub.com%2FjTakasuRyuji%2Fportfolio-quiz%2Fblob%2Fmain%2Fconcept%2Fquiz-sets%2Fgcp-pca.yaml',
   },

@@ -1,6 +1,6 @@
 id: az-104-administrator
-title: "AZ-104: Azure Administrator Associate（14問）"
-description: "Microsoft Certified: Azure Administrator Associate（AZ-104）2026年試験ガイド準拠の運用実践問題集（全14問）です。Microsoft Entra ID・ストレージ・コンピュート・仮想ネットワーク・監視の5分野をカバーします。"
+title: "AZ-104: Azure Administrator Associate（50問）"
+description: "Microsoft Certified: Azure Administrator Associate（AZ-104）2026年試験ガイド準拠の運用実践問題集（全50問）です。Microsoft Entra ID・ストレージ・コンピュート・仮想ネットワーク・監視の5分野をカバーします。"
 category: "Azure / AZ-104"
 author: "portfolio-quiz"
 version: "1.0"
@@ -150,3 +150,363 @@ questions:
       - "Azure Policy は既存リソースを一切評価しない。"
     answerIndex: 1
     explanation: "Azure Policy の Deny 効果は既存リソースを削除しませんが、コンプライアンス評価で非準拠として報告され、違反する新規作成・更新を防止します。"
+
+  - id: q15
+    prompt: "Microsoft Entra ID で外部パートナー企業（partner.example.com）のユーザーのみを B2B ゲストユーザーとして招待できるようにし、さらにゲストユーザーがテナント内の他ユーザーやグループの一覧を閲覧できないよう制限したいと考えています。最も適切な構成はどれですか？"
+    choices:
+      - "ゲストユーザー全員に Azure RBAC の「閲覧者（Reader）」ロールをサブスクリプションスコープで割り当てる。"
+      - "条件付きアクセスポリシーで全ゲストユーザーのサインインをブロックし、必要に応じて一時アクセスパスを発行する。"
+      - "外部コラボレーション設定で招待を特定のドメイン（partner.example.com）のみに許可し、ゲストユーザーのアクセスを自身のディレクトリオブジェクトのプロパティとメンバーシップのみに制限する。"
+      - "Microsoft Entra ID の既定のセキュリティ設定を無効化し、すべてのゲストアカウントをメンバーアカウントへ変換する。"
+    answerIndex: 2
+    explanation: "Microsoft Entra ID の「外部コラボレーション設定」では、コラボレーション制限により招待可能なドメインをホワイトリスト指定でき、さらに「ゲストユーザーのアクセス」を最も制限の強い設定（自身のオブジェクトのプロパティとメンバーシップのみ）にすることで他ユーザーやグループの列挙を防止できます。"
+
+  - id: q16
+    prompt: "社内の営業部門グループ（Sales-Group）のユーザーのみを対象に、Microsoft Entra ID のセルフサービスパスワードリセット（SSPR）を段階導入し、リセット時に 2 つの認証方法（メールとモバイルアプリ通知）を必須にしたいと考えています。管理センターで必要な設定はどれですか？"
+    choices:
+      - "SSPR を「すべて（All）」で有効化し、条件付きアクセスで営業部門以外のパスワード変更を拒否する。"
+      - "Entra ID の既定のセキュリティ設定を有効にするだけで、Sales-Group 専用の SSPR と 2 要素認証が自動適用される。"
+      - "Sales-Group に「パスワード管理者」ロールを割り当て、各ユーザーが自身のパスワードをリセットできるようにする。"
+      - "SSPR を「選択済み（Selected）」で有効化して対象グループに Sales-Group を指定し、認証方法の「リセットに必要な方法の数」を 2 に設定する。"
+    answerIndex: 3
+    explanation: "SSPR の有効化範囲は「なし」「選択済み」「すべて」から選べます。特定グループへのパイロット導入では「選択済み（Selected）」で対象グループを指定し、認証方法の設定でリセットに必要な方法の数を 2 として利用可能な方法（メール、Microsoft Authenticator 通知など）を有効にします。"
+
+  - id: q17
+    prompt: "グローバル展開する企業の Microsoft Entra ID テナントで、大阪支社のヘルプデスク担当者（User-OsakaAdmin）に対し、大阪支社に所属するユーザーのパスワードリセットとグループ管理のみを委任したいと考えています。東京本社や海外拠点のユーザーには一切変更権限を与えない最小権限の構成はどれですか？"
+    choices:
+      - "「Osaka-AU」という管理単位（Administrative Unit）を作成して大阪支社のユーザーとグループをメンバーに追加し、その管理単位スコープで User-OsakaAdmin に必要な Entra ロールを割り当てる。"
+      - "User-OsakaAdmin にテナントスコープで「ヘルプデスク管理者」ロールを割り当て、監査ログで操作を監視する。"
+      - "大阪支社ユーザーをセキュリティグループに追加し、そのグループに User-OsakaAdmin を所有者として設定する。"
+      - "大阪支社専用のリソースグループを作成し、Azure RBAC の「ユーザーアクセス管理者」ロールを割り当てる。"
+    answerIndex: 0
+    explanation: "Microsoft Entra ID の管理単位（Administrative Unit）は、ユーザー・グループ・デバイスを論理的にまとめるコンテナであり、Entra 組み込みロールの権限スコープを特定の部署や拠点のみに限定できます。Azure RBAC は Azure リソース向けであり、Entra ユーザーのパスワードリセット委任には使えません。"
+
+  - id: q18
+    prompt: "運用オペレーターチームに対し、本番サブスクリプション内の仮想マシンの起動・再起動のみを許可し、VM の削除やサイズ変更は一切許可しないカスタム RBAC ロールを作成しようとしています。JSON 定義の Actions と AssignableScopes の設定として最も適切なものはどれですか？"
+    choices:
+      - "Actions に「Microsoft.Compute/*」を指定し、NotActions に「Microsoft.Compute/virtualMachines/write」のみを指定する。"
+      - "Actions に「Microsoft.Compute/virtualMachines/read」「.../start/action」「.../restart/action」を指定し、AssignableScopes に対象サブスクリプション ID を指定する。"
+      - "Actions に「*/read」のみを指定し、ロック機能で VM の削除を禁止する。"
+      - "DataActions に「Microsoft.Compute/virtualMachines/start/action」を指定し、AssignableScopes を空欄にする。"
+    answerIndex: 1
+    explanation: "カスタム RBAC ロールでは最小権限の原則に基づき、コントロールプレーン操作である Actions に読み取り・起動・再起動の操作を明示し、AssignableScopes に割り当て可能な管理グループ・サブスクリプション・リソースグループを指定します。DataActions はストレージの Blob データ等データプレーン用です。"
+
+  - id: q19
+    prompt: "企業内に本番環境用の Azure サブスクリプションが 8 つ存在し、今後も増える予定です。すべての本番サブスクリプションに対して共通の Azure Policy とセキュリティ監査チームの「閲覧者」RBAC ロールを一括適用し、新規追加される本番サブスクリプションにも自動継承させたい場合、最適な構成はどれですか？"
+    choices:
+      - "ルート管理グループを廃止し、すべてのサブスクリプションを単一のサブスクリプションに統合する。"
+      - "各サブスクリプション内に同名の「Production-RG」リソースグループを作成し、それぞれのリソースグループに手動でポリシーを割り当てる。"
+      - "「Production」管理グループ（Management Group）を作成して本番サブスクリプションを配下に配置し、管理グループスコープで Azure Policy と RBAC ロールを割り当てる。"
+      - "Entra ID の動的デバイスグループを作成し、本番サブスクリプションをメンバーとして追加する。"
+    answerIndex: 2
+    explanation: "管理グループ（Management Group）はサブスクリプションの上位に位置するガバナンス階層です。管理グループに割り当てた Azure Policy や RBAC ロールは配下のすべてのサブスクリプションおよびリソースに自動継承されるため、複数サブスクリプションの一元管理に最適です。"
+
+  - id: q20
+    prompt: "本番用のストレージアカウントと Azure VM が含まれるリソースグループに対し、誤操作防止のため「読み取り専用（ReadOnly）」リソースロックを設定しました。この直後に発生する事象として正しいものはどれですか？"
+    choices:
+      - "ストレージアカウントの削除のみがブロックされ、アクセスキーの取得や VM の再起動は従来どおり実行できる。"
+      - "VM 内の OS 上からのファイル書き込みやデータベース更新まで即座に停止する。"
+      - "「所有者（Owner）」ロールを持つ管理者だけは ReadOnly ロールをバイパスして変更操作を継続できる。"
+      - "ストレージアカウントのアクセスキー一覧取得（listKeys）や VM の起動・再起動・構成変更など、POST/PUT を伴う操作が所有者（Owner）であっても失敗する。"
+    answerIndex: 3
+    explanation: "ReadOnly ロックはすべてのユーザー（所有者を含む）に対してコントロールプレーンの更新系操作（PUT/POST/DELETE）をブロックします。ストレージアカウントの listKeys は POST 操作であるため失敗し、VM の起動・再起動も不可となります。削除のみ防ぎたい場合は CanNotDelete ロックを使用します。"
+
+  - id: q21
+    prompt: "新規作成されるすべての Azure SQL Database に監査設定を自動デプロイしつつ、すでに存在する非準拠のデータベースにも同じ監査設定を遡及適用するため、効果（Effect）が「DeployIfNotExists」の Azure Policy を割り当てました。既存リソースへ適用するために必要な構成と手順はどれですか？"
+    choices:
+      - "ポリシー割り当て時にマネージド ID を作成して必要な RBAC 権限を付与し、割り当て後に修復タスク（Remediation Task）を作成する。"
+      - "ポリシー効果を「Deny」に変更し、既存データベースを一度削除して再作成する。"
+      - "ポリシーを割り当てるだけで既存リソースにも即座に自動デプロイが実行されるため、追加設定は不要である。"
+      - "リソースグループに CanNotDelete ロックを設定してから Azure Advisor で自動修正を実行する。"
+    answerIndex: 0
+    explanation: "DeployIfNotExists（および Modify）効果の Azure Policy は、ARM テンプレートでリソース変更を行うためマネージド ID と適切な RBAC ロールが必要です。新規作成時は自動評価・適用されますが、既存の非準拠リソースへ適用するにはポリシー割り当て後に「修復タスク（Remediation Task）」を手動作成して実行する必要があります。"
+
+  - id: q22
+    prompt: "開発環境サブスクリプションの月額コストを 50 万円以内に抑えるため、Azure Cost Management で予算（Budget）を作成し、実績コストが 80% に達したら担当者へメール通知、予測コストが 100% に達したら開発用 VM を自動停止したいと考えています。正しい実装方法はどれですか？"
+    choices:
+      - "予算の作成画面で「100% 到達時にリソースを自動停止する」チェックボックスを有効にする。"
+      - "予算アラートに実績 80% と予測 100% のしきい値を設定し、予測 100% のしきい値にアクショングループを紐付けて Azure Automation Runbook または Logic Apps から VM を停止する。"
+      - "Azure Policy の Deny 効果で月額利用料が 50 万円を超えたリソースを自動削除する。"
+      - "予算アラートには予測コスト（Forecasted）を設定できないため、実績コスト 100% のメール通知のみ構成する。"
+    answerIndex: 1
+    explanation: "Azure Cost Management の予算機能自体は通知とトリガーの発火のみを行い、直接リソースを停止する機能はありません。実績（Actual）および予測（Forecasted）のしきい値にアクショングループを関連付け、Automation Runbook や Logic Apps、Azure Functions を呼び出すことで VM の自動停止を実現します。"
+
+  - id: q23
+    prompt: "部門別のコスト配賦を正確に行うため、各リソースグループに「CostCenter」タグを付与しましたが、リソースグループ内に作成した VM やストレージアカウントにはそのタグが付いていませんでした。今後作成されるリソースおよび既存リソースに、親リソースグループの CostCenter タグを自動継承させる最適な方法はどれですか？"
+    choices:
+      - "管理グループに CostCenter タグを付与すれば、配下の全リソースへ自動的にコピーされる。"
+      - "リソースグループの「タグの自動継承」トグルをポータル上でオンにする。"
+      - "組み込み Azure Policy「リソースグループからタグを継承する（Modify 効果）」を割り当て、既存リソース向けに修復タスクを実行する。"
+      - "Azure RBAC の「タグ共同作成者」ロールを全ユーザーに付与すれば自動的に継承される。"
+    answerIndex: 2
+    explanation: "Azure では仕様上、リソースグループに付与したタグは子リソースへ自動継承されません。親リソースグループのタグを子リソースへ自動付与・統一するには、Modify 効果を持つ組み込み Azure Policy「リソースグループからタグを継承する」を割り当て、既存リソースには修復タスクを実行します。"
+
+  - id: q24
+    prompt: "Azure Blob Storage の特定コンテナに対し、複数の外部ベンダーへサービス SAS（Service SAS）を発行する運用を行っています。将来的にアクセス権の有効期限を延長したり、特定の SAS だけをストレージアカウントキーをローテーションせずに即座に失効させたりしたい場合、事前に実装すべき機能はどれですか？"
+    choices:
+      - "アカウント SAS を毎回異なる開始時刻で発行する。"
+      - "Blob の不変ストレージ（Immutable Storage）を有効化して SAS の書き換えを防ぐ。"
+      - "ストレージアカウントのファイアウォールで一時的にパブリックアクセスを全許可にする。"
+      - "対象コンテナに保存されたアクセスポリシー（Stored Access Policy）を作成し、そのポリシーに紐付けてサービス SAS を発行する。"
+    answerIndex: 3
+    explanation: "サービス SAS をコンテナ上の「保存されたアクセスポリシー（Stored Access Policy：コンテナあたり最大 5 個）」に関連付けて発行すると、アカウントキーを再生成することなく、ポリシーの変更・削除によって SAS の有効期限変更や即時失効を制御できます。"
+
+  - id: q25
+    prompt: "監査要件のため、Azure Blob Storage のアーカイブ（Archive）アクセス層に保管していた 4 GB のログファイル（audit-2025.zip）を至急読み取る必要が生じました。このファイルを最も短時間で読み取り可能にする手順はどれですか？"
+    choices:
+      - "Blob のアクセス層をホット（Hot）またはクール（Cool）へ変更するか別 Blob へコピーし、リハイドレート優先度に「高（High）」を指定する。"
+      - "ストレージアカウントの冗長性を LRS から GRS に変更すると即座にオンライン化される。"
+      - "アーカイブ層のまま AzCopy で直接ダウンロードを実行すれば、数分で取得できる。"
+      - "ライフサイクル管理ルールを追加して 1 日後にクール層へ移行する設定を行う。"
+    answerIndex: 0
+    explanation: "アーカイブ層の Blob はオフライン状態であり直接読み取りできません。オンライン層（ホット/クール/コールド）への層変更またはコピーによってリハイドレートが必要です。標準優先度は最大 15 時間かかりますが、10 GB 未満の Blob であれば「高（High）」優先度を指定することで通常 1 時間未満で完了します。"
+
+  - id: q26
+    prompt: "汎用 v2（GPv2）ストレージアカウントの Blob コンテナに毎日大量のバックアップデータが保存されます。最終変更から 30 日経過後にクール層、90 日経過後にコールド層、180 日経過後にアーカイブ層へ自動移行し、365 日経過後に自動削除する運用をコードレスで実現する最適な機能はどれですか？"
+    choices:
+      - "Azure File Sync のクラウドの階層化"
+      - "Blob ストレージのライフサイクル管理（Lifecycle Management）ポリシー"
+      - "Azure Backup のアイテムレベル回復"
+      - "Azure Storage Explorer のスケジュール転送"
+    answerIndex: 1
+    explanation: "Blob ライフサイクル管理ポリシーでは、最終変更日や最終アクセス日からの経過日数（daysAfterModificationGreaterThan 等）に基づくルールを定義し、ホット・クール・コールド・アーカイブ層への自動移行や期限切れ Blob の自動削除を運用負荷なく実行できます。"
+
+  - id: q27
+    prompt: "ミッションクリティカルな業務データを格納する Azure Storage アカウントを設計しています。「プライマリリージョン内の単一可用性ゾーン障害に耐えられること」かつ「プライマリリージョン全体が障害で停止した際も、セカンダリリージョンから即座にデータを読み取れること」の 2 要件を満たす冗長オプションはどれですか？"
+    choices:
+      - "GRS（geo 冗長ストレージ）"
+      - "ZRS（ゾーン冗長ストレージ）"
+      - "RA-GZRS（読み取りアクセス geo ゾーン冗長ストレージ）"
+      - "RA-GRS（読み取りアクセス geo 冗長ストレージ）"
+    answerIndex: 2
+    explanation: "RA-GZRS はプライマリリージョン内の 3 つの可用性ゾーンに同期レプリケート（ZRS）しつつ、セカンダリリージョンへ非同期レプリケートを行い、さらにセカンダリエンドポイントからの読み取りアクセス（RA）を常時許可します。RA-GRS はプライマリ内が単一データセンター（LRS）のためゾーン障害要件を満たしません。"
+
+  - id: q28
+    prompt: "オンプレミスの Linux サーバー上にある `/data/reports` ディレクトリから Azure Blob Storage コンテナへ、前回転送以降に新規追加または更新されたファイルだけをコマンドラインから高速に差分同期したいと考えています。最も適切なコマンドとアプローチはどれですか？"
+    choices:
+      - "Azure Portal からブラウザでディレクトリごと毎回全ファイルをアップロードする。"
+      - "Azure Import/Export サービスで物理ハードディスクを毎回 Microsoft データセンターへ郵送する。"
+      - "Azure File Sync エージェントを Linux サーバーにインストールしてクラウド階層化を有効にする。"
+      - "AzCopy の `azcopy sync` コマンドを使用し、Entra ID 認証または SAS トークンで差分同期を実行する。"
+    answerIndex: 3
+    explanation: "`azcopy sync` は送信元と送信先の最終更新タイムスタンプやファイル名を比較し、変更されたファイルのみを差分コピーする高性能 CLI ツールであり、Windows/Linux の両方で動作します。なお Azure File Sync エージェントは Windows Server 専用であり Linux には対応していません。"
+
+  - id: q29
+    prompt: "業務アプリケーションが Azure Blob Storage 上の設定ファイルやドキュメントを頻繁に上書き更新します。アプリ側のバグによる誤った上書きや誤削除が発生しても、以前の任意の状態へ迅速に復元できるようにするため、ストレージアカウントのデータ保護設定で有効化すべき組み合わせはどれですか？"
+    choices:
+      - "Blob のバージョン管理（Versioning）と Blob の論理的な削除（Soft Delete）"
+      - "階層型名前空間（Azure Data Lake Storage Gen2）と SFTP"
+      - "静的 Web サイトホスティングと CORS ルール"
+      - "インフラストラクチャ暗号化とプライベートエンドポイント"
+    answerIndex: 0
+    explanation: "Blob のバージョン管理を有効にすると、Blob が変更または上書きされるたびに以前のバージョンが自動保存されます。さらに Blob の論理的な削除（Soft Delete）を併用することで、誤削除された Blob やバージョンも保持期間内であれば確実に復元できます。"
+
+  - id: q30
+    prompt: "金融規制への準拠のため、Azure Blob Storage コンテナに保存する取引証跡データを 7 年間 WORM（Write-Once, Read-Many）状態で保護し、たとえサブスクリプションの「所有者（Owner）」であっても期間満了まで一切の削除・上書きができないようにしたいと考えています。適切な構成はどれですか？"
+    choices:
+      - "コンテナに「Blob の論理的な削除」を 365 日で設定し、リソースグループに CanNotDelete ロックを付与する。"
+      - "時間ベースの保持ポリシーを 7 年間で作成し、検証後にポリシーを「ロック（Locked）」する。"
+      - "時間ベースの保持ポリシー（Time-based retention policy）を 7 年間で作成し、「ロック解除（Unlocked）」のまま運用する。"
+      - "訴訟ホールド（Legal Hold）のみを設定し、保持期間を 7 年間に指定する。"
+    answerIndex: 1
+    explanation: "不変ストレージ（Immutable Storage）の時間ベース保持ポリシーを「ロック（Locked）」状態にすると、保持期間の短縮や削除ができなくなり、サブスクリプション所有者やストレージアカウント管理者であっても期間満了まで Blob を削除・変更できなくなります（訴訟ホールドには明確な年数指定がありません）。"
+
+  - id: q31
+    prompt: "既存の本番リソースグループ（RG-Prod）には VM-A、VM-B、Storage-A の 3 つのリソースが存在します。管理者が VM-A と新規の VM-C だけを定義した Bicep テンプレートを、デプロイモード「完全（Complete）」で RG-Prod へデプロイした場合、どのような結果になりますか？"
+    choices:
+      - "既存リソースと競合するため、デプロイ自体が事前検証エラーで完全に失敗する。"
+      - "VM-C が新規作成され、テンプレートに含まれない VM-B と Storage-A はそのまま保持される。"
+      - "VM-C が新規作成され VM-A は更新されるが、テンプレートに含まれない VM-B と Storage-A はリソースグループから削除される。"
+      - "RG-Prod 内の全リソースがいったん削除されてから VM-A と VM-C だけが再作成される。"
+    answerIndex: 2
+    explanation: "ARM/Bicep テンプレートのデプロイモードには「増分（Incremental：既定）」と「完全（Complete）」があります。完全モードではテンプレートに明記されていない対象リソースグループ内の既存リソースが削除されるため、既存環境への適用時には細心の注意が必要です。"
+
+  - id: q32
+    prompt: "東日本リージョンで稼働する Web アプリケーション用 Azure VM 群について、単一データセンター全体の電源・冷却・ネットワーク障害が発生してもサービスを継続させ、99.99% の VM 稼働率 SLA を確保したいと考えています。最も適切な配置方式はどれですか？"
+    choices:
+      - "単一の可用性セット（障害ドメイン 3、更新ドメイン 5）に複数台の VM を配置する。"
+      - "単一の VM に Premium SSD マネージドディスクを割り当てる。"
+      - "すべての VM を同一の近接配置グループ（Proximity Placement Group）に配置する。"
+      - "同一リージョン内の複数（2 つ以上）の可用性ゾーン（Availability Zones）に VM を分散配置する。"
+    answerIndex: 3
+    explanation: "可用性ゾーン（Availability Zones）は、同一リージョン内の物理的に独立した電源・冷却・ネットワークを持つデータセンター群です。2 つ以上の可用性ゾーンに複数 VM を分散配置することで、データセンター規模の障害から保護し、99.99% の SLA を達成できます（可用性セットは 99.95%）。"
+
+  - id: q33
+    prompt: "仮想マシンスケールセット（VMSS）を新規構築する際、通常のオンデマンド VM とコスト効率の高い Azure Spot VM を同一スケールセット内で混在させ、さらに必要に応じて複数種類の VM サイズを組み合わせて柔軟に管理したいと考えています。選択すべきオーケストレーションモードはどれですか？"
+    choices:
+      - "フレキシブル（Flexible）オーケストレーションモード"
+      - "可用性セット互換モード"
+      - "均一（Uniform）オーケストレーションモード"
+      - "ステートレス（Stateless）オーケストレーションモード"
+    answerIndex: 0
+    explanation: "VMSS のフレキシブルオーケストレーションモードは、標準的な Azure VM 管理 API を使用しつつスケールセットの自動スケーリング・障害ドメイン分散を提供し、オンデマンド VM と Spot VM の混在や異なる VM サイズの組み合わせなど、均一モードでは対応できない柔軟な構成をサポートします。"
+
+  - id: q34
+    prompt: "セキュリティ要件により、Azure VM の OS ディスク、データディスクだけでなく一時ディスク（Temp Disk）および OS・データディスクのキャッシュも含めてカスタマーマネージドキー（CMK）で暗号化したいと考えています。ただし、ゲスト OS 内に拡張機能をインストールせず VM の CPU オーバーヘッドも避けたい場合、最適な機能はどれですか？"
+    choices:
+      - "Azure Disk Encryption（ADE）を有効化し、BitLocker または DM-Crypt を構成する。"
+      - "ディスク暗号化セット（Disk Encryption Set）で CMK を構成した「ホストでの暗号化（Encryption at Host）」を有効化する。"
+      - "ストレージアカウントのインフラストラクチャ暗号化のみを有効化する。"
+      - "プラットフォームマネージドキー（PMK）による既定のサーバー側暗号化（SSE）のみを使用する。"
+    answerIndex: 1
+    explanation: "「ホストでの暗号化（Encryption at Host）」は、VM が動作する Azure 物理ホスト側で一時ディスクおよびディスクキャッシュを含む全データをエンドツーエンドで暗号化します。ADE のようにゲスト OS 内の CPU リソースを消費せず、ディスク暗号化セットと組み合わせて CMK も利用できます。"
+
+  - id: q35
+    prompt: "稼働中の Azure VM（サイズ：Standard_D4s_v5）に接続されている Standard SSD データディスクの IOPS 不足を解消するため、ディスクの種類（SKU）を Premium SSD へ変更したいと考えています。実行手順として正しいものはどれですか？"
+    choices:
+      - "Standard_D4s_v5 は Premium SSD に非対応のため、まず Standard_D4_v5 へサイズ変更する。"
+      - "VM を稼働させたままディスクの SKU を Premium SSD へオンライン変更する。"
+      - "対象の Azure VM を停止（割り当て解除：Deallocate）してから、データディスクの構成で SKU を Premium SSD に変更し、VM を再起動する。"
+      - "一度ディスクをフォーマットしてデータを削除しなければ SKU は変更できない。"
+    answerIndex: 2
+    explanation: "マネージドディスクの SKU（Standard HDD/SSD と Premium SSD の間など）を変更するには、接続先の VM を停止（割り当て解除）する必要があります。なお名前に「s」が付く Standard_D4s_v5 は Premium ストレージ対応サイズであり、データを保持したまま SKU を変更できます。"
+
+  - id: q36
+    prompt: "Azure App Service で運用中の EC サイトが、毎週末のセール時間帯だけアクセスが急増して応答速度が低下します。平日のコストを抑えつつ、CPU 使用率が 70% を 10 分間超えたら自動でインスタンス数を増やし、負荷が下がったら元の台数へ戻すために必要な構成はどれですか？"
+    choices:
+      - "App Service プランを Basic（B1）に設定し、スケジュールによるスケールアップ（Scale Up）を構成する。"
+      - "デプロイスロットを 3 つ追加し、トラフィックルーティングで 33% ずつ分散する。"
+      - "App Service プランを Free（F1）のままにして、常時接続（Always On）を有効化する。"
+      - "App Service プランを Standard（S1）以上にし、メトリックベースの自動スケールアウト（Scale Out）ルールを構成する。"
+    answerIndex: 3
+    explanation: "負荷に応じたインスタンス数の自動増減は「自動スケールアウト（Autoscale / Scale Out）」で実現でき、Standard（S1）以上の App Service プランが必要です。Basic プランは手動スケールアウトのみで、スケールアップはインスタンスのスペック（vCPU/メモリ）変更を指します。"
+
+  - id: q37
+    prompt: "Azure App Service（Web App）に独自のカスタムドメイン「app.contoso.co.jp」と無料の App Service マネージド証明書をバインドしようとしています。事前要件および DNS レコード構成として正しいものはどれですか？"
+    choices:
+      - "Basic（B1）以上の App Service プランを使用し、DNS に CNAME レコード（または A レコードと所有権検証用の asuid TXT レコード）を登録する。"
+      - "Azure DNS ゾーンへのドメイン移管が必須であり、外部の DNS プロバイダーは一切利用できない。"
+      - "Free（F1）プランのままで利用でき、DNS レコードの追加は不要である。"
+      - "App Service 内に仮想ネットワーク統合を構成し、プライベート DNS ゾーンのみに A レコードを登録する。"
+    answerIndex: 0
+    explanation: "App Service でカスタムドメインと TLS 証明書（マネージド証明書含む）を利用するには Basic（B1）以上のプランが必要です。サブドメインの場合は通常 CNAME レコード（または A レコード＋ドメイン検証用の asuid TXT レコード）を外部または Azure DNS に登録します。"
+
+  - id: q38
+    prompt: "毎日深夜に 15 分間だけ実行される集計バッチ処理を Azure Container Instances（ACI）で実行します。処理が正常終了（終了コード 0）した場合はコンテナをそのまま停止させ、異常終了（終了コード 0 以外）した場合のみ自動で再起動させたい場合、コンテナグループの再起動ポリシー（restartPolicy）に何を指定しますか？"
+    choices:
+      - "Always"
+      - "OnFailure"
+      - "UnlessStopped"
+      - "Never"
+    answerIndex: 1
+    explanation: "ACI の再起動ポリシーには Always（既定：常に再起動）、Never（再起動しない）、OnFailure（終了コードが 0 以外の失敗時のみ再起動）の 3 種類があります。バッチ処理で異常終了時だけリトライしたい場合は OnFailure を指定します。"
+
+  - id: q39
+    prompt: "HTTP API と Azure Service Bus キューのメッセージ数をトリガーにして自動スケーリングし、待機中はインスタンス数を 0 まで自動縮小（スケールトゥゼロ）してコストを最適化しつつ、ブルーグリーンデプロイ用のリビジョン管理とトラフィック分割を Kubernetes のノード管理なしで行いたい場合、最適な Azure サービスはどれですか？"
+    choices:
+      - "Azure Container Instances（ACI）"
+      - "Azure Kubernetes Service（AKS）の標準クラスター"
+      - "Azure Container Apps（ACA）"
+      - "仮想マシンスケールセット（VMSS）"
+    answerIndex: 2
+    explanation: "Azure Container Apps（ACA）はフルマネージドのサーバーレスコンテナーサービスであり、KEDA ベースのイベント駆動スケーリング（HTTP・Service Bus 等）、スケールトゥゼロ、Dapr 統合、リビジョン管理とトラフィック分割を Kubernetes ノード管理なしで提供します。"
+
+  - id: q40
+    prompt: "既存の Azure Kubernetes Service（AKS）クラスターで、現在稼働中の Linux ベースマイクロサービスに加え、.NET Framework を使う Windows Server コンテナーワークロードも同居させたいと考えています。AKS のノードプール設計として正しいものはどれですか？"
+    choices:
+      - "既存のシステムノードプールの OS を Linux から Windows Server へインプレース変更する。"
+      - "システムノードプールを削除し、Windows ノードプールのみで構成する。"
+      - "AKS は 1 つのクラスター内に Linux ノードと Windows ノードを混在できないため、必ず別クラスターを作成する。"
+      - "システムノードプールは Linux のまま維持し、Windows コンテナー用に Windows OS のユーザーノードプール（User Node Pool）を追加する。"
+    answerIndex: 3
+    explanation: "AKS では CoreDNS や metrics-server 等の重要なシステムポッドを実行するため、最低 1 つの Linux ベースのシステムノードプールが必須です。Windows コンテナーを実行する場合は、既存の Linux システムノードプールを維持したまま Windows OS のユーザーノードプールを追加します。"
+
+  - id: q41
+    prompt: "Azure 仮想ネットワーク（VNet）内にアドレス空間 `10.10.2.0/27` のサブネットを作成しました。このサブネット内で Azure VM やプライベートエンドポイントなどのリソースに実際に割り当て可能な IPv4 アドレスの最大数はいくつですか？"
+    choices:
+      - "27 個"
+      - "30 個"
+      - "32 個"
+      - "25 個"
+    answerIndex: 0
+    explanation: "`/27` サブネットの総 IP 数は 32 個（2 の 5 乗）ですが、Azure はすべてのサブネットごとに 5 つの IP アドレス（ネットワークアドレス .0、既定ゲートウェイ .1、Azure DNS マッピング用 .2 と .3、ブロードキャスト .31）を予約します。したがって利用可能数は 32 - 5 = 27 個です。"
+
+  - id: q42
+    prompt: "同一 VNet 内の Web サーバー群とアプリケーションサーバー群の間で通信制御を行う際、VM の追加や IP アドレス変更のたびに NSG（ネットワークセキュリティグループ）のルールを書き換える運用負荷を減らしたいと考えています。最も適切な Azure ネットワーク機能はどれですか？"
+    choices:
+      - "サービスエンドポイント（Service Endpoints）"
+      - "アプリケーションセキュリティグループ（ASG）"
+      - "Azure Route Server"
+      - "ユーザー定義ルート（UDR）"
+    answerIndex: 1
+    explanation: "アプリケーションセキュリティグループ（ASG）を使用すると、Web 層や App 層といった役割ごとに VM の NIC を論理グループ化し、IP アドレスの代わりに ASG 名を NSG の送信元・送信先に指定できます。なお 1 つの ASG に含める NIC は同一 VNet 内に存在する必要があります。"
+
+  - id: q43
+    prompt: "ハブ・アンド・スポーク構成で、スポークサブネットからのインターネット向け通信（`0.0.0.0/0`）をハブ VNet 内のネットワーク仮想アプライアンス（NVA：Linux ファイアウォール VM）経由にするため、ルートテーブル（UDR）を作成してスポークサブネットに関連付けました。しかし通信が NVA で破棄されてしまいます。Azure 側で確認・有効化すべき設定はどれですか？"
+    choices:
+      - "ルートテーブルのネクストホップの種類を「VirtualNetworkGateway」に変更する。"
+      - "スポークサブネットの NSG で既定の「AllowVnetInBound」規則を削除する。"
+      - "NVA 仮想マシンのネットワークインターフェイス（NIC）で「IP 転送（IP forwarding）」を有効化し、さらに NVA の OS 内部でも IP フォワーディングを有効にする。"
+      - "NVA 仮想マシンに Basic SKU のパブリック IP アドレスを 2 つ追加する。"
+    answerIndex: 2
+    explanation: "Azure VM の NIC は既定で自身宛て以外のパケットを破棄します。NVA としてトラフィックを中継・ルーティングさせるには、UDR のネクストホップに「VirtualAppliance」を指定するだけでなく、NVA の Azure NIC 設定およびゲスト OS 内の両方で「IP 転送（IP forwarding）」を有効にする必要があります。"
+
+  - id: q44
+    prompt: "オンプレミス拠点と Site-to-Site VPN で接続された Hub-VNet に VPN Gateway がデプロイされています。新たに作成した Spoke-VNet を Hub-VNet と VNet ピアリング接続し、Spoke-VNet 側に VPN Gateway を追加デプロイすることなく Spoke-VNet の VM からオンプレミスへ通信できるようにしたい場合、ピアリング設定として正しいものはどれですか？"
+    choices:
+      - "Hub-VNet 側と Spoke-VNet 側の両方で「リモートゲートウェイの使用」を有効にする。"
+      - "VNet ピアリングではオンプレミスとの通信を共有できないため、Spoke-VNet にも VPN Gateway を必ず作成する。"
+      - "両側のピアリングで「転送されたトラフィックを許可」のみを有効にすれば、VPN Gateway は自動で共有される。"
+      - "Hub-VNet 側のピアリングで「ゲートウェイ転送を許可（Allow gateway transit）」を有効にし、Spoke-VNet 側のピアリングで「リモートゲートウェイの使用（Use remote gateway）」を有効にする。"
+    answerIndex: 3
+    explanation: "ハブ VNet の VPN/ExpressRoute ゲートウェイをスポーク VNet から共有するには、ゲートウェイを持つハブ側で「ゲートウェイ転送を許可」、スポーク側で「リモートゲートウェイの使用」を有効にします。これによりスポーク側にゲートウェイを重複配置するコストを削減できます。"
+
+  - id: q45
+    prompt: "複数の Azure 仮想ネットワーク（VNet-A、VNet-B）に配置された多数の VM 同士が、独自の社内ドメイン名（例：`db01.corp.internal`）で互いのプライベート IP を名前解決できるようにし、さらに VNet-A に新規作成される VM の A レコードを自動で登録・更新したいと考えています。最も運用負荷の低い構成はどれですか？"
+    choices:
+      - "Azure プライベート DNS ゾーン（corp.internal）を作成し、VNet-A に対して自動登録を有効にした仮想ネットワークリンク、VNet-B に対して通常の仮想ネットワークリンクを構成する。"
+      - "各 VM の `/etc/hosts` または Windows の hosts ファイルを Ansible で毎日配布する。"
+      - "パブリック Azure DNS ゾーンを作成し、各 VM のプライベート IP を手動で A レコード登録する。"
+      - "すべての VM にパブリック IP を割り当て、Azure 既定の `.cloudapp.azure.com` 名を使用する。"
+    answerIndex: 0
+    explanation: "Azure プライベート DNS ゾーンはカスタム DNS サーバーを構築・運用せずに VNet 内の名前解決を提供します。仮想ネットワークリンクを作成し「自動登録（Auto-registration）」を有効にすると、リンクされた VNet 内の VM の作成・IP 変更・削除に応じて DNS レコードが自動管理されます。"
+
+  - id: q46
+    prompt: "パブリック IP アドレスを持たない 3 台の VM をバックエンドプールに配置し、Standard SKU のパブリック Azure Load Balancer の配下で HTTP（TCP 80）サービスを公開しました。しかし正常性プローブがすべて失敗扱いとなり通信が振り分けられません。原因として最も可能性が高いものはどれですか？"
+    choices:
+      - "Standard Load Balancer はバックエンド VM にパブリック IP が必須であるため。"
+      - "サブネットまたは NIC の NSG で、サービスタグ「AzureLoadBalancer」からのインバウンド通信が明示的に拒否されている、またはバックエンド VM の TCP 80 が許可されていないため。"
+      - "バックエンド VM が可用性セットではなく可用性ゾーンに配置されているため。"
+      - "Standard Load Balancer は TCP 80 番ポートの正常性プローブをサポートしていないため。"
+    answerIndex: 1
+    explanation: "Standard Load Balancer は既定でセキュア（閉鎖的）な設計であり、バックエンド VM に適用された NSG で必要なトラフィックと正常性プローブ（送信元 IP `168.63.129.16` / サービスタグ `AzureLoadBalancer`）が許可されている必要があります。なおバックエンド VM 自体にパブリック IP は不要です。"
+
+  - id: q47
+    prompt: "単一のパブリック IP アドレスを使用して `shop.contoso.com` と `blog.contoso.com` の 2 つの HTTPS Web サイトを別々のバックエンドプールへ振り分け、さらに SSL/TLS 終端と Cookie ベースのセッションアフィニティを実現したい場合、最適な構成はどれですか？"
+    choices:
+      - "Azure Traffic Manager をデプロイし、地理的ルーティング方式を構成する。"
+      - "Azure Standard Load Balancer をデプロイし、TCP 443 の負荷分散規則を 2 つ作成する。"
+      - "Azure Application Gateway をデプロイし、ホスト名ごとにマルチサイトリスナー（Multi-site Listener）とルーティング規則を構成する。"
+      - "Azure NAT Gateway をデプロイし、送信規則でホスト名ベース振り分けを設定する。"
+    answerIndex: 2
+    explanation: "Azure Application Gateway は L7（HTTP/HTTPS）ロードバランサーであり、HTTP Host ヘッダーに基づくマルチサイトホスティング、TLS 終端、Cookie ベースのアフィニティを単一パブリック IP 上で提供します。L4 の Load Balancer や DNS ベースの Traffic Manager では HTTP ホスト名や Cookie を解釈できません。"
+
+  - id: q48
+    prompt: "ある Azure VM（VM-App01）から外部データベースサーバー（`10.50.10.25:1433`）への TCP 接続がタイムアウトしています。NSG ルールだけでなく、UDR（ルーティング）、VNet ピアリング、ホップごとのレイテンシを含めて実際の接続可否を包括的に診断したい場合、Azure Network Watcher のどの機能を使用しますか？"
+    choices:
+      - "IP フロー検証（IP flow verify）のみを実行する。"
+      - "Azure Advisor のパフォーマンス推奨事項を確認する。"
+      - "トポロジ（Topology）ビューで VNet の構成図を表示する。"
+      - "接続のトラブルシューティング（Connection troubleshoot）を実行する。"
+    answerIndex: 3
+    explanation: "Network Watcher の「接続のトラブルシューティング（Connection troubleshoot）」は、送信元 VM から指定した宛先 IP/FQDN・ポートへの直接 TCP/ICMP 接続チェックを行い、到達可否・遅延・ホップ経路・ブロックしている NSG や UDR の問題を包括的に特定できます。IP フロー検証は NSG 評価に特化した機能です。"
+
+  - id: q49
+    prompt: "Azure Monitor で複数の Linux/Windows VM の過去 30 日分の OS イベントログとサインイン失敗履歴を横断検索し、IP アドレス別の失敗回数を集計してグラフ化したいと考えています。最も適切なデータストアとクエリ手法はどれですか？"
+    choices:
+      - "Log Analytics ワークスペースへログを収集し、Kusto クエリ言語（KQL）で集計クエリを実行する。"
+      - "Azure Activity Log の画面から OS 内部のイベントログを検索する。"
+      - "Azure Monitor メトリックスエクスプローラーで数値時系列データを集計する。"
+      - "Azure Service Health の正常性履歴から失敗回数を抽出する。"
+    answerIndex: 0
+    explanation: "Azure Monitor メトリックは数値の時系列データ（CPU 使用率等）のリアルタイム監視向けであり、テキストを含む OS イベントログや詳細な集計分析には Log Analytics ワークスペースと KQL（Kusto Query Language）を使用します。Activity Log はコントロールプレーン操作の履歴であり OS 内部ログは含みません。"
+
+  - id: q50
+    prompt: "50 台の Azure VM（Windows および Linux）から、Windows セキュリティイベントログと Linux Syslog の特定ファシリティだけをフィルタリングして中央の Log Analytics ワークスペースへ収集したいと考えています。Microsoft が推奨する最新のエージェントと収集定義の組み合わせはどれですか？"
+    choices:
+      - "レガシーの Log Analytics エージェント（MMA/OMS）を各 VM へ手動インストールする。"
+      - "Azure Monitor エージェント（AMA）を各 VM にデプロイし、データ収集ルール（DCR：Data Collection Rule）を作成して対象 VM とワークスペースを関連付ける。"
+      - "Network Watcher エージェントをデプロイし、NSG フローログ経由で OS イベントを転送する。"
+      - "Azure 診断拡張機能（WAD/LAD）のみを使用し、全ログをストレージアカウントへ保存する。"
+    answerIndex: 1
+    explanation: "レガシーの MMA/OMS エージェントは廃止され、現在は Azure Monitor エージェント（AMA）とデータ収集ルール（DCR）の組み合わせが標準です。DCR を用いることで、収集対象のイベント種別や XPath フィルタ、送信先ワークスペースを複数 VM に対して一元管理・最適化できます。"

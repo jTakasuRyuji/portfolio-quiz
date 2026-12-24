@@ -1,6 +1,6 @@
 id: gcp-ace
-title: "GCP ACE: Associate Cloud Engineer（14問）"
-description: "Google Cloud Associate Cloud Engineer（ACE）2026年試験ガイド準拠の実践問題集（全14問）です。gcloud CLI・GKE・Cloud Run・VPC・IAM・Cloud Logging/Monitoringの運用スキルを問います。"
+title: "GCP ACE: Associate Cloud Engineer（50問）"
+description: "Google Cloud Associate Cloud Engineer（ACE）2026年試験ガイド準拠の実践問題集（全50問）です。gcloud CLI・GKE・Cloud Run・VPC・IAM・Cloud Logging/Monitoringの運用スキルを問います。"
 category: "GCP / ACE"
 author: "portfolio-quiz"
 version: "1.0"
@@ -150,3 +150,363 @@ questions:
       - "Binary Authorization"
     answerIndex: 1
     explanation: "Pod のレプリカ数を増減するのが HPA、Pending Pod に応じて VM ノード数自体を自動増減するのが Cluster Autoscaler です。"
+
+  - id: q15
+    prompt: "ある企業では、営業部・開発部・経理部の 3 部門がそれぞれ複数の Google Cloud プロジェクトを運用しています。部門ごとに異なる IAM ポリシーや組織のポリシーを一括適用し、将来のプロジェクト追加時にも自動的に継承させたい場合、リソース階層をどのように設計すべきですか？"
+    choices:
+      - "請求先アカウントを部門ごとに分割すれば、IAM ポリシーも自動的に部門単位で分離・継承される"
+      - "単一のプロジェクト内に部門ごとの VPC ネットワークを作成し、IAM ロールをネットワーク単位で付与する"
+      - "組織（Organization）配下に部門ごとのフォルダ（Folder）を作成し、各プロジェクトを該当フォルダ配下に配置する"
+      - "すべてのプロジェクトに部門名のラベルを付与し、組織のポリシーをラベル条件で適用する"
+    answerIndex: 2
+    explanation: "Google Cloud のリソース階層は「組織 → フォルダ → プロジェクト → リソース」です。フォルダを使って部門や環境（本番・開発）ごとにプロジェクトをグループ化することで、IAM ポリシーや組織のポリシー（Organization Policy）を配下プロジェクトへ一貫して継承できます。"
+
+  - id: q16
+    prompt: "開発用プロジェクトの月額費用が予算の 100% に達した際、自動的に課金の上限超過を防ぐため、プロジェクトと請求先アカウントのリンクをプログラムで解除したいと考えています。Cloud Billing の予算（Budget）機能と組み合わせて実装すべき構成はどれですか？"
+    choices:
+      - "Cloud Billing の予算設定で「上限到達時に自動停止」チェックボックスを有効にする"
+      - "BigQuery の課金エクスポートテーブルにトリガーを設定し、予算超過時にプロジェクトを削除する"
+      - "Cloud Monitoring の稼働時間チェックで月額コストを監視し、しきい値超過時に Compute Engine の電源を切る"
+      - "予算アラートの通知先として Pub/Sub トピックを指定し、そのトピックをトリガーに Cloud Run functions で Cloud Billing API を呼び出して課金リンクを解除する"
+    answerIndex: 3
+    explanation: "Cloud Billing の予算機能単体ではメール通知のみで、リソースの利用停止や課金上限の強制は行われません。自動制御を行うには、予算アラートを Pub/Sub トピックに連携し、Cloud Run functions 等から Cloud Billing API を呼び出して請求リンクを解除する構成が推奨されます。"
+
+  - id: q17
+    prompt: "複数のサービスが同居する共有プロジェクトにおいて、Compute Engine VM、Persistent Disk、Cloud Storage バケットのコストを「チーム名」や「アプリ名」ごとに分類し、Cloud Billing レポートや BigQuery エクスポートで集計したい場合、各リソースに設定すべきものはどれですか？"
+    choices:
+      - "ラベル（Labels）のキーと値のペア"
+      - "プロジェクトのカスタムメタデータ（Custom Metadata）"
+      - "ネットワークタグ（Network Tags）"
+      - "VPC ファイアウォールのターゲットサービスアカウント"
+    answerIndex: 0
+    explanation: "ラベル（Labels）はリソースに付与するキー・バリュー形式のメタデータで、Cloud Billing の課金データや BigQuery エクスポートに自動的に含まれるため、コスト配分（チャージバック）に最適です。ネットワークタグはファイアウォールやルーティング用途であり、課金集計には使えません。"
+
+  - id: q18
+    prompt: "クラウドエンジニアがローカル PC の `gcloud` CLI を使って、「開発環境（アカウント A、プロジェクト dev-proj、ゾーン asia-northeast1-a）」と「本番環境（アカウント B、プロジェクト prod-proj、ゾーン asia-northeast1-b）」を頻繁に切り替えながら作業します。設定ミスを防ぎつつ最も効率的に切り替える方法はどれですか？"
+    choices:
+      - "作業のたびに `gcloud init` を対話形式で最初から実行し直す"
+      - "`gcloud config configurations create` で環境ごとの名前付き構成を作成し、`gcloud config configurations activate` で切り替える"
+      - "コマンド実行のたびに毎回 `--account`、`--project`、`--zone` の全フラグを手動入力する"
+      - "環境ごとに別々の OS ユーザーを作成し、切り替えるたびにログインし直す"
+    answerIndex: 1
+    explanation: "`gcloud config configurations` を使うと、アカウント・プロジェクト・デフォルトリージョン/ゾーンなどの設定セットを複数保存でき、`gcloud config configurations activate 構成名` で安全かつ即座に切り替えられます。"
+
+  - id: q19
+    prompt: "運用チームは、本番プロジェクトに対する定常変更作業を個人の管理者権限ではなく、最小権限の専用サービスアカウントの権限で `gcloud` CLI から実行したいと考えています。長期的な JSON キーファイルを発行せずにこれを実現する推奨方法はどれですか？"
+    choices:
+      - "サービスアカウントに `roles/owner` を付与し、Cloud Shell から自動認証させる"
+      - "サービスアカウントの JSON キーを作成してローカル PC に保存し、`gcloud auth activate-service-account` で認証する"
+      - "ユーザーにそのサービスアカウントに対する `roles/iam.serviceAccountTokenCreator` を付与し、`gcloud` コマンド実行時に `--impersonate-service-account` フラグを使用する"
+      - "ユーザーアカウント自体をサービスアカウントのグループメンバーに追加する"
+    answerIndex: 2
+    explanation: "サービスアカウントの権限借用（Impersonation）では、ユーザーに `roles/iam.serviceAccountTokenCreator` を付与し、`--impersonate-service-account` で一時的な短命トークンを取得します。静的 JSON キーの漏洩リスクを完全に排除できる Google Cloud のベストプラクティスです。"
+
+  - id: q20
+    prompt: "セキュリティ要件として、「開発フォルダ配下のすべてのプロジェクトにおいて、たとえプロジェクトオーナーであっても Compute Engine VM に外部 IP アドレスを付与できないようにする」必要があります。最も確実な設定方法はどれですか？"
+    choices:
+      - "各プロジェクトのデフォルト VPC からインターネットゲートウェイを削除する"
+      - "各プロジェクトに優先度 100 の下り（外向き）拒否ファイアウォールルールを作成する"
+      - "プロジェクトオーナーから `roles/compute.networkAdmin` を剥奪する"
+      - "開発フォルダに対して組織のポリシー制約 `constraints/compute.vmExternalIpAccess` を適用し、外部 IP の付与をすべて拒否する"
+    answerIndex: 3
+    explanation: "組織のポリシー（Organization Policy Service）の制約 `constraints/compute.vmExternalIpAccess` をフォルダレベルで設定すると、配下の全プロジェクトで外部 IP を持つ VM の作成を強制的に禁止できます。IAM 権限（Owner を含む）より上位のガードレールとして機能します。"
+
+  - id: q21
+    prompt: "新規作成した Google Cloud プロジェクトで `gcloud compute instances create` を実行したところ、「Compute Engine API has not been used in project ... or it is disabled」というエラーが発生しました。この問題を CLI で解決する正しいコマンドはどれですか？"
+    choices:
+      - "`gcloud services enable compute.googleapis.com`"
+      - "`gcloud projects enable-api compute.googleapis.com`"
+      - "`gcloud compute api activate`"
+      - "`gcloud config set api/compute enabled`"
+    answerIndex: 0
+    explanation: "Google Cloud プロジェクトで各種 API を有効化するには、`gcloud services enable サービス名`（Compute Engine の場合は `compute.googleapis.com`）を実行します。`gcloud services list --enabled` で有効化済み API を確認できます。"
+
+  - id: q22
+    prompt: "各開発チームのリーダーに対し、「新規プロジェクトの作成」と「既存の会社共有請求先アカウントへのプロジェクト紐づけ」のみを許可したいと考えています。ただし、請求先アカウントの支払い方法変更や他プロジェクトの請求設定変更は許可したくありません。最小権限で付与すべきロールの組み合わせはどれですか？"
+    choices:
+      - "組織レベルで `roles/owner` のみを付与する"
+      - "請求先アカウントに `roles/billing.user`、対象フォルダに `roles/resourcemanager.projectCreator` を付与する"
+      - "請求先アカウントに `roles/billing.viewer`、フォルダに `roles/resourcemanager.projectCreator` を付与する"
+      - "請求先アカウントに `roles/billing.admin`、フォルダに `roles/editor` を付与する"
+    answerIndex: 1
+    explanation: "`roles/billing.user`（請求先アカウントユーザー）はプロジェクトを請求先アカウントへリンクする権限のみを持ち、請求設定の変更権限は持ちません。これと `roles/resourcemanager.projectCreator` を組み合わせることで最小権限の原則を満たせます。"
+
+  - id: q23
+    prompt: "動画ファイルのトランスコード処理を行うステートレスなバッチワークロードを Compute Engine で実行します。処理が途中で中断されてもチェックポイントから再開でき、実行時間の制約も緩いため、コンピューティングコストを最大限に削減したい場合、最適な VM オプションはどれですか？"
+    choices:
+      - "単一テナントノード（Sole-tenant node）上の VM"
+      - "確約利用割引（CUD）を適用したオンデマンド VM"
+      - "Spot VM（スポット VM）"
+      - "Confidential VM（コンフィデンシャル VM）"
+    answerIndex: 2
+    explanation: "Spot VM は通常の VM と比べて最大 60〜91% の割引料金で利用できます。Google Cloud がキャパシティを回収する際に 30 秒前通知でプリエンプト（停止・削除）される可能性があるため、中断に耐性のあるフォールトトレラントなバッチ処理に最適です。"
+
+  - id: q24
+    prompt: "既存の商用ソフトウェアのライセンス規約（BYOL: Bring Your Own License）および厳格なコンプライアンス要件により、Compute Engine VM を他社顧客と物理ホストを共有しない専有ハードウェア上で稼働させる必要があります。選択すべき構成はどれですか？"
+    choices:
+      - "Shielded VM（シールド VM）を有効化した汎用マシンタイプ"
+      - "カスタムマシンタイプを作成し、vCPU とメモリを最大値に設定する"
+      - "共有 VPC（Shared VPC）内のプライベートサブネットに VM を配置する"
+      - "単一テナントノード（Sole-tenant nodes）を作成し、ノードグループ上に VM を配置する"
+    answerIndex: 3
+    explanation: "単一テナントノード（Sole-tenant nodes）は、プロジェクト専用に物理的な Compute Engine サーバーを割り当てる機能です。物理ホスト単位の分離が必要なコンプライアンス要件や、物理コア単位の BYOL ライセンス要件を満たす際に使用します。"
+
+  - id: q25
+    prompt: "データレイク用の Cloud Storage バケットには数百万個のオブジェクトが格納されており、オブジェクトごとにアクセス頻度が不規則かつ予測不能に変化します。管理者がライフサイクルルールを手動でチューニングすることなく、アクセスパターンに応じて自動的に最適なストレージクラスへ移行させたい場合、有効にすべき機能はどれですか？"
+    choices:
+      - "Autoclass（オートクラス）"
+      - "バケットロック（Bucket Lock）"
+      - "オブジェクトのバージョン管理（Object Versioning）"
+      - "均一なバケットレベルのアクセス（Uniform bucket-level access）"
+    answerIndex: 0
+    explanation: "Cloud Storage の Autoclass は、オブジェクトごとの最終アクセス日時に基づいて Standard / Nearline / Coldline / Archive クラス間を自動で双方向移行（アクセスされたら Standard へ戻す）する機能です。アクセス頻度が予測しにくいデータセットのコスト最適化に最適です。"
+
+  - id: q26
+    prompt: "毎晩 2 時に Cloud Storage の CSV ファイルを読み込み、データクレンジングして BigQuery へロードするコンテナ化バッチスクリプトがあります。処理時間は約 25 分かかり、HTTP リクエストを待ち受ける必要はありません。サーバー管理を最小化しつつ最も適切に実行できるサービスはどれですか？"
+    choices:
+      - "Cloud Run サービス（HTTP エンドポイント）にタイムアウト 15 分を設定する"
+      - "Cloud Run ジョブ（Cloud Run Jobs）としてデプロイし、Cloud Scheduler から定期実行する"
+      - "App Engine スタンダード環境で常駐インスタンスを起動する"
+      - "Compute Engine のスタンドアロン VM を 24 時間常時起動し、cron で実行する"
+    answerIndex: 1
+    explanation: "Cloud Run ジョブは HTTP リクエストを待機せず、コンテナを実行して処理完了後に自動終了するサーバーレスバッチ実行環境です（最大タスクタイムアウトは 24 時間以上設定可能）。Cloud Scheduler と組み合わせることで、サーバー管理不要で安全に夜間バッチを実行できます。"
+
+  - id: q27
+    prompt: "数百万台の IoT センサーから毎秒数十万件の時系列テレメトリデータを受信・書き込みし、デバイス ID とタイムスタンプをキーとした 10 ミリ秒未満の超低レイテンシな読み取りをペタバイト規模で実現したい場合、最適な Google Cloud データベースサービスはどれですか？"
+    choices:
+      - "Firestore（ネイティブモード）"
+      - "Cloud SQL for PostgreSQL"
+      - "Cloud Bigtable"
+      - "Cloud Storage（Archive クラス）"
+    answerIndex: 2
+    explanation: "Cloud Bigtable はペタバイト規模のワイドカラム NoSQL データベースで、1 桁ミリ秒の低レイテンシと超高スループットの書き込み・単一キー検索に優れています。IoT 時系列データ、金融ティックデータ、広告配信などのワークロードに最適です。"
+
+  - id: q28
+    prompt: "iOS・Android モバイルアプリと Web アプリの間でユーザーデータやチャット状態をリアルタイムに同期し、モバイル端末がオフラインの間もローカルキャッシュで読み書きを継続してオンライン復帰時に自動同期したい場合、最適なデータベースはどれですか？"
+    choices:
+      - "Cloud Spanner"
+      - "Memorystore for Redis"
+      - "BigQuery"
+      - "Firestore（ネイティブモード）"
+    answerIndex: 3
+    explanation: "Firestore（ネイティブモード）は、モバイル・Web SDK によるリアルタイムリスナー同期とオフラインデータ永続化機能を標準で備えたサーバーレスのドキュメント型 NoSQL データベースです。"
+
+  - id: q29
+    prompt: "オンプレミス環境（使用中 CIDR: `10.128.0.0/16`）と将来的に Cloud VPN で接続する予定の VPC ネットワークを新規作成します。IP アドレスの重複を防ぎつつ、将来のサーバー増加時にダウンタイムなしでサブネットの IP 範囲を拡張できるようにするための正しい設計・運用方針はどれですか？"
+    choices:
+      - "カスタムモード（Custom mode）VPC を作成して重複しない CIDR を割り当て、拡張が必要になった際は `gcloud compute networks subnets expand-ip-range` で無停止拡張する"
+      - "カスタムモード（Custom mode）VPC を作成し、IP 不足時は既存サブネットを削除して新しい CIDR で再作成する"
+      - "自動モード（Auto mode）VPC を作成し、重複したサブネットのみ後から削除する"
+      - "レガシーネットワークを作成し、必要なタイミングでサブネットを追加する"
+    answerIndex: 0
+    explanation: "自動モード VPC は `10.128.0.0/9` を使用するためオンプレミスと重複します。本番・ハイブリッド構成ではカスタムモード VPC を選択するのが鉄則です。また VPC サブネットのプライマリ IP 範囲は `expand-ip-range` コマンドで稼働中の VM を止めずに拡張（プレフィックス長を短くする）できます。"
+
+  - id: q30
+    prompt: "Compute Engine VM を `gcloud compute instances create` コマンドで起動する際、初回の OS 起動時にローカルにあるシェルスクリプト `install-nginx.sh` を自動実行して Web サーバーをセットアップしたい場合、指定すべきフラグはどれですか？"
+    choices:
+      - "`--boot-script=install-nginx.sh`"
+      - "`--metadata-from-file=startup-script=install-nginx.sh`"
+      - "`--scopes=startup-script:install-nginx.sh`"
+      - "`--custom-init=install-nginx.sh`"
+    answerIndex: 1
+    explanation: "ローカルファイルを Compute Engine VM の起動スクリプト（スタートアップスクリプト）として渡す場合は、`--metadata-from-file=startup-script=ファイルパス` を使用します。Cloud Storage 上のスクリプトを使う場合は `--metadata=startup-script-url=gs://...` を指定します。"
+
+  - id: q31
+    prompt: "レガシーな業務アプリケーションを Compute Engine で高可用性化するため、マネージドインスタンスグループ（MIG）を使用したいと考えています。ただしこのアプリは、障害による自動修復（Autohealing）や再作成が発生しても、各 VM の「インスタンス名」「永続ディスクのデータ」「内部 IP アドレス」を保持する必要があります。構成すべき MIG の種類はどれですか？"
+    choices:
+      - "非マネージドインスタンスグループを作成し、自動修復ポリシーを有効にする"
+      - "ステートレス MIG（Stateless MIG）を作成し、オートスケーリングを有効にする"
+      - "ステートフル MIG（Stateful MIG）を構成し、ステートフルディスクおよびステートフル内部 IP を設定する"
+      - "Spot VM を用いたリージョン型ステートレス MIG を構成する"
+    answerIndex: 2
+    explanation: "ステートフル MIG を使用すると、インスタンスの再作成・自動修復・アップデート時にも、VM 名、アタッチされた永続ディスク（データ保持）、内部/外部 IP アドレス、メタデータを個別のインスタンス単位で維持できます。"
+
+  - id: q32
+    prompt: "少人数の開発チームが Kubernetes 上でマイクロサービスを運用します。ノードのマシンタイプ選定、ノードプールのスケーリング、OS パッチ適用、セキュリティ強化といったインフラ管理を Google に完全に任せ、実際に稼働している Pod のリソース要求量に対してのみ課金されるようにしたい場合、どの GKE 動作モードを選択すべきですか？"
+    choices:
+      - "GKE Standard モード（ゾーンクラスター）"
+      - "GKE Standard モード（手動スケーリングの単一ノードプール）"
+      - "Compute Engine 上に kubeadm で構築したセルフマネージド Kubernetes"
+      - "GKE Autopilot モード"
+    answerIndex: 3
+    explanation: "GKE Autopilot モードは、コントロールプレーンだけでなくワーカーノードのプロビジョニング・スケーリング・アップグレード・セキュリティ設定も Google がフルマネージドで管理し、Pod の vCPU・メモリ・エフェメラルストレージ単位で課金されます。"
+
+  - id: q33
+    prompt: "GKE Standard クラスターで稼働中のワークロードを、既存の `e2-standard-4` ノードプールから新しい `n2-standard-4` ノードプールへダウンタイムを最小限に抑えて移行したいと考えています。正しい手順はどれですか？"
+    choices:
+      - "新しいノードプールを作成し、旧ノードに対して `kubectl cordon` と `kubectl drain` を実行して Pod を安全に移行した後、旧ノードプールを削除する"
+      - "既存のノードプールを先に削除し、その後すぐに新しいノードプールを作成する"
+      - "`gcloud container node-pools update` コマンドで既存ノードプールのマシンタイプを直接 `n2-standard-4` に書き換える"
+      - "クラスター全体を削除し、`n2-standard-4` でクラスターを再作成してマニフェストを再適用する"
+    answerIndex: 0
+    explanation: "GKE ノードプールのマシンタイプは作成後に直接変更できません。無停止に近い形で移行するには、新ノードプールを追加し、旧ノードを `kubectl cordon`（新規スケジューリング停止）→ `kubectl drain`（Pod のグレースフル退避）した後、旧ノードプールを削除します。"
+
+  - id: q34
+    prompt: "ローカル環境でビルドした Docker コンテナイメージを、東京リージョン（`asia-northeast1`）に作成した Artifact Registry の Docker リポジトリへ `docker push` できるように、Docker CLI の認証設定を構成する正しいコマンドはどれですか？"
+    choices:
+      - "`gcloud artifacts repositories login asia-northeast1`"
+      - "`gcloud auth configure-docker asia-northeast1-docker.pkg.dev`"
+      - "`gcloud container images configure-auth asia-northeast1`"
+      - "`docker login -u gcloud asia-northeast1-docker.pkg.dev`"
+    answerIndex: 1
+    explanation: "Artifact Registry へ Docker CLI からイメージをプッシュ・プルするには、`gcloud auth configure-docker リージョン-docker.pkg.dev` を実行して Docker の認証ヘルパー設定（`~/.docker/config.json`）を更新します。"
+
+  - id: q35
+    prompt: "本番の Cloud Run サービスにおいて、トラフィックが少ない時間帯でもコールドスタートによる遅延を防ぎ、さらに新リビジョン `app-v2` に全トラフィックの 10% だけを流すカナリアリリースを行いたいと考えています。正しい設定の組み合わせはどれですか？"
+    choices:
+      - "同時実行数（`--concurrency`）を 1 に設定し、ロードバランサーの DNS ラウンドロビンで 10% を振り分ける"
+      - "最大インスタンス数（`--max-instances`）を 1 に設定し、新リビジョンを `--no-traffic` なしでデプロイする"
+      - "最小インスタンス数（`--min-instances`）を 1 以上に設定し、`gcloud run services update-traffic --to-revisions=app-v2=10,app-v1=90` を実行する"
+      - "CPU 割り当てを「リクエスト処理中のみ」に変更し、Cloud Scheduler で毎分ダミーリクエストを送る"
+    answerIndex: 2
+    explanation: "Cloud Run でコールドスタートを回避するには `--min-instances` を 1 以上に設定して常時待機インスタンスを保持します。また、リビジョン間のトラフィック分割は `gcloud run services update-traffic --to-revisions` で割合（%）を指定してカナリア展開できます。"
+
+  - id: q36
+    prompt: "ローカルの `./dist` ディレクトリにある静的アセット群を Cloud Storage バケット `gs://my-web-assets` と同期させ、ローカル側で削除された古いファイルもバケットから削除したい場合、現在推奨されている `gcloud` CLI コマンドはどれですか？"
+    choices:
+      - "`gcloud storage cp -r ./dist gs://my-web-assets --purge`"
+      - "`gcloud storage mv ./dist gs://my-web-assets --mirror`"
+      - "`gcloud buckets sync ./dist gs://my-web-assets --delete`"
+      - "`gcloud storage rsync --recursive --delete-unmatched-destination-objects ./dist gs://my-web-assets`"
+    answerIndex: 3
+    explanation: "従来の `gsutil` に代わり、現在は高速化された `gcloud storage` コマンドが標準推奨です。ディレクトリ同期と同期先余剰ファイルの削除には `gcloud storage rsync --recursive --delete-unmatched-destination-objects` を使用します。"
+
+  - id: q37
+    prompt: "Cloud SQL for MySQL を本番運用するにあたり、ゾーン障害時の自動フェイルオーバーを実現しつつ、GKE や開発者のローカル PC からは固定 IP 許可リスト（Authorized Networks）や SSL 証明書の手動管理なしで暗号化接続を行いたいと考えています。最適な構成はどれですか？"
+    choices:
+      - "Cloud SQL の高可用性（HA: リージョン構成）を有効化し、クライアント接続には Cloud SQL Auth Proxy を使用する"
+      - "別リージョンにクロスリージョンレプリカを作成し、MySQL の標準ポート 3306 を直接公開する"
+      - "同一ゾーン内にリードレプリカを 1 台作成し、パブリック IP に `0.0.0.0/0` を許可する"
+      - "Cloud SQL の自動バックアップを 1 時間ごとに設定し、障害時に手動リストアする"
+    answerIndex: 0
+    explanation: "Cloud SQL の高可用性（HA）構成を有効にすると、同一リージョン内の別ゾーンに同期スタンバイインスタンスが配置され、ゾーン障害時に自動フェイルオーバーされます。また Cloud SQL Auth Proxy を使うことで、IAM 認証と自動 TLS 暗号化による安全な接続が可能です。"
+
+  - id: q38
+    prompt: "世界中のユーザーに向けて Web アプリケーションを配信しています。単一のグローバルエニーキャスト IP アドレスで HTTPS 終端を行い、URL パス（`/api/*` と `/static/*`）に応じてバックエンドを振り分け、さらに SQL インジェクションや DDoS 攻撃をエッジで防御したい場合、最適な組み合わせはどれですか？"
+    choices:
+      - "リージョン外部パススルーネットワークロードバランサー ＋ VPC ファイアウォール"
+      - "グローバル外部アプリケーションロードバランサー ＋ Cloud Armor"
+      - "Cloud DNS のジオロケーションルーティング ＋ Compute Engine 上の iptables"
+      - "内部アプリケーションロードバランサー ＋ Cloud NAT"
+    answerIndex: 1
+    explanation: "グローバル外部アプリケーションロードバランサー（L7）は単一のエニーキャスト IP で HTTPS 終端と URL マップによるパスベースルーティングを提供し、Cloud Armor のセキュリティポリシーをバックエンドサービスに適用することで WAF・DDoS 防御を実現できます。"
+
+  - id: q39
+    prompt: "ミッションクリティカルなステートフル Web サーバーを Compute Engine VM で稼働させています。Google Cloud の基盤ハードウェアに対する計画的なホストメンテナンスが発生した際、VM を再起動させずに稼働を継続させたい場合、VM の可用性ポリシーで設定すべき項目はどれですか？"
+    choices:
+      - "VM に GPU をアタッチしてライブマイグレーションを高速化する"
+      - "ホストメンテナンス時の動作を「VM インスタンスを終了（TERMINATE）」に設定する"
+      - "ホストメンテナンス時の動作を「VM インスタンスを移行（MIGRATE）」に設定し、自動再起動（Automatic restart）をオンにする"
+      - "Spot VM としてプロビジョニングし、プリエンプション通知で再起動する"
+    answerIndex: 2
+    explanation: "ホストメンテナンスポリシーを「MIGRATE」に設定することで、Google Cloud のライブマイグレーション機能により VM を停止・再起動することなく別ホストへ透過的に移行できます（なお GPU アタッチ VM や Spot VM はライブマイグレーション非対応です）。"
+
+  - id: q40
+    prompt: "稼働中の Linux Compute Engine VM に接続されているデータ用永続ディスク（ext4）の空き容量が逼迫したため、`gcloud compute disks resize` コマンドでディスクサイズを 100GB から 200GB へ拡張しました。しかし VM 内で `df -h` を実行しても依然として 100GB のまま表示されます。ダウンタイムなしで新しい容量を OS から利用可能にするために追加で必要な作業はどれですか？"
+    choices:
+      - "VM を完全に停止・削除し、200GB のディスクから VM を再作成する"
+      - "`gcloud compute instances reset` で VM を強制リセットすればファイルシステムは自動拡張される"
+      - "ディスクを一度デタッチし、別のゾーンでスナップショットから復元して再アタッチする"
+      - "VM に SSH 接続し、`growpart`（パーティションがある場合）および `resize2fs` コマンドを実行してパーティションとファイルシステムを拡張する"
+    answerIndex: 3
+    explanation: "`gcloud compute disks resize` はブロックデバイスとしての容量を増やす操作であり、ゲスト OS 内のパーティションやファイルシステム（ext4 なら `resize2fs`、xfs なら `xfs_growfs`）をオンラインで拡張して初めて OS から増設分を利用できるようになります。"
+
+  - id: q41
+    prompt: "GKE クラスターに新しいバージョンのアプリをデプロイしたところ、`kubectl get pods` で Pod のステータスが `CrashLoopBackOff` になり再起動を繰り返しています。直前にクラッシュしたコンテナの標準出力・標準エラーログを確認し、さらに Kubernetes のイベント履歴を調査するための正しいコマンドの組み合わせはどれですか？"
+    choices:
+      - "`kubectl logs POD名 --previous` と `kubectl describe pod POD名`"
+      - "`kubectl top pod POD名` と `kubectl cluster-info`"
+      - "`kubectl exec -it POD名 -- cat /var/log/syslog` と `kubectl get nodes`"
+      - "`kubectl rollout status deployment` と `kubectl get services`"
+    answerIndex: 0
+    explanation: "再起動を繰り返す Pod の直前終了時のログを確認するには `kubectl logs POD名 --previous`（または `-p`）を使用します。また終了コード（OOMKilled 等）やイベント詳細は `kubectl describe pod POD名` で確認できます。"
+
+  - id: q42
+    prompt: "GKE 上のステートレスな Web アプリケーションで、トラフィック急増時に Pod のレプリカ数を自動増減させると同時に、各コンテナの CPU・メモリ要求量（requests）の適正化も検討しています。Horizontal Pod Autoscaler（HPA）と Vertical Pod Autoscaler（VPA）の運用上の注意点として正しいものはどれですか？"
+    choices:
+      - "HPA はノード数を直接増減させ、VPA はディスク容量を増減させる機能である"
+      - "同一のワークロードに対して HPA と VPA を同じ指標（CPU やメモリ）で併用するとスケーリングが競合するため避け、VPA を推奨値算出（Off モード）にするか HPA をカスタム指標にする"
+      - "HPA を有効にすると VPA は自動的に無効化されるため、同時に設定しても競合は起きない"
+      - "VPA は Pod を再起動せずにリアルタイムで実行中コンテナのメモリ上限を無停止変更できるため、常に HPA と同じ CPU 指標で併用すべきである"
+    answerIndex: 1
+    explanation: "HPA は Pod 数（水平）、VPA は Pod の CPU/メモリ割り当て（垂直）を自動調整します。両方を同じ CPU/メモリ指標で有効化すると互いに干渉して不安定になるため、併用する場合は VPA を `Off` モード（推奨値のみ表示）にするか、HPA でカスタム/外部メトリクスを使用します。"
+
+  - id: q43
+    prompt: "金融規制のコンプライアンス要件により、Cloud Storage バケットに保存された取引証跡ファイルは、作成から 7 年間はたとえプロジェクトオーナーであっても削除・上書きできない状態（WORM: Write-Once-Read-Many）を強制する必要があります。最も適切な構成はどれですか？"
+    choices:
+      - "バケットの IAM ポリシーからすべてのユーザーの `roles/storage.admin` を削除する"
+      - "オブジェクトのバージョン管理（Object Versioning）を有効にし、ライフサイクルルールで 7 年後に削除する"
+      - "バケットに 7 年間の保持ポリシー（Retention Policy）を設定し、さらに保持ポリシーをロック（Bucket Lock）する"
+      - "オブジェクトを Archive ストレージクラスに保存し、Autoclass を無効化する"
+    answerIndex: 2
+    explanation: "保持ポリシー（Retention Policy）をバケットに設定し「ロック（Bucket Lock）」することで、保持期間の短縮やポリシー解除が不可逆的に禁止され、プロジェクトオーナーを含む誰からも 7 年間の削除・上書きを防げる WORM コンプライアンスを満たせます。"
+
+  - id: q44
+    prompt: "BigQuery に毎日数億行のアクセスログが蓄積される数 TB のテーブルがあります。分析者は常に直近 7 日間など特定の日付範囲でフィルタしてクエリを実行しますが、オンデマンド課金のクエリ費用が高騰しています。スキャン量とコストを大幅に削減し、かつフィルタ忘れによる全件スキャンも防止する最適な設計はどれですか？"
+    choices:
+      - "テーブルを複数プロジェクトに手動コピーして分割する"
+      - "データをすべて JSON 文字列型の単一カラムに格納し直す"
+      - "クエリに常に `LIMIT 100` を付与するよう分析者へ周知する"
+      - "日付列でパーティション分割テーブル（Partitioned Table）を作成し、`require_partition_filter` オプションを有効にする"
+    answerIndex: 3
+    explanation: "パーティション分割テーブルにより、WHERE 句の日付範囲に該当するパーティションのみをスキャンしてコストを劇的に削減できます。さらに `require_partition_filter=true` を設定すると、パーティションフィルタなしの全件スキャンクエリをエラーでブロックできます（なお `LIMIT` はスキャン量を減らしません）。"
+
+  - id: q45
+    prompt: "Cloud Run 上の決済サービスが標準出力へ書き出す JSON ログの中に、`\"error_code\": \"PAYMENT_GATEWAY_TIMEOUT\"` という文字列が 5 分間で 10 回以上出現した場合に、オンコール担当者へ Slack とメールで自動アラートを送信したいと考えています。最も適切な構成はどれですか？"
+    choices:
+      - "Cloud Logging で対象文字列をフィルタするログベースの指標（Log-based Metric）を作成し、Cloud Monitoring のアラートポリシーを設定する"
+      - "Cloud Logging のログルーターシンクで Cloud Storage へ出力し、日次バッチで集計する"
+      - "Cloud Monitoring の稼働時間チェック（Uptime Check）でログ文字列を監視する"
+      - "Cloud Trace で分散トレースを有効化し、スパン数が 10 を超えたら通知する"
+    answerIndex: 0
+    explanation: "特定のログパターンの発生回数や数値を時系列メトリクス化するには Cloud Logging の「ログベースの指標（Log-based Metric）」を作成します。その指標に対して Cloud Monitoring のアラートポリシーと通知チャネル（Slack/メール）を紐づけることで自動通知が可能です。"
+
+  - id: q46
+    prompt: "GKE 上の複数マイクロサービスが連鎖的に呼び出し合うアプリケーションで、一部のリクエストの応答時間（p99 レイテンシ）が極端に悪化しています。どのサービス間通信や DB クエリがボトルネックになっているかをリクエスト単位のウォーターフォール図で特定したい場合、使用すべき Cloud Observability サービスはどれですか？"
+    choices:
+      - "Cloud Profiler"
+      - "Cloud Trace"
+      - "Error Reporting"
+      - "Cloud Audit Logs"
+    answerIndex: 1
+    explanation: "Cloud Trace は分散システムにおけるリクエストのエンドツーエンドのレイテンシデータを収集・可視化し、どのマイクロサービスや RPC 呼び出しが遅延の原因かを特定するための分散トレーシングサービスです。"
+
+  - id: q47
+    prompt: "運用オペレーターに対し、Compute Engine VM の「起動・停止・閲覧」のみを許可し、VM の「新規作成や削除」は一切許可したくないと考えています。既存の事前定義ロール（Predefined Role）にはこの組み合わせに完全一致するものがありません。最小権限の原則に従って採用すべき方法はどれですか？"
+    choices:
+      - "事前定義ロールの `roles/compute.instanceAdmin.v1` を付与する"
+      - "基本ロールの `roles/editor` を付与し、削除操作をしないよう運用手順書で禁止する"
+      - "必要な権限（`compute.instances.get`、`list`、`start`、`stop` 等）のみを含むカスタムロール（Custom Role）を作成して付与する"
+      - "事前定義ロールの `roles/compute.viewer` を付与し、起動・停止時だけオーナー権限を一時付与する"
+    answerIndex: 2
+    explanation: "Google Cloud IAM では、まず事前定義ロール（Predefined Roles）の使用を検討し、最小権限の要件に完全に合致する事前定義ロールが存在しない場合にカスタムロール（Custom Roles）を作成して必要最小限の権限のみを束ねて付与します。"
+
+  - id: q48
+    prompt: "外部の保守ベンダーに対し、障害対応のために 24 時間限定で Compute Engine VM の管理権限（`roles/compute.instanceAdmin.v1`）を付与したいと考えています。期限切れ後の権限剥奪漏れを確実に防ぐための最適な IAM 機能はどれですか？"
+    choices:
+      - "カレンダーにリマインダーを登録し、24 時間後に手動でロールを削除する"
+      - "ベンダー専用のプロジェクトを新規作成して VM を一時移行する"
+      - "一時的な基本ロール `roles/owner` を付与し、サービスアカウントキーを 24 時間後に削除する"
+      - "IAM バインディングに日時ベースの IAM 条件（IAM Conditions）を設定し、指定時刻以降は自動的にアクセスを無効化する"
+    answerIndex: 3
+    explanation: "IAM 条件（IAM Conditions）を使用すると、CEL 式で有効期限（`request.time`）や対象リソース名プレフィックスなどの条件をロールバインディングに付与できます。指定時刻を過ぎると自動的に権限が無効化されるため、削除漏れリスクを完全に排除できます。"
+
+  - id: q49
+    prompt: "外部 IP アドレスを持たないプライベートサブネット内の Compute Engine VM に対し、踏み台サーバー（Bastion Host）を別途構築・管理することなく、IAM 認証と監査ログを伴う安全な SSH 接続を実現したいと考えています。必要な設定の組み合わせはどれですか？"
+    choices:
+      - "送信元 IP 範囲 `35.235.240.0/20` から TCP 22 番への上り（内向き）ファイアウォールルールを許可し、ユーザーに `roles/iap.tunnelResourceAccessor` を付与して `gcloud compute ssh --tunnel-through-iap` で接続する"
+      - "VM に一時的な外部 IP を付与して SSH 接続し、作業後に外部 IP を解除する"
+      - "Cloud NAT を構成し、任意の送信元 `0.0.0.0/0` から TCP 22 番を許可して `gcloud compute ssh` を実行する"
+      - "VPC ピアリングを作成し、Cloud DNS のプライベートゾーン経由で SSH 接続する"
+    answerIndex: 0
+    explanation: "Identity-Aware Proxy（IAP）の TCP 転送機能を使うと、外部 IP や踏み台ホストなしでプライベート VM へ安全に SSH/RDP 接続できます。IAP のプロキシ IP 帯域 `35.235.240.0/20` からの上り許可と `roles/iap.tunnelResourceAccessor` ロールが必要です。"
+
+  - id: q50
+    prompt: "非公開の Cloud Storage バケット内にある特定の PDF レポート 1 ファイルだけを、Google アカウントを持たない外部取引先へ 1 時間限定でダウンロード可能にしたいと考えています。バケット全体を公開せずに実現する最も安全な方法はどれですか？"
+    choices:
+      - "バケットの IAM ポリシーで `allUsers` に `roles/storage.objectViewer` を 1 時間だけ付与する"
+      - "有効期限を 1 時間に設定した署名付き URL（Signed URL）を `gcloud storage sign-url` 等で生成して共有する"
+      - "バケットをマルチリージョンに変更し、オブジェクトの ACL を公開設定にする"
+      - "取引先用のサービスアカウント JSON キーを作成してメールで送付する"
+    answerIndex: 1
+    explanation: "署名付き URL（Signed URL）は、Google アカウントを持たないユーザーに対して、特定オブジェクトへの期間限定の読み取りまたは書き込みアクセスを安全に提供する仕組みです。均一なバケットレベルのアクセス（Uniform bucket-level access）とも完全に互換性があります。"
