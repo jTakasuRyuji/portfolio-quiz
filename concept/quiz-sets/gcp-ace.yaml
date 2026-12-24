@@ -1,0 +1,152 @@
+id: gcp-ace
+title: "GCP ACE: Associate Cloud Engineer（14問）"
+description: "Google Cloud Associate Cloud Engineer（ACE）2026年試験ガイド準拠の実践問題集（全14問）です。gcloud CLI・GKE・Cloud Run・VPC・IAM・Cloud Logging/Monitoringの運用スキルを問います。"
+category: "GCP / ACE"
+author: "portfolio-quiz"
+version: "1.0"
+examProfile:
+  examDurationMinutes: 120
+  examQuestionCount: 50
+  passingAccuracyPercent: 70
+  style: "standard"
+  note: "公式試験：120分・50問（約144秒/問）・合格目安70%。実務的なCLI操作・コンテナ運用・ネットワーク構成の判断力を養います。"
+questions:
+  - id: q1
+    prompt: "Cloud Shell で作業中のデフォルトプロジェクトを `my-prod-project` に切り替えるための正しい `gcloud` コマンドはどれですか？"
+    choices:
+      - "gcloud config set project my-prod-project"
+      - "gcloud projects switch my-prod-project"
+      - "gcloud init --project-only my-prod-project"
+      - "gcloud auth login my-prod-project"
+    answerIndex: 0
+    explanation: "`gcloud config set project PROJECT_ID` で現在のアクティブ構成のデフォルトプロジェクトを変更します。"
+
+  - id: q2
+    prompt: "毎月の Google Cloud 課金明細を SQL で詳細に集計・分析し、Looker Studio で可視化したい場合、Cloud Billing で構成すべき設定はどれですか？"
+    choices:
+      - "Cloud Logging への課金エクスポート"
+      - "BigQuery への課金データのエクスポート"
+      - "Cloud Trace の有効化"
+      - "VPC フローログの有効化"
+    answerIndex: 1
+    explanation: "Cloud Billing のデータを BigQuery へエクスポートすることで、標準 SQL による詳細なコスト分析や Looker での可視化が可能になります。"
+
+  - id: q3
+    prompt: "1 年以上継続して稼働する予測可能な Compute Engine ワークロードに対して、オンデマンド料金から大幅な割引を受けるための最適な購入オプションはどれですか？"
+    choices:
+      - "Spot VM"
+      - "無料利用枠（Free Tier）"
+      - "確約利用割引（CUD: Committed Use Discounts）"
+      - "一時ディスク"
+    answerIndex: 2
+    explanation: "1 年または 3 年のコミットメントで最大 57%〜70% の割引を受けられる確約利用割引（CUD）が最適です。"
+
+  - id: q4
+    prompt: "世界中のユーザーからの書き込みを受け付け、水平スケーリングと強い整合性（ACID トランザクション）を両立するリレーショナルデータベースが必要な場合、どれを選択しますか？"
+    choices:
+      - "Cloud SQL"
+      - "Cloud Bigtable"
+      - "Firestore"
+      - "Cloud Spanner"
+    answerIndex: 3
+    explanation: "Cloud Spanner はグローバル規模での水平スケーリングと強整合性・高可用性（最大 99.999% SLA）を両立するフルマネージド RDB です。"
+
+  - id: q5
+    prompt: "Compute Engine の複数 VM でトラフィックに応じて自動スケーリングおよび異常インスタンスの自動修復（Autohealing）を実現するために作成すべきリソースはどれですか？"
+    choices:
+      - "マネージドインスタンスグループ（MIG）とインスタンステンプレート"
+      - "非マネージドインスタンスグループ"
+      - "単一のスタンドアロン VM"
+      - "Cloud VPN トンネル"
+    answerIndex: 0
+    explanation: "インスタンステンプレートに基づくマネージドインスタンスグループ（MIG）により、オートスケーリング、自動修復、ローリングアップデートが可能になります。"
+
+  - id: q6
+    prompt: "GKE クラスターに接続するためにローカルの `kubeconfig` を自動設定する正しいコマンドはどれですか？"
+    choices:
+      - "kubectl cluster-info init"
+      - "gcloud container clusters get-credentials CLUSTER_NAME --zone ZONE"
+      - "gcloud compute ssh CLUSTER_NAME"
+      - "gcloud auth configure-docker"
+    answerIndex: 1
+    explanation: "`gcloud container clusters get-credentials` により、`kubectl` が対象 GKE クラスターへ接続するための認証情報が `~/.kube/config` に設定されます。"
+
+  - id: q7
+    prompt: "外部 IP アドレスを持たないプライベートサブネット内の Compute Engine VM から、OS パッケージ更新のためにインターネットへ安全にアウトバウンド通信させたい場合、構成すべきサービスはどれですか？"
+    choices:
+      - "Cloud Armor"
+      - "Cloud Interconnect"
+      - "Cloud NAT（＋ Cloud Router）"
+      - "外部 HTTP(S) ロードバランサー"
+    answerIndex: 2
+    explanation: "Cloud NAT を Cloud Router と組み合わせて構成すると、外部 IP を持たない VM から安全にアウトバウンド接続のみを行えます。"
+
+  - id: q8
+    prompt: "Compute Engine VM のデフォルトの Cloud Monitoring では取得できない「メモリ使用率」や「ディスク使用率」を収集・監視するために VM 内にインストールすべきものはどれですか？"
+    choices:
+      - "Terraform CLI"
+      - "Cloud SQL Auth Proxy"
+      - "kubectl"
+      - "Ops Agent"
+    answerIndex: 3
+    explanation: "Google Cloud の Ops Agent を VM にインストールすることで、メモリ使用率・ディスク使用率・OS/アプリログを Cloud Monitoring / Cloud Logging へ送信できます。"
+
+  - id: q9
+    prompt: "Cloud Logging に記録される監査ログを 5 年間低コストで長期保管したい場合、最も適切な構成はどれですか？"
+    choices:
+      - "ログルーターのシンク（Sink）を作成し、Cloud Storage（Archive クラス）へエクスポートする"
+      - "デフォルトの `_Default` ログバケットにそのまま放置する"
+      - "毎日手動でログを CSV ダウンロードする"
+      - "Cloud Trace へ転送する"
+    answerIndex: 0
+    explanation: "ログルーターのシンク（Sink）で Cloud Storage（Archive クラス等）へ自動エクスポートするのが長期保管のベストプラクティスです。"
+
+  - id: q10
+    prompt: "Google Cloud の IAM ベストプラクティスに従い、Compute Engine VM 上のアプリから Cloud Storage バケットを読み取る権限を付与する最もセキュアな方法はどれですか？"
+    choices:
+      - "オーナーロール（roles/owner）を持つサービスアカウントの JSON キーを作成して VM に配置する"
+      - "最小権限の事前定義ロール（roles/storage.objectViewer）を付与した専用サービスアカウントを作成し、VM にアタッチする"
+      - "バケットを `allUsers` に公開する"
+      - "個人の Google アカウントで VM 内に `gcloud auth login` する"
+    answerIndex: 1
+    explanation: "JSON キーファイルは漏洩リスクがあるため避け、最小権限の事前定義ロールを付与した専用サービスアカウントを VM へアタッチします。"
+
+  - id: q11
+    prompt: "VPC ファイアウォールルールで、優先度 1000 の「拒否（Deny）」ルールと優先度 500 の「許可（Allow）」ルールが同じトラフィックに一致した場合、どちらが適用されますか？"
+    choices:
+      - "優先度 1000 の拒否ルール（数値が大きい方が優先）"
+      - "常に拒否ルールが優先される"
+      - "優先度 500 の許可ルール（数値が小さい方が優先）"
+      - "ランダムに適用される"
+    answerIndex: 2
+    explanation: "Google Cloud VPC ファイアウォールでは、優先度の整数値が「小さいほど」優先順位が高く適用されます（同一優先度の場合のみ Deny が優先）。"
+
+  - id: q12
+    prompt: "GKE 上の Pod が Google Cloud API（Pub/Sub や Cloud Storage 等）へ安全にアクセスする際、サービスアカウントキーを発行せずに Kubernetes ServiceAccount と IAM サービスアカウントを紐づける推奨機能はどれですか？"
+    choices:
+      - "Binary Authorization"
+      - "Cloud IAP"
+      - "VPC Service Controls"
+      - "Workload Identity Federation for GKE"
+    answerIndex: 3
+    explanation: "Workload Identity Federation for GKE を使用すると、静的な JSON キーを使わずに Pod 単位で最小権限の IAM ロールを安全に付与できます。"
+
+  - id: q13
+    prompt: "ある組織で、組織ノードに `roles/viewer` を付与されたユーザーが、配下の特定プロジェクトでは閲覧権限を持たないようにしたいと考えています。プロジェクトレベルの IAM ポリシーでそのユーザーの `roles/viewer` を削除しようとした場合、どうなりますか？"
+    choices:
+      - "IAM の許可ポリシーは上位から下位へ加算的に継承されるため、下位のプロジェクトで上位の許可を取り消すことはできない（上位での付与を見直すか IAM Deny ポリシーを使う必要がある）。"
+      - "プロジェクトレベルで削除すればアクセスできなくなる。"
+      - "フォルダを 1 つ挟めば自動的に継承が遮断される。"
+      - "プロジェクトオーナーであればいつでも上位の権限を無効化できる。"
+    answerIndex: 0
+    explanation: "Google Cloud IAM の Allow ポリシーは常に「上位から下位へ加算継承」され、下位レベルで上位の Allow を打ち消すことはできません（Deny ポリシーを使うか、上位の権限設計を見直します）。"
+
+  - id: q14
+    prompt: "GKE クラスターで、ワークロードの負荷増加により Pending 状態の Pod が発生した際にノード数を自動増加させ、逆にノード利用率が低い時にノード数を自動削減する機能はどれですか？"
+    choices:
+      - "Horizontal Pod Autoscaler (HPA)"
+      - "Cluster Autoscaler（または GKE Autopilot の自動ノードプロビジョニング）"
+      - "Cloud Load Balancing"
+      - "Binary Authorization"
+    answerIndex: 1
+    explanation: "Pod のレプリカ数を増減するのが HPA、Pending Pod に応じて VM ノード数自体を自動増減するのが Cluster Autoscaler です。"

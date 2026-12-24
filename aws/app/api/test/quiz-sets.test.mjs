@@ -10,14 +10,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const quizSetsDir = path.resolve(__dirname, '../../../../concept/quiz-sets');
 
 const EXPECTED_SETS = [
-  { filename: 'az-900.yaml', id: 'az-900-fundamentals', count: 50 },
-  { filename: 'aws-clf.yaml', id: 'aws-clf-c02', count: 50 },
-  { filename: 'gcp-essentials.yaml', id: 'gcp-cloud-essentials', count: 50 },
-  { filename: 'fe-basic-info.yaml', id: 'ipa-fe-kihon-joho', count: 50 },
-  { filename: 'it-passport.yaml', id: 'ipa-it-passport', count: 50 },
+  { filename: 'az-900.yaml', id: 'az-900-fundamentals', count: 50, minPerIndex: 10 },
+  { filename: 'az-104.yaml', id: 'az-104-administrator', count: 14, minPerIndex: 3 },
+  { filename: 'az-305.yaml', id: 'az-305-architect', count: 14, minPerIndex: 3 },
+  { filename: 'aws-clf.yaml', id: 'aws-clf-c02', count: 50, minPerIndex: 10 },
+  { filename: 'aws-aif-c01.yaml', id: 'aws-aif-c01', count: 18, minPerIndex: 4 },
+  { filename: 'aws-saa-c03.yaml', id: 'aws-saa-c03', count: 20, minPerIndex: 5 },
+  { filename: 'gcp-essentials.yaml', id: 'gcp-cloud-essentials', count: 50, minPerIndex: 10 },
+  { filename: 'gcp-ace.yaml', id: 'gcp-ace', count: 14, minPerIndex: 3 },
+  { filename: 'gcp-pca.yaml', id: 'gcp-pca', count: 14, minPerIndex: 3 },
+  { filename: 'fe-basic-info.yaml', id: 'ipa-fe-kihon-joho', count: 50, minPerIndex: 10 },
+  { filename: 'it-passport.yaml', id: 'ipa-it-passport', count: 50, minPerIndex: 10 },
 ];
 
-test('all 5 official-syllabus quiz sets pass strict Zod schema, count, balance, and size checks', async () => {
+test('all 11 official-syllabus quiz sets pass strict Zod schema, count, balance, and size checks', async () => {
   const seenSetIds = new Set();
 
   for (const spec of EXPECTED_SETS) {
@@ -65,7 +71,7 @@ test('all 5 official-syllabus quiz sets pass strict Zod schema, count, balance, 
 
     for (let i = 0; i < 4; i += 1) {
       assert.ok(
-        indexCounts[i] >= 10,
+        indexCounts[i] >= spec.minPerIndex,
         `${spec.filename} answerIndex ${i} is under-represented (${indexCounts[i]})`,
       );
     }

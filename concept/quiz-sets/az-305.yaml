@@ -1,0 +1,152 @@
+id: az-305-architect
+title: "AZ-305: Azure Solutions Architect Expert（14問）"
+description: "Microsoft Certified: Azure Solutions Architect Expert（AZ-305）2026年試験ガイド準拠の設計実践問題集（全14問）です。ガバナンス・データストレージ・事業継続性・インフラ設計の4分野をカバーします。"
+category: "Azure / AZ-305"
+author: "portfolio-quiz"
+version: "1.0"
+examProfile:
+  examDurationMinutes: 100
+  examQuestionCount: 60
+  passingAccuracyPercent: 70
+  style: "standard"
+  note: "公式試験：100分・40〜60問・合格700/1000点。エンタープライズ規模の設計要件（RPO/RTO・マルチリージョン・ガバナンス）を問う上位問題集です。"
+questions:
+  - id: q1
+    prompt: "本番サブスクリプションの所有者権限を常時付与せず、運用担当者が障害対応時のみ承認を経て 2 時間だけ特権ロールをアクティブ化できる Just-In-Time (JIT) アクセスを設計したい場合、どの機能を採用すべきですか？"
+    choices:
+      - "Microsoft Entra Privileged Identity Management (PIM)"
+      - "Azure Policy"
+      - "Azure Key Vault"
+      - "マネージド ID"
+    answerIndex: 0
+    explanation: "Microsoft Entra PIM は特権ロールの Just-In-Time アクティブ化、承認ワークフロー、MFA 強制、監査ログを提供します。"
+
+  - id: q2
+    prompt: "Azure App Service 上で動作するアプリケーションが、接続文字列やパスワードをコードや設定ファイルに一切保存せず、Azure Key Vault からシークレットを安全に取得する推奨設計はどれですか？"
+    choices:
+      - "共有アクセスキーを環境変数に設定する"
+      - "システム割り当てまたはユーザー割り当てマネージド ID を有効化し、Key Vault の RBAC 権限を付与する"
+      - "Key Vault のパブリック匿名アクセスを有効にする"
+      - "サービスプリンシパルのクライアントシークレットを Git に保存する"
+    answerIndex: 1
+    explanation: "マネージド ID（Managed Identity）を使うことで認証情報の管理・ローテーションを Azure に完全に任せ、シークレットレスで Key Vault や Storage にアクセスできます。"
+
+  - id: q3
+    prompt: "オンプレミスの SQL Server データベース（SQL Server エージェントジョブおよび複数データベース間クエリを使用）を、アプリケーションのコード変更を最小限に抑えつつフルマネージド PaaS へ移行したい場合、最適なターゲットはどれですか？"
+    choices:
+      - "Azure SQL Database（シングルデータベース）"
+      - "Azure Cosmos DB"
+      - "Azure SQL Managed Instance"
+      - "Azure Table Storage"
+    answerIndex: 2
+    explanation: "Azure SQL Managed Instance は SQL Server エージェントやクロス DB クエリなどオンプレミス SQL Server とほぼ 100% の互換性を備えた PaaS であり、リフト＆シフトに最適です。"
+
+  - id: q4
+    prompt: "グローバル展開する EC サイトで、世界中のユーザーに一桁ミリ秒のレイテンシーで読み書きを提供し、同一ユーザーセッション内では自分が書き込んだ最新データを必ず読み取れるようにしたい場合、Azure Cosmos DB のどの整合性レベルが最もバランスが良いですか？"
+    choices:
+      - "Strong（強力）"
+      - "Consistent Prefix"
+      - "Eventual（結果整合性）"
+      - "Session（セッション）"
+    answerIndex: 3
+    explanation: "Session（セッション）整合性は Cosmos DB のデフォルトであり、単一クライアントセッション内で「自分の書き込みを読み取る（Read your own writes）」保証を与えつつ高いパフォーマンスと可用性を両立します。"
+
+  - id: q5
+    prompt: "ペタバイト規模のビッグデータ分析基盤（Azure Databricks / Synapse Analytics）のバックエンドとして、POSIX 準拠のディレクトリ/ファイル単位 ACL と高速な階層操作を備えた推奨ストレージはどれですか？"
+    choices:
+      - "Azure Data Lake Storage Gen2 (ADLS Gen2)"
+      - "Azure Queue Storage"
+      - "Azure Files (SMB)"
+      - "Azure Managed Disks"
+    answerIndex: 0
+    explanation: "ADLS Gen2 は Azure Blob Storage 上に階層型名前空間（Hierarchical Namespace）を有効化したビッグデータ分析向けストレージです。"
+
+  - id: q6
+    prompt: "Azure SQL Database で複数データベースをまとめて別リージョンへレプリケートし、プライマリリージョン障害時にアプリケーションの接続文字列を変更することなく自動フェイルオーバーさせたい場合、どの機能を設計しますか？"
+    choices:
+      - "ローカル冗長バックアップ"
+      - "自動フェイルオーバーグループ（Failover Groups）"
+      - "ポイントインタイムリストア（PITR）"
+      - "読み取りスケールアウトのみ"
+    answerIndex: 1
+    explanation: "Failover Groups は読み取り/書き込みリスナーエンドポイントを提供し、リージョン障害時に接続文字列を変更せず自動フェイルオーバーできます。"
+
+  - id: q7
+    prompt: "2 つの独立したコンポーネント（SLA 99.9% と SLA 99.9%）が直列に依存しているアプリケーション全体の複合 SLA はいくらになりますか？"
+    choices:
+      - "99.9%"
+      - "99.9999%"
+      - "99.8001%（約 99.8%）"
+      - "99.95%"
+    answerIndex: 2
+    explanation: "直列依存の複合 SLA は各コンポーネントの SLA の積（0.999 × 0.999 = 0.998001 = 99.8001%）となります。"
+
+  - id: q8
+    prompt: "ランサムウェア攻撃によるバックアップデータの不正削除・改ざんを防止するため、Azure Backup の Recovery Services コンテナーに適用すべき保護機能はどれですか？"
+    choices:
+      - "ソフト削除の無効化"
+      - "パブリックエンドポイントの有効化"
+      - "LRS へのダウングレード"
+      - "不変コンテナー（Immutable Vault）と複数ユーザー承認（MUA）"
+    answerIndex: 3
+    explanation: "Immutable Vault（WORM）と複数ユーザー承認（MUA）により、万一管理者権限が侵害されてもバックアップの削除や保持期間の短縮を防止できます。"
+
+  - id: q9
+    prompt: "複数のリージョンにデプロイされた Web アプリケーションに対して、グローバル規模で HTTP(S) のレイヤー 7 負荷分散、SSL オフロード、エッジキャッシュ、WAF 保護、および瞬時のリージョン間フェイルオーバーを提供したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Front Door"
+      - "Azure Traffic Manager"
+      - "Azure Load Balancer"
+      - "Azure Application Gateway"
+    answerIndex: 0
+    explanation: "Azure Front Door は Microsoft グローバルエッジネットワーク上で動作するグローバル L7 ロードバランサー＋CDN＋WAF です。Traffic Manager は DNS ベースであり SSL オフロードや WAF は提供しません。"
+
+  - id: q10
+    prompt: "金融取引の注文処理システムにおいて、メッセージの厳密な先入れ先出し（FIFO）、重複検出、デッドレターキュー、トランザクション処理が求められています。最適な Azure メッセージングサービスはどれですか？"
+    choices:
+      - "Azure Queue Storage"
+      - "Azure Service Bus（Premium / Standard セッション有効）"
+      - "Azure Event Grid"
+      - "Azure Event Hubs"
+    answerIndex: 1
+    explanation: "Azure Service Bus はエンタープライズ向けメッセージブローカーであり、セッションによる FIFO 保証、重複検出、トランザクション、デッドレターキューを備えています。"
+
+  - id: q11
+    prompt: "マイクロサービス型のコンテナアプリケーションを運用したいが、Kubernetes クラスターのコントロールプレーンやノード管理のオーバーヘッドは避けたく、HTTP トラフィックやイベント（KEDA）に応じてゼロまで自動スケールしたい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Kubernetes Service (AKS)"
+      - "Azure Virtual Machines"
+      - "Azure Container Apps"
+      - "Azure Service Fabric"
+    answerIndex: 2
+    explanation: "Azure Container Apps は Kubernetes 基盤を抽象化したサーバーレスコンテナサービスで、KEDA ベースのイベント駆動スケーリング（0 へのスケールイン含む）や Dapr 統合を管理不要で利用できます。"
+
+  - id: q12
+    prompt: "複数の Azure リージョンと世界中の数十のブランチオフィスを、Azure グローバルバックボーン経由で自動化されたハブ＆スポーク構成（Site-to-Site VPN、ExpressRoute、ユーザー VPN 統合）で接続したい場合、最適なネットワークアーキテクチャはどれですか？"
+    choices:
+      - "手動のフルメッシュ VNet ピアリング"
+      - "Azure Bastion のみ"
+      - "単一リージョンの Basic Load Balancer"
+      - "Azure Virtual WAN"
+    answerIndex: 3
+    explanation: "Azure Virtual WAN は複数リージョン・多数のブランチ拠点・VNet を Microsoft グローバルネットワーク経由で統合接続・自動ルーティングするマネージドネットワークサービスです。"
+
+  - id: q13
+    prompt: "Azure ストレージアカウントや Azure SQL Database などの PaaS サービスに対して、パブリックアクセスを完全に無効化し、オンプレミス（ExpressRoute 経由）および VNet ピアリング先からも VNet 内のプライベート IP アドレス経由で安全に接続させたい場合、サービスエンドポイントとプライベートエンドポイントのどちらを採用すべきですか？"
+    choices:
+      - "プライベートエンドポイント（Azure Private Link）"
+      - "サービスエンドポイント（Service Endpoints）"
+      - "パブリック IP 付き NAT ゲートウェイ"
+      - "Azure Traffic Manager"
+    answerIndex: 0
+    explanation: "サービスエンドポイントはオンプレミス（ExpressRoute/VPN）からのアクセスや VNet 内プライベート IP 割り当てに対応していません。Private Link（プライベートエンドポイント）を使用します。"
+
+  - id: q14
+    prompt: "予測不可能な間欠的なトラフィック（夜間や休日はアクセスゼロ、日中の特定時間帯のみスパイク）を処理する Azure SQL Database を、コストを最小限に抑えつつ自動スケーリングで運用したい場合、最適なコンピューティング層はどれですか？"
+    choices:
+      - "プロビジョニング済み（Provisioned）vCore"
+      - "サーバーレス（Serverless）コンピューティング層（自動一時停止有効）"
+      - "SQL Server on Azure VMs（常時稼働）"
+      - "Hyperscale 固定 80 vCore"
+    answerIndex: 1
+    explanation: "Azure SQL Database サーバーレス層は非アクティブ期間に自動で一時停止（ストレージ料金のみ課金）し、アクセス発生時に自動再開・自動スケーリングします。"

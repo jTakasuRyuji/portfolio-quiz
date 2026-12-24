@@ -1,0 +1,152 @@
+id: az-104-administrator
+title: "AZ-104: Azure Administrator Associate（14問）"
+description: "Microsoft Certified: Azure Administrator Associate（AZ-104）2026年試験ガイド準拠の運用実践問題集（全14問）です。Microsoft Entra ID・ストレージ・コンピュート・仮想ネットワーク・監視の5分野をカバーします。"
+category: "Azure / AZ-104"
+author: "portfolio-quiz"
+version: "1.0"
+examProfile:
+  examDurationMinutes: 100
+  examQuestionCount: 60
+  passingAccuracyPercent: 70
+  style: "standard"
+  note: "公式試験：100分・40〜60問・合格700/1000点。RBAC・VNetピアリング・Private Endpoint・Backupなど運用実務シナリオを重点出題します。"
+questions:
+  - id: q1
+    prompt: "ある管理者に特定のリソースグループ内の仮想マシンを作成・管理する権限を付与したいが、他ユーザーへの権限（ロール）割り当ては許可したくありません。最も適切な組み込み RBAC ロールはどれですか？"
+    choices:
+      - "共同作成者（Contributor）"
+      - "所有者（Owner）"
+      - "閲覧者（Reader）"
+      - "ユーザーアクセス管理者（User Access Administrator）"
+    answerIndex: 0
+    explanation: "共同作成者（Contributor）はすべてのリソースを作成・管理できますが、他者へのアクセス権（RBAC ロール）の付与はできません。"
+
+  - id: q2
+    prompt: "Microsoft Entra ID で部署属性（Department = 'Sales'）を持つユーザーを自動的にグループへ追加・削除する仕組みを構成したい場合、どのメンバーシップの種類を選択しますか？"
+    choices:
+      - "割り当て済み（Assigned）"
+      - "動的ユーザー（Dynamic User）"
+      - "動的デバイス（Dynamic Device）"
+      - "ゲストユーザー（Guest）"
+    answerIndex: 1
+    explanation: "動的ユーザーグループを使用すると、属性ベースのルールに従ってメンバーシップが自動更新されます。"
+
+  - id: q3
+    prompt: "Azure Blob Storage の特定コンテナ内のファイルに対し、有効期限 2 時間・読み取り専用の一時アクセス権を外部パートナーへ発行したいと考えています。ストレージアカウントキーを使わず Microsoft Entra ID の認証情報で署名できる最もセキュアな SAS はどれですか？"
+    choices:
+      - "アカウント SAS"
+      - "サービス SAS"
+      - "ユーザー委任 SAS（User Delegation SAS）"
+      - "パブリック匿名アクセス"
+    answerIndex: 2
+    explanation: "ユーザー委任 SAS はストレージアカウントキーではなく Microsoft Entra ID の資格情報で署名されるため、Microsoft が推奨する最もセキュアな SAS です。"
+
+  - id: q4
+    prompt: "オンプレミスの Windows ファイルサーバーの容量不足を解消するため、アクセス頻度の低いファイルを Azure Files へ自動階層化しつつ、オンプレミスからはローカルキャッシュ経由で高速アクセスしたい場合、どの機能を使用しますか？"
+    choices:
+      - "AzCopy"
+      - "Blob ライフサイクル管理"
+      - "Azure Data Box"
+      - "Azure File Sync（クラウドの階層化）"
+    answerIndex: 3
+    explanation: "Azure File Sync のクラウドの階層化（Cloud Tiering）を有効にすると、アクセス頻度の低いファイルを Azure Files へ退避しつつ頻繁に使うファイルをローカルにキャッシュできます。"
+
+  - id: q5
+    prompt: "Azure App Service で Web アプリの新バージョンを本番環境へデプロイする際、事前にウォームアップと動作確認を行い、ダウンタイムゼロで本番へ切り替え（問題時は即ロールバック）できる機能はどれですか？"
+    choices:
+      - "デプロイスロット（Deployment Slots）"
+      - "仮想マシン可用性セット"
+      - "Azure Bastion"
+      - "Recovery Services コンテナー"
+    answerIndex: 0
+    explanation: "App Service のデプロイスロット（Standard プラン以上）を使うと、ステージングスロットで検証・ウォームアップ後に無停止で本番スロットとスワップできます。"
+
+  - id: q6
+    prompt: "単一データセンター内での物理サーバーのラック電源障害や計画メンテナンスによる同時停止を防ぐため、複数台の Azure VM を異なる障害ドメインと更新ドメインに分散配置する仕組みはどれですか？"
+    choices:
+      - "近接配置グループ（Proximity Placement Groups）"
+      - "可用性セット（Availability Sets）"
+      - "リソースグループ"
+      - "管理グループ"
+    answerIndex: 1
+    explanation: "可用性セットは VM を複数の障害ドメイン（電源・スイッチ単位）と更新ドメイン（計画再起動単位）に分散配置します。"
+
+  - id: q7
+    prompt: "インフラストラクチャをコード（IaC）として管理する際、JSON 形式の ARM テンプレートよりも簡潔な構文と型チェック・モジュール再利用性を提供する Azure ネイティブの DSL 言語はどれですか？"
+    choices:
+      - "XML Schema"
+      - "PowerShell DSC のみ"
+      - "Bicep"
+      - "YAML Pipeline のみ"
+    answerIndex: 2
+    explanation: "Bicep は ARM テンプレートへ透過的にトランスパイルされる、簡潔で読みやすい Azure ネイティブ IaC 言語です。"
+
+  - id: q8
+    prompt: "パブリック IP アドレスを一切付与していないプライベートサブネット内の Azure VM に対して、Azure Portal からブラウザ経由で安全に TLS 暗号化された RDP/SSH 接続を行いたい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure VPN Gateway"
+      - "Azure Traffic Manager"
+      - "Azure Load Balancer"
+      - "Azure Bastion"
+    answerIndex: 3
+    explanation: "Azure Bastion は専用サブネット（AzureBastionSubnet）にデプロイされ、VM にパブリック IP を割り当てずにブラウザから TLS 経由で安全に RDP/SSH 接続できます。"
+
+  - id: q9
+    prompt: "HTTP/HTTPS の URL パス（例：`/images/*` と `/api/*`）に基づいてバックエンドプールを振り分け、さらに Web Application Firewall (WAF) で保護したい場合、最適なサービスはどれですか？"
+    choices:
+      - "Azure Application Gateway"
+      - "Azure Load Balancer (Standard)"
+      - "Azure Route Server"
+      - "Network Security Group (NSG)"
+    answerIndex: 0
+    explanation: "Azure Application Gateway はレイヤー 7 の負荷分散装置であり、パスベースルーティング、SSL 終端、WAF 統合をサポートします。"
+
+  - id: q10
+    prompt: "特定 VM の NSG ルールによって特定の IP アドレスおよびポートの通信が許可されるか拒否されるかを、実際にパケットを流さず迅速に診断する Azure Network Watcher の機能はどれですか？"
+    choices:
+      - "パケットキャプチャ"
+      - "IP フロー検証（IP flow verify）"
+      - "VPN トラブルシューティング"
+      - "ExpressRoute 監視"
+    answerIndex: 1
+    explanation: "Network Watcher の IP フロー検証は、指定した送信元/送信先 IP・ポート・プロトコルに対してどの NSG セキュリティ規則が許可・拒否するかを即座に判定します。"
+
+  - id: q11
+    prompt: "Azure Monitor で CPU 使用率が 85% を 5 分間超えた際に、運用チームへのメール送信と Webhook 呼び出しを自動実行したい場合、通知先と実行アクションを定義するリソースはどれですか？"
+    choices:
+      - "診断設定"
+      - "Log Analytics ワークスペース"
+      - "アクショングループ（Action Group）"
+      - "サービスプリンシパル"
+    answerIndex: 2
+    explanation: "Azure Monitor のアラートルールは、発火時に通知（メール・SMS・プッシュ）や自動処理（Webhook・Logic Apps・Runbook）を行う「アクショングループ」を呼び出します。"
+
+  - id: q12
+    prompt: "本番稼働中の Azure VM を別リージョンへ継続的にレプリケートし、本番リージョン全体で障害が発生した際にフェイルオーバーを実行して事業継続（DR）を実現するサービスはどれですか？"
+    choices:
+      - "Azure Backup"
+      - "Azure Monitor Metrics"
+      - "Azure File Sync"
+      - "Azure Site Recovery (ASR)"
+    answerIndex: 3
+    explanation: "Azure Site Recovery (ASR) は VM の継続レプリケーションと計画/非計画フェイルオーバー、DR ドリル（テストフェイルオーバー）を提供します。"
+
+  - id: q13
+    prompt: "Azure VNet 内のサブネットに NSG-Subnet が関連付けられ、同サブネット内の VM の NIC にも NSG-NIC が関連付けられています。TCP 443 のインバウンド通信が VM へ到達するために必要な条件はどれですか？"
+    choices:
+      - "NSG-Subnet と NSG-NIC の両方で TCP 443 のインバウンドが許可されている必要がある。"
+      - "NSG-Subnet または NSG-NIC のどちらか一方で許可されていればよい。"
+      - "NSG-NIC のみが評価され、NSG-Subnet は無視される。"
+      - "NSG はアウトバウンドのみを評価する。"
+    answerIndex: 0
+    explanation: "インバウンド通信はまずサブネット NSG で評価され、次に NIC NSG で評価されます。両方で明示的に許可されない限りトラフィックはブロックされます。"
+
+  - id: q14
+    prompt: "あるサブスクリプションに「許可される場所 = Japan East のみ」の Azure Policy（効果: Deny）が割り当てられています。すでに Japan West に存在していた既存の VM はどうなりますか？"
+    choices:
+      - "既存 VM は即座に自動削除される。"
+      - "既存 VM は引き続き稼働するが、ポリシーコンプライアンス画面で「非準拠（Non-compliant）」としてマークされ、新規作成や一部更新がブロックされる。"
+      - "既存 VM は自動的に Japan East へライブマイグレーションされる。"
+      - "Azure Policy は既存リソースを一切評価しない。"
+    answerIndex: 1
+    explanation: "Azure Policy の Deny 効果は既存リソースを削除しませんが、コンプライアンス評価で非準拠として報告され、違反する新規作成・更新を防止します。"

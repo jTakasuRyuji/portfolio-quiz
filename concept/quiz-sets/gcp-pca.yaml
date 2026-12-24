@@ -1,0 +1,152 @@
+id: gcp-pca
+title: "GCP PCA: Professional Cloud Architect（14問）"
+description: "Google Cloud Professional Cloud Architect（PCA）2026年試験ガイド準拠のアーキテクチャ設計問題集（全14問）です。マルチリージョン設計・Spanner/BigQuery・セキュリティ・移行・SREをカバーします。"
+category: "GCP / PCA"
+author: "portfolio-quiz"
+version: "1.0"
+examProfile:
+  examDurationMinutes: 120
+  examQuestionCount: 50
+  passingAccuracyPercent: 70
+  style: "standard"
+  note: "公式試験：120分・50問（約144秒/問）・合格目安70%。大規模システム設計・ハイブリッド接続・コンプライアンス要件を解く上級問題集です。"
+questions:
+  - id: q1
+    prompt: "あるグローバル製造企業は、世界中の工場にある数十万台の IoT センサーから毎秒数百万件の時系列テレメトリデータを一桁ミリ秒のレイテンシーで書き込み、リアルタイム異常検知とペタバイト規模の蓄積を行いたいと考えています。最適なデータベースはどれですか？"
+    choices:
+      - "Cloud Bigtable"
+      - "Cloud SQL for PostgreSQL"
+      - "Firestore"
+      - "Memorystore for Redis"
+    answerIndex: 0
+    explanation: "Cloud Bigtable はペタバイト規模の時系列データや IoT テレメトリの超高速・低レイテンシーな大規模書き込みに最適化されたワイドカラム NoSQL DB です。"
+
+  - id: q2
+    prompt: "PostgreSQL 互換を維持しつつ、標準の PostgreSQL より最大 4 倍のトランザクション処理性能と 100 倍の分析クエリ性能、99.99% の可用性 SLA を求めるミッションクリティカルなエンタープライズワークロードに最適なデータベースはどれですか？"
+    choices:
+      - "Firestore"
+      - "AlloyDB for PostgreSQL"
+      - "Cloud Storage"
+      - "Cloud Datastore"
+    answerIndex: 1
+    explanation: "AlloyDB for PostgreSQL は Google Cloud のフルマネージド PostgreSQL 互換データベースで、高負荷なトランザクション＋ハイブリッド分析（HTAP）に最適です。"
+
+  - id: q3
+    prompt: "大企業において、ネットワーク専任チームが VPC・サブネット・ファイアウォール・Cloud Interconnect を一元管理しつつ、複数のアプリケーション開発チームが各自のプロジェクト内で VM や GKE を自由にデプロイできる推奨ネットワーク構成はどれですか？"
+    choices:
+      - "すべてのチームを単一のプロジェクトにまとめる"
+      - "全プロジェクト間を Cloud VPN で接続する"
+      - "共有 VPC（Shared VPC）を構成し、ホストプロジェクトから各サービスプロジェクトへサブネットを共有する"
+      - "各 VM にパブリック IP を割り当ててインターネット経由で通信させる"
+    answerIndex: 2
+    explanation: "共有 VPC（Shared VPC）を使うことで、ネットワーク管理の責任分離と集中統制を維持しながら複数プロジェクトで共通ネットワークを利用できます。"
+
+  - id: q4
+    prompt: "オンプレミスデータセンターと Google Cloud 間で 20Gbps の専用線接続を構築し、99.99% の高可用性 SLA を達成するための Dedicated Interconnect の最小構成はどれですか？"
+    choices:
+      - "1 つのメトロポリタンエリアに 1 本の接続"
+      - "1 つのメトロポリタンエリアの異なるエッジ可用性ドメインに 2 本の接続"
+      - "単一の HA VPN トンネルのみ"
+      - "2 つの異なるメトロポリタンエリアにそれぞれ 2 本ずつ、合計 4 本の接続"
+    answerIndex: 3
+    explanation: "Dedicated Interconnect で 99.99% SLA を満たすには、2 つの異なるメトロポリタンエリア（各 2 つの異なるエッジ可用性ドメイン）に合計 4 本の接続が必要です（1 エリア 2 本は 99.9% SLA）。"
+
+  - id: q5
+    prompt: "機密性の高い金融データを格納する BigQuery データセットおよび Cloud Storage バケットについて、万が一 IAM 認証情報が漏洩した場合でも、認可されていない外部の Google Cloud プロジェクトやインターネットへデータが持ち出される（データ流出）のを防ぐ最適なセキュリティ機能はどれですか？"
+    choices:
+      - "VPC Service Controls（サービス境界）"
+      - "VPC ファイアウォールルール"
+      - "Cloud Armor"
+      - "Cloud NAT"
+    answerIndex: 0
+    explanation: "VPC Service Controls は BigQuery や Cloud Storage などのマネージド API 周囲にサービス境界を設け、不正なデータ持ち出し（Data Exfiltration）を防止します。"
+
+  - id: q6
+    prompt: "GKE 本番クラスターへデプロイされるコンテナイメージについて、CI/CD パイプラインで脆弱性スキャンとセキュリティ承認（暗号署名）を通過したイメージのみを起動許可し、未検証イメージのデプロイを自動ブロックする機能はどれですか？"
+    choices:
+      - "Cloud Armor"
+      - "Binary Authorization"
+      - "Identity-Aware Proxy (IAP)"
+      - "Cloud KMS"
+    answerIndex: 1
+    explanation: "Binary Authorization はデプロイ時のセキュリティ制御を提供し、信頼された署名（Attestation）を持つコンテナイメージのみを GKE / Cloud Run で実行許可します。"
+
+  - id: q7
+    prompt: "社内向け Web アプリケーションに対して VPN を廃止し、ユーザーの ID とデバイス状態に基づいて HTTPS 経由でゼロトラストアクセス制御（BeyondCorp）を適用するサービスはどれですか？"
+    choices:
+      - "Cloud Interconnect"
+      - "Cloud VPN"
+      - "Identity-Aware Proxy (IAP)"
+      - "Cloud DNS"
+    answerIndex: 2
+    explanation: "Identity-Aware Proxy (IAP) はアプリケーションレベルでユーザー ID とコンテキスト（デバイス等）を検証し、VPN なしで安全なゼロトラストアクセスを実現します。"
+
+  - id: q8
+    prompt: "BigQuery で毎日数 TB 追加されるイベントログテーブルに対し、直近 7 日間のみを対象とするクエリのスキャン量とコストを大幅に削減し、クエリ性能を向上させる最適な設計はどれですか？"
+    choices:
+      - "すべての列を STRING 型にする"
+      - "SELECT * を毎回実行する"
+      - "テーブルを Cloud SQL へコピーする"
+      - "日付列によるパーティショニングを設定し、`require_partition_filter` を有効にする"
+    answerIndex: 3
+    explanation: "日付列でパーティショニングしパーティションフィルタを必須化することで、対象期間以外のデータスキャンを防ぎコストとレイテンシーを劇的に削減できます。"
+
+  - id: q9
+    prompt: "大規模なモノリシックなオンプレミスアプリケーションを一度に全面書き換えするリスクを避け、API ゲートウェイやロードバランサーの背後で機能単位に少しずつクラウド上のマイクロサービスへ置き換えていく移行パターンを何と呼びますか？"
+    choices:
+      - "ストラングラーフィグ（Strangler Fig）パターン"
+      - "ビッグバン移行"
+      - "コールドバックアップパターン"
+      - "フォークリフト移行"
+    answerIndex: 0
+    explanation: "ストラングラーフィグパターンは既存システムを稼働させたまま、新機能を段階的にクラウド側へ切り出して最終的に旧システムを置き換える安全なモダナイゼーション手法です。"
+
+  - id: q10
+    prompt: "帯域幅の限られたオンプレミスデータセンターから 300TB のデータを数週間以内に Google Cloud Storage へ安全に一括移行したい場合、最も現実的な転送手段はどれですか？"
+    choices:
+      - "通常のインターネット経由で `gcloud storage cp` を実行する"
+      - "Transfer Appliance（物理アプライアンス）を注文してオフライン転送する"
+      - "Pub/Sub で 1 行ずつ送信する"
+      - "Cloud VPN 経由でコピーする"
+    answerIndex: 1
+    explanation: "帯域幅が限られネットワーク転送に数週間〜数か月かかる数百 TB〜PB 規模のデータ移行には、物理デバイスの Transfer Appliance が最適です。"
+
+  - id: q11
+    prompt: "新バージョンのアプリケーションを本番環境へリリースする際、まず全トラフィックの 5% のみを新バージョンへ流し、エラー率やレイテンシーに問題がないことを確認してから段階的に 100% へ切り替えるデプロイ手法はどれですか？"
+    choices:
+      - "コールドスタンバイ"
+      - "インプレース再起動"
+      - "カナリアデプロイメント（Canary Deployment）"
+      - "レクリエート（Recreate）"
+    answerIndex: 2
+    explanation: "カナリアデプロイメントは少数のユーザー（例：5%）にのみ新バージョンを公開して安全性を検証し、問題があれば影響を最小限に抑えてロールバックできます。"
+
+  - id: q12
+    prompt: "SRE の運用において、SLO（目標信頼性 99.9%）に対して当月のエラーバジェットをすでにすべて消費してしまった場合、チームが取るべき標準的なアクションはどれですか？"
+    choices:
+      - "SLO を直ちに 90% へ引き下げる"
+      - "運用チームへのペナルティを科す"
+      - "監視アラートをすべて無効化する"
+      - "新機能リリースを一時凍結し、信頼性改善・障害対策・テスト強化のエンジニアリング作業を優先する"
+    answerIndex: 3
+    explanation: "エラーバジェットを使い切った場合、新機能リリースを一時停止して信頼性向上の作業に集中することで、イノベーション速度と安定運用のバランスを取ります。"
+
+  - id: q13
+    prompt: "規制の厳しい医療データを扱うワークロードにおいて、保存時（at-rest）や転送時（in-transit）だけでなく、メモリ上で処理を実行している「使用中（in-use）」のデータもハードウェアレベルのメモリ暗号化で保護したい場合、採用すべき Google Cloud 機能はどれですか？"
+    choices:
+      - "Confidential VMs / Confidential GKE Nodes（Confidential Computing）"
+      - "CMEK（顧客管理の暗号鍵）のみ"
+      - "Cloud Armor"
+      - "VPC フローログ"
+    answerIndex: 0
+    explanation: "Confidential Computing（Confidential VMs / Confidential GKE Nodes）は AMD SEV / Intel TDX 等のハードウェア技術を用いて、メモリ上で処理中のデータ（in-use）を暗号化保護します。"
+
+  - id: q14
+    prompt: "複数のリージョンに展開された GKE クラスターおよび外部 HTTPS ロードバランサーでグローバルアプリを運用しています。ユーザーを最も近い健全なリージョンへ単一のグローバル Anycast IP で自動ルーティングし、さらにエッジでの DDoS/WAF 防御も統合したい場合、最適なロードバランサー構成はどれですか？"
+    choices:
+      - "リージョナル外部パススルーネットワークロードバランサー"
+      - "グローバル外部アプリケーションロードバランサー（プレミアムティア）＋ Cloud Armor"
+      - "内部アプリケーションロードバランサー"
+      - "Cloud NAT のみ"
+    answerIndex: 1
+    explanation: "プレミアムティアのグローバル外部アプリケーションロードバランサーは単一のグローバル Anycast IP で世界中の最寄り健全バックエンドへ自動ルーティングし、Cloud Armor / Cloud CDN とシームレスに統合されます。"

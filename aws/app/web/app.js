@@ -201,8 +201,14 @@ async function loadSamplesCatalog() {
   } catch {
     state.samples = [
       { key: 'az-900', label: 'AZ-900: Azure Fundamentals（50問 / 45分・70%）' },
+      { key: 'az-104', label: 'AZ-104: Azure Administrator Associate（14問 / 100分・70%）' },
+      { key: 'az-305', label: 'AZ-305: Azure Solutions Architect Expert（14問 / 100分・70%）' },
       { key: 'aws-clf', label: 'AWS CLF-C02: Cloud Practitioner（50問 / 90分65問・70%）' },
+      { key: 'aws-aif-c01', label: 'AWS AIF-C01: AI Practitioner（18問 / 90分65問・70%）' },
+      { key: 'aws-saa-c03', label: 'AWS SAA-C03: Solutions Architect - Associate（20問 / 130分65問・72%）' },
       { key: 'gcp-essentials', label: 'GCP エッセンシャル: Digital Leader（50問 / 90分60問・70%）' },
+      { key: 'gcp-ace', label: 'GCP ACE: Associate Cloud Engineer（14問 / 120分50問・70%）' },
+      { key: 'gcp-pca', label: 'GCP PCA: Professional Cloud Architect（14問 / 120分50問・70%）' },
       { key: 'fe-basic-info', label: '基本情報技術者試験（FE）（50問 / 90分60問・60%）' },
       { key: 'it-passport', label: 'ITパスポート試験（IP）（50問 / 120分100問・60%）' },
       { key: 'cloud-basics-xml', label: '3大クラウド基礎比較（XMLサンプル・3問）' },
